@@ -86,9 +86,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "$RELEASE_APK" "$RELEASE_CHECKSUM" "$RELEASE_MAPPING" \
-            --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            if [ "$draft" != true ]; then
+              echo "::error::This tag already has a published release"
+              exit 1
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+          fi
+
+          gh release upload "$GITHUB_REF_NAME" \
+            "$RELEASE_APK" "$RELEASE_CHECKSUM" "$RELEASE_MAPPING" --clobber
 
       - name: Remove keystore
         if: always()
