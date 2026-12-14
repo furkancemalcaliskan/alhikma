@@ -5,7 +5,6 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import com.alhikma.android.api.DownloadSourceUtils
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.app.refreshAppLocale
 import com.alhikma.android.ui.utils.extended.ExceptionHandler
@@ -50,7 +49,6 @@ class AlHikmaApp : Application(), Configuration.Provider {
 
         refreshAppLocale(applicationContext)
 
-        DownloadSourceUtils.resetDownloadSourceBaseUrl()
         NotificationUtils.createNotificationChannels(this)
 
         updateTheme()

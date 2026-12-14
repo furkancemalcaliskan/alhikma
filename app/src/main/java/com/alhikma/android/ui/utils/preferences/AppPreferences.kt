@@ -11,7 +11,7 @@ import com.alhikma.android.ui.utils.shared_preference.PrefKey
 object AppPreferences {
     private val KEY_ASSET_HADITHS_IMPORTED_VERSION = PrefKey(intPreferencesKey("asset_hadiths_imported_version"), 0)
     private val KEY_USER_DATA_MIGRATED = PrefKey(booleanPreferencesKey("user_data_v2_migrated"), false)
-    private val KEY_DOWNLOAD_PROXY = PrefKey(stringPreferencesKey("resource_download_proxy"), ResourceDownloadProxy.DEFAULT.name)
+    private val KEY_DOWNLOAD_PROXY = PrefKey(stringPreferencesKey("resource_download_proxy"), ResourceDownloadProxy.DEFAULT.value)
 
     suspend fun getAssetHadithsImportedVersion(): Int {
         return DataStoreManager.readFirst(KEY_ASSET_HADITHS_IMPORTED_VERSION)

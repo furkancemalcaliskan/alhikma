@@ -95,18 +95,13 @@
     <string name="github_description">সমস্যা জানাতে বা অবদান রাখতে অ্যাপের GitHub রিপোজিটরি দেখুন</string>
     <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="about_us">আমাদের সম্পর্কে</string>
-    <string name="original_project">মূল প্রকল্প</string>
+    <string name="credits">কৃতজ্ঞতা</string>
     <string name="rate_app">অ্যাপ রেট করুন</string>
     <string name="share_app">অ্যাপ শেয়ার করুন</string>
 
     <string name="share_app_msg">Al-Hikma একটি বিনামূল্যে ওপেন সোর্স অ্যাপ—নবী ﷺ-এর সুন্নাহ পড়ুন ও অন্বেষণ করুন। সুন্দর ইন্টারফেসে অনুবাদ, উন্নত খোঁজ, দৈনিক স্মরণ ও আরও অনেক সুবিধা।\n\nএখনই ডাউনলোড করুন:\n%s</string>
 
-    <string name="install_quranapp">QuranApp ইনস্টল করুন</string>
-    <string name="install_quranapp_description">অনুবাদ, শব্দার্থ, তিলাওয়াতসহ কুরআনের এই রেফারেন্স পড়ুন। QuranApp বিনামূল্যে, নিরাপদ ও ওপেন সোর্স</string>
-    <string name="install_quranapp_description_short">বিনামূল্যে, নিরাপদ ও ওপেন সোর্স</string>
 
-    <string name="install_from_google_play">Google Play থেকে ইনস্টল</string>
-    <string name="install_from_github">GitHub থেকে ইনস্টল</string>
     <string name="donate">আমাদের দান করুন</string>
 
     <string name="hadith_layout">হাদীস দেখার ধরন</string>
@@ -227,6 +222,7 @@
     <string name="quick_reference_not_found">উল্লেখিত হাদীস লোড করা যায়নি।</string>
 
     <string name="hadith_references">হাদীস রেফারেন্স</string>
+    <string name="quran_references">কুরআনের রেফারেন্স</string>
 
     <string name="ref_type_sunnahcom">রেফারেন্স</string>
     <string name="ref_type_app">অ্যাপ রেফারেন্স</string>

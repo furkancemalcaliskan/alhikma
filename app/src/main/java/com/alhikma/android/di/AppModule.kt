@@ -25,8 +25,14 @@ object AppModule {
     @Provides
     @Singleton
     fun provideAppDatabaseLegacy(app: Application): HadithDatabaseLegacy {
+        val legacyDatabaseName = "sunnah_app_db"
+        val databaseName = if (app.getDatabasePath(legacyDatabaseName).exists()) {
+            legacyDatabaseName
+        } else {
+            "hadith_legacy_db"
+        }
         return Room
-            .databaseBuilder(app, HadithDatabaseLegacy::class.java, "sunnah_app_db")
+            .databaseBuilder(app, HadithDatabaseLegacy::class.java, databaseName)
             .fallbackToDestructiveMigration(false)
             .build()
     }
@@ -60,8 +66,15 @@ object AppModule {
     @Provides
     @Singleton
     fun provideHadithDatabase(app: Application): HadithDatabase {
+        // Existing installs keep their corpus and its SQLite journal at the original path.
+        val legacyDatabaseName = "sunnahapp_db"
+        val databaseName = if (app.getDatabasePath(legacyDatabaseName).exists()) {
+            legacyDatabaseName
+        } else {
+            "hadith_db"
+        }
         return Room
-            .databaseBuilder(app, HadithDatabase::class.java, "sunnahapp_db")
+            .databaseBuilder(app, HadithDatabase::class.java, databaseName)
             .fallbackToDestructiveMigration(false)
             .build()
     }

@@ -15,8 +15,8 @@ import com.alhikma.android.ui.utils.shared_preference.SPLog
 
 class CrashReceiver : BroadcastReceiver() {
     companion object {
-        const val CRASH_ACTION_COPY_LOG = "quranapp.action.crash.COPY_LOG"
-        const val CRASH_ACTION_CREATE_ISSUE = "quranapp.action.crash.CREATE_ISSUE"
+        const val CRASH_ACTION_COPY_LOG = "com.alhikma.android.action.crash.COPY_LOG"
+        const val CRASH_ACTION_CREATE_ISSUE = "com.alhikma.android.action.crash.CREATE_ISSUE"
         const val NOTIFICATION_ID_CRASH = 1012
     }
 

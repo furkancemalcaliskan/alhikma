@@ -154,5 +154,5 @@ fun appFallbackLanguageCodes(default: String = "en"): Sequence<String> = appLoca
 fun String.isUrduLanguageCode(): Boolean = this == "ur"
 
 val LocalAppLocale = staticCompositionLocalOf<AppLocale> {
-    error("LocalAppLocale not provided; wrap content with QuranAppTheme")
+    error("LocalAppLocale not provided; wrap content with AlHikmaTheme")
 }

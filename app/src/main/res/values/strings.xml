@@ -123,15 +123,10 @@
     <string name="github_description">Visit app\'s GitHub repository to report issues or contribute</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="about_us">About Us</string>
-    <string name="original_project">Original project</string>
+    <string name="credits">Credits</string>
     <string name="rate_app">Rate App</string>
     <string name="share_app">Share App</string>
     <string name="share_app_msg">Al-Hikma is a free and open-source app to read and explore the Sunnah of the Prophet ﷺ. This app has a nice and clean interface with features like translation, advanced search, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
-    <string name="install_quranapp">Install QuranApp</string>
-    <string name="install_quranapp_description">Read this Quran reference with translations, word-by-word meaning, recitation, and more. QuranApp is Free, secure &amp; open source</string>
-    <string name="install_quranapp_description_short">Free, secure &amp; open source</string>
-    <string name="install_from_google_play">Install from Google Play</string>
-    <string name="install_from_github">Install from GitHub</string>
     <string name="donate">Donate to Us</string>
     <string name="hadith_layout">Hadith Layout</string>
     <string name="hadith_layout_description">Horizontal — Hadiths are scrollable left and right.\nVertical — Hadiths are scrollable up and down.</string>
@@ -212,6 +207,7 @@
     <string name="quick_reference_n_hadiths">%1$d hadiths</string>
     <string name="quick_reference_not_found">Could not load the referenced hadith.</string>
     <string name="hadith_references">Hadith References</string>
+    <string name="quran_references">Quran References</string>
     <string name="ref_type_sunnahcom">Reference</string>
     <string name="ref_type_app">App reference</string>
     <string name="ref_type_in_book">In-book reference</string>

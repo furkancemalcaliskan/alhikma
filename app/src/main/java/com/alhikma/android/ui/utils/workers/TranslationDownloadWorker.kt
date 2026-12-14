@@ -14,7 +14,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.alhikma.android.Logger
 import com.alhikma.android.R
-import com.alhikma.android.api.fetchInventoryStreamingResponse
+import com.alhikma.android.api.RetrofitInstance
 import com.alhikma.android.db.databases.HadithDatabase
 import com.alhikma.android.deliverable.v1.CorpusBundle
 import com.alhikma.android.helpers.insertCorpusImportPayload
@@ -71,11 +71,10 @@ class TranslationDownloadWorker @AssistedInject constructor(
         translationId: String,
     ) = withContext(Dispatchers.IO) {
         val tmpFile = TranslationManager.getTempDownloadFile(ctx, translationId)
-        val url = "ghraw://AlfaazPlus/SunnahAppInventory/master/translations/$translationId.pb.gz"
 
         try {
-            downloadGithubRawContentToFile(
-                url = url,
+            downloadTranslationToFile(
+                translationId = translationId,
                 dest = tmpFile,
             ) { progress ->
                 if (!isStopped) {
@@ -179,12 +178,12 @@ class TranslationDownloadWorker @AssistedInject constructor(
 }
 
 
-suspend fun downloadGithubRawContentToFile(
-    url: String,
+private suspend fun downloadTranslationToFile(
+    translationId: String,
     dest: File,
     setProgress: suspend (Int?) -> Unit,
 ) = withContext(Dispatchers.IO) {
-    val response = fetchInventoryStreamingResponse(url)
+    val response = RetrofitInstance.content.downloadTranslation(translationId)
 
     if (!response.isSuccessful) {
         throw IOException("Download failed: HTTP ${response.code()}")

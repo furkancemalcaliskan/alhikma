@@ -1,103 +1,37 @@
 package com.alhikma.android.api
 
-import com.alhikma.android.BuildConfig
 import com.alhikma.android.Logger
+import com.alhikma.android.ui.utils.preferences.AppPreferences
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.ExperimentalSerializationApi
-import okhttp3.ConnectionSpec
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 
 @OptIn(ExperimentalSerializationApi::class)
 object RetrofitInstance {
-    private val client: OkHttpClient = OkHttpClient
-        .Builder()
-        .connectionSpecs(
-            listOf(
-                ConnectionSpec.MODERN_TLS, ConnectionSpec.COMPATIBLE_TLS, ConnectionSpec.CLEARTEXT
-            )
-        )
+    private val client = OkHttpClient.Builder()
         .addInterceptor { chain ->
-            Logger.d(chain.request().url)
-
-            val newRequest = chain
-                .request()
-                .newBuilder()
-                .addHeader("X-SunnahApp-Version", BuildConfig.VERSION_CODE.toString())
-                .build()
-
-            return@addInterceptor chain.proceed(newRequest)
+            val request = chain.request()
+            Logger.d(request.url)
+            chain.proceed(request)
         }
-        .cache(null)
         .build()
 
-    private var githubApi: GithubApi? = null
-    private var githubLikeApi: GithubLikeApi? = null
-    var githubProxyBaseUrl: String = ApiConfig.GH_PROXY_BASE_URL
-    var githubLikeProxyBaseUrl: String = ApiConfig.GH_PROXY_ROOT
-
-    val github: GithubApi
-        get() {
-            if (githubApi == null) {
-                githubApi = Retrofit
-                    .Builder()
-                    .baseUrl(githubProxyBaseUrl)
-                    .addConverterFactory(
-                        JsonHelper.json.asConverterFactory("application/json".toMediaType())
-                    )
-                    .client(client)
-                    .build()
-                    .create(GithubApi::class.java)
-            }
-
-            return githubApi!!
-        }
-
-    val githubLike: GithubLikeApi
-        get() {
-            if (githubLikeApi == null) {
-                githubLikeApi = Retrofit
-                    .Builder()
-                    .baseUrl(githubLikeProxyBaseUrl)
-                    .addConverterFactory(
-                        JsonHelper.json.asConverterFactory("application/json".toMediaType())
-                    )
-                    .client(client)
-                    .build()
-                    .create(GithubLikeApi::class.java)
-            }
-
-            return githubLikeApi!!
-        }
-
-    val any: AnyApi by lazy {
-        Retrofit
-            .Builder()
-            .baseUrl("https://example.com")
-            .addConverterFactory(
-                JsonHelper.json.asConverterFactory("application/json".toMediaType())
-            )
-            .client(client)
-            .build()
-            .create(AnyApi::class.java)
+    private val contentApis = ResourceDownloadProxy.entries.associateWith { source ->
+        lazy { createRetrofit(source.baseUrl).create(ContentApi::class.java) }
     }
 
+    val content: ContentApi
+        get() = contentApis.getValue(AppPreferences.getResourceDownloadProxy()).value
 
-    val alfaazplus: AlfaazPlusApi by lazy {
-        Retrofit
-            .Builder()
-            .baseUrl(ApiConfig.ALFAAZPLUS_API_ROOT_URL)
-            .addConverterFactory(
-                JsonHelper.json.asConverterFactory("application/json".toMediaType())
-            )
-            .client(client)
-            .build()
-            .create(AlfaazPlusApi::class.java)
+    val github: GithubApi by lazy {
+        createRetrofit("https://api.github.com/").create(GithubApi::class.java)
     }
 
-    fun resetGithubApi() {
-        githubApi = null
-        githubLikeApi = null
-    }
+    private fun createRetrofit(baseUrl: String): Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(JsonHelper.json.asConverterFactory("application/json".toMediaType()))
+        .client(client)
+        .build()
 }

@@ -58,7 +58,7 @@ object ResourceUpdateManager {
         _updateState.value = ResourceUpdateState.CHECKING
 
         try {
-            val remoteVersions = RetrofitInstance.github.getResourcesVersions()
+            val remoteVersions = RetrofitInstance.content.getResourcesVersions()
             val localVersions = getLocalVersions()
 
             if (force || localVersions == null || isAnyUpdateAvailable(

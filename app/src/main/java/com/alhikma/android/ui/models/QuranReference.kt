@@ -28,6 +28,12 @@ sealed class QuranReference {
         val verses: Set<Int>,
     ) : QuranReference()
 
+    fun verseArgument(): String = when (this) {
+        is Single -> verseNo.toString()
+        is Range -> "$fromVerseNo-$toVerseNo"
+        is Discrete -> verses.sorted().joinToString(",")
+    }
+
     companion object {
         fun parse(chapterNo: Int, verses: String): QuranReference? {
             if (chapterNo <= 0) return null
