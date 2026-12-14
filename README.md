@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="repo_assets/alhikma_monochrome.png" alt="Al-Hikma app icon" width="192" />
+<img src="repo_assets/alhikma_transparent.png" alt="Al-Hikma app icon" width="192" />
 
 # Al-Hikma
 
