@@ -18,17 +18,17 @@ fun releaseSigningSecret(name: String): String =
         ?: error("Missing release signing variable: $name")
 
 android {
-    namespace = "com.alfaazplus.sunnah"
+    namespace = "com.alhikma.android"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.alfaazplus.sunnah"
+        applicationId = "com.alhikma.android"
         minSdk = 24
         targetSdk = 36
         versionCode = 21
         versionName = "1.0.0"
 
-        resValue("string", "app_name_generated", "SunnahApp")
+        resValue("string", "app_name_generated", "Al-Hikma")
         resValue("string", "cleartextTrafficPermitted", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -57,7 +57,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
 
-            resValue("string", "app_name_generated", "SunnahApp Debug")
+            resValue("string", "app_name_generated", "Al-Hikma Debug")
             resValue("string", "cleartextTrafficPermitted", "true")
         }
 
@@ -94,13 +94,6 @@ android {
 
     buildToolsVersion = "36.0.0"
 
-    sourceSets.named("main") {
-        java.srcDir(
-            layout.buildDirectory
-                .dir("generated/java/generateDebugProto/java")
-                .get().asFile
-        )
-    }
 }
 
 base {

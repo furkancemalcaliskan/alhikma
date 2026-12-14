@@ -95,10 +95,11 @@
     <string name="github_description">زيارة مستودع GitHub للتطبيق للإبلاغ عن مشكلات أو المساهمة</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="about_us">من نحن</string>
+    <string name="original_project">المشروع الأصلي</string>
     <string name="rate_app">تقييم التطبيق</string>
     <string name="share_app">مشاركة التطبيق</string>
 
-    <string name="share_app_msg">SunnahApp تطبيق مجاني ومفتوح المصدر لقراءة سُنّة النبي ﷺ واستكشافها. واجهة جميلة وسهلة مع ميزات الترجمة والبحث المتقدّم والتذكير وغيرها.\n\nحمّله الآن:\n%s</string>
+    <string name="share_app_msg">Al-Hikma تطبيق مجاني ومفتوح المصدر لقراءة سُنّة النبي ﷺ واستكشافها. واجهة جميلة وسهلة مع ميزات الترجمة والبحث المتقدّم والتذكير وغيرها.\n\nحمّله الآن:\n%s</string>
 
     <string name="install_quranapp">تثبيت QuranApp</string>
     <string name="install_quranapp_description">اقرأ مرجع القرآن مع الترجمة ومعاني الكلمات والتلاوة والمزيد. QuranApp مجاني وآمن ومفتوح المصدر</string>

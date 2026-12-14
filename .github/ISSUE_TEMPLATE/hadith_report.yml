@@ -34,8 +34,8 @@ body:
   - type: input
     id: alhikma-version
     attributes:
-      label: Alhikma version
+      label: Al-Hikma version
       description: |
-        You can find your Alhikma version in **Settings > About Us**.
+        You can find your Al-Hikma version in **Settings > About Us**.
     validations:
       required: true
