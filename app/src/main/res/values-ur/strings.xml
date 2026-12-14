@@ -96,7 +96,7 @@
     <string name="github_description">مسائل رپورٹ کرنے یا تعاون کے لیے ایپ کی GitHub ریپوزٹری دیکھیں</string>
     <string name="privacy_policy">پرائیویسی پالیسی</string>
     <string name="about_us">ہمارے بارے میں</string>
-    <string name="original_project">اصل منصوبہ</string>
+    <string name="credits">اعترافات</string>
     <string name="rate_app">ایپ کو ریٹ کریں</string>
     <string name="share_app">ایپ شیئر کریں</string>
 
@@ -104,13 +104,7 @@
         پڑھ اور دریافت کر سکتے ہیں۔ اس میں خوبصورت اور آسان انٹرفیس کے ساتھ ترجمہ، ایڈوانس سرچ، یاد
         دہانی اور بہت سے مفید فیچرز شامل ہیں۔ \n\nابھی ڈاؤن لوڈ کریں:\n%s</string>
 
-    <string name="install_quranapp">QuranApp انسٹال کریں</string>
-    <string name="install_quranapp_description">ترجمہ، لفظی معنی، تلاوت اور مزید خصوصیات کے ساتھ
-        قرآن پڑھیں۔ QuranApp مفت، محفوظ اور اوپن سورس ہے</string>
-    <string name="install_quranapp_description_short">مفت، محفوظ اور اوپن سورس</string>
 
-    <string name="install_from_google_play">Google Play سے انسٹال کریں</string>
-    <string name="install_from_github">GitHub سے انسٹال کریں</string>
     <string name="donate">ہمیں عطیہ دیں</string>
 
     <string name="hadith_layout">حدیث لے آؤٹ</string>
@@ -236,6 +230,7 @@
     <string name="quick_reference_not_found">دی گئی حدیث لوڈ نہیں ہو سکی۔</string>
 
     <string name="hadith_references">حدیث حوالہ جات</string>
+    <string name="quran_references">قرآن کے حوالہ جات</string>
 
     <string name="ref_type_sunnahcom">حوالہ</string>
     <string name="ref_type_app">ایپ حوالہ</string>

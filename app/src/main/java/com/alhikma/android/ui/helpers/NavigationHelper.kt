@@ -1,5 +1,6 @@
 package com.alhikma.android.ui.helpers
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import com.alhikma.android.Logger
@@ -9,54 +10,24 @@ import com.alhikma.android.ui.models.QuranReference
 import com.alhikma.android.ui.utils.browseLink
 
 object NavigationHelper {
-    /**
-     * Open Quran reference in the QuranApp if installed, otherwise throw/prompt the user to install it.
-     */
-    fun openQuranReference(context: Context, reference: QuranReference) {
-        try {
-            val intent = Intent(QuranAppContract.ACTION_SHOW_POPUP).apply {
-                putExtra(QuranAppContract.EXTRA_CHAPTER_NUMBER, reference.chapterNo)
-                putExtra(
-                    QuranAppContract.EXTRA_VERSES, when (reference) {
-                        is QuranReference.Single -> "${reference.verseNo}"
-                        is QuranReference.Range -> "${reference.fromVerseNo}-${reference.toVerseNo}"
-                        is QuranReference.Discrete -> reference.verses
-                            .sorted()
-                            .joinToString(",")
-                    }
-                )
-            }
+    private const val QURAN_READER_PACKAGE = "com.alkitab.android"
 
-            context.startActivity(intent)
-        } catch (_: Exception) {
-            val intent = Intent(QuranAppContract.ACTION_OPEN_READER).apply {
-                putExtra(QuranAppContract.EXTRA_CHAPTER_NUMBER, reference.chapterNo)
-                when (reference) {
-                    is QuranReference.Single -> {
-                        putExtra(QuranAppContract.EXTRA_VERSE_NO, reference.verseNo)
-                    }
+    fun openQuranReference(context: Context, reference: QuranReference): Boolean {
+        val popup = Intent("$QURAN_READER_PACKAGE.action.SHOW_POPUP")
+            .setPackage(QURAN_READER_PACKAGE)
+            .putExtra("chapterNo", reference.chapterNo)
+            .putExtra("verses", reference.verseArgument())
 
-                    is QuranReference.Range -> {
-                        putExtra(
-                            QuranAppContract.EXTRA_VERSES,
-                            intArrayOf(reference.fromVerseNo, reference.toVerseNo),
-                        )
-                    }
-
-                    is QuranReference.Discrete -> {
-                        putExtra(
-                            QuranAppContract.EXTRA_VERSES,
-                            reference.verses
-                                .sorted()
-                                .toIntArray(),
-                        )
-                    }
-                }
-            }
-
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
+        return try {
+            context.startActivity(popup)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
         }
+    }
+
+    fun openQuranReferenceInBrowser(context: Context, chapter: Int, verses: String) {
+        browseLink(context, "https://quran.com/$chapter/$verses")
     }
 
     fun openGithubRepo(context: Context) {
@@ -71,16 +42,8 @@ object NavigationHelper {
         browseLink(context, ApiConfig.GITHUB_RELEASES_URL)
     }
 
-    fun openUpstreamRepository(context: Context) {
-        browseLink(context, ApiConfig.UPSTREAM_REPOSITORY_URL)
-    }
-
-    fun openQuranAppPlayStoreListing(context: Context) {
-        browseLink(context, "https://play.google.com/store/apps/details?id=com.quranapp.android")
-    }
-
-    fun openQuranAppGitHub(context: Context) {
-        browseLink(context, "https://github.com/AlfaazPlus/QuranApp")
+    fun openCredits(context: Context) {
+        browseLink(context, ApiConfig.GITHUB_CREDITS_URL)
     }
 
     fun openAppSettings(context: Context) {
@@ -109,16 +72,4 @@ object NavigationHelper {
             Intent.createChooser(intent, "Share via")
         )
     }
-}
-
-object QuranAppContract {
-    const val PACKAGE_NAME = "com.quranapp.android"
-    const val POPUP_ACTIVITY = "com.quranapp.android.activities.popup.PopupQuranActivity"
-
-    const val ACTION_SHOW_POPUP = "com.quranapp.android.action.SHOW_POPUP"
-    const val ACTION_OPEN_READER = "com.quranapp.android.action.OPEN_READER"
-    const val EXTRA_CHAPTER_NUMBER = "chapterNo"
-    const val EXTRA_VERSE_NO = "verseNo"
-    const val EXTRA_VERSES = "verses"
-    const val EXTRA_TRANSLATION_SLUGS = "translationSlugs"
 }

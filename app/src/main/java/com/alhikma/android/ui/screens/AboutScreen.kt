@@ -38,8 +38,8 @@ private val items = listOf(
         onClick = NavigationHelper::openGithubRepo,
     ),
     AboutItem(
-        R.drawable.ic_info, R.string.original_project,
-        onClick = NavigationHelper::openUpstreamRepository,
+        R.drawable.ic_info, R.string.credits,
+        onClick = NavigationHelper::openCredits,
     ),
 )
 

@@ -55,7 +55,7 @@ class HadithSetupViewModel @Inject constructor(
             val storedVersion = AppPreferences.getAssetHadithsImportedVersion()
             val userDataMigrated = AppPreferences.getUserDataV2MigratedVersion()
 
-            Logger.d("sunnahapp.db, current:$currentVersion, stored:$storedVersion")
+            Logger.d("Hadith database: current=$currentVersion, stored=$storedVersion")
 
             val needsHadithImport = storedVersion != currentVersion
             val needsUserDataMigration = !userDataMigrated

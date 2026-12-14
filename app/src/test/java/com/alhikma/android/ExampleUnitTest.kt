@@ -1,7 +1,9 @@
 package com.alhikma.android
 
+import com.alhikma.android.api.ResourceDownloadProxy
 import com.alhikma.android.repository.hadith.getHighlightPatterns
 import com.alhikma.android.repository.hadith.toFtsMatchQuery
+import com.alhikma.android.ui.models.QuranReference
 import com.alhikma.android.ui.search.SearchMatchingStrategy
 import com.alhikma.android.ui.utils.app.isNewerAppRelease
 import com.alhikma.android.ui.utils.text.stripHtml
@@ -11,6 +13,22 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExampleUnitTest {
+    @Test
+    fun unknownDownloadSourceFallsBackToTheAlHikmaRepository() {
+        assertEquals(ResourceDownloadProxy.GITHUB, ResourceDownloadProxy.fromValue("obsolete"))
+        for (source in ResourceDownloadProxy.entries) {
+            assertTrue(source.baseUrl.contains("furkancemalcaliskan/alhikma-content"))
+            assertEquals(source, ResourceDownloadProxy.fromValue(source.value))
+        }
+    }
+
+    @Test
+    fun quranReferenceArgumentKeepsExactVerseSelection() {
+        assertEquals("255", QuranReference.Single(2, 255).verseArgument())
+        assertEquals("285-286", QuranReference.Range(2, 285, 286).verseArgument())
+        assertEquals("12,13,17", QuranReference.Discrete(2, setOf(17, 12, 13)).verseArgument())
+    }
+
     @Test
     fun checksStableReleaseVersionsNumerically() {
         assertTrue(isNewerAppRelease("1.9.9", "v1.10.0"))

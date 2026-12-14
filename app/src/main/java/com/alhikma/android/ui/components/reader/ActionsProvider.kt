@@ -1,5 +1,10 @@
 package com.alhikma.android.ui.components.reader
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -8,10 +13,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import com.alhikma.android.Logger
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.alhikma.android.R
 import com.alhikma.android.helpers.HadithGradeText
-import com.alhikma.android.ui.components.NoQuranAppAlert
+import com.alhikma.android.ui.components.dialogs.BottomSheet
 import com.alhikma.android.ui.components.library.BookmarkViewerData
 import com.alhikma.android.ui.components.library.BookmarkViewerSheet
 import com.alhikma.android.ui.components.library.AddToCollectionSheet
@@ -44,7 +52,7 @@ fun ActionsProvider(
 ) {
     val context = LocalContext.current
 
-    var showNoQuranAppBottomSheet by rememberSaveable { mutableStateOf(false) }
+    var browserReference by remember { mutableStateOf<QuranReference.Discrete?>(null) }
     var activeNumberReferenceHadithId by rememberSaveable { mutableStateOf<String?>(null) }
     var activeHadithMenuId by rememberSaveable { mutableStateOf<String?>(null) }
     var activeGradeInfo by rememberSaveable { mutableStateOf<HadithGradeText?>(null) }
@@ -71,11 +79,14 @@ fun ActionsProvider(
                 activeQuickReference = QuickReferenceData(hadithIds = listOf(id))
             },
             onQuranReferenceRequest = { reference ->
-                try {
-                    NavigationHelper.openQuranReference(context, reference)
-                } catch (e: Exception) {
-                    Logger.e(e)
-                    showNoQuranAppBottomSheet = true
+                if (!NavigationHelper.openQuranReference(context, reference)) {
+                    if (reference is QuranReference.Discrete) {
+                        browserReference = reference
+                    } else {
+                        NavigationHelper.openQuranReferenceInBrowser(
+                            context, reference.chapterNo, reference.verseArgument()
+                        )
+                    }
                 }
             },
             showGradeInfo = {
@@ -109,8 +120,27 @@ fun ActionsProvider(
 
     }
 
-    NoQuranAppAlert(showNoQuranAppBottomSheet) {
-        showNoQuranAppBottomSheet = false
+    BottomSheet(
+        isOpen = browserReference != null,
+        onDismiss = { browserReference = null },
+        title = stringResource(R.string.quran_references),
+    ) {
+        val reference = browserReference ?: return@BottomSheet
+        Column(Modifier.padding(16.dp)) {
+            reference.verses.sorted().forEach { verse ->
+                TextButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        browserReference = null
+                        NavigationHelper.openQuranReferenceInBrowser(
+                            context, reference.chapterNo, verse.toString()
+                        )
+                    },
+                ) {
+                    Text("${reference.chapterNo}:$verse")
+                }
+            }
+        }
     }
 
     QuickReference(activeQuickReference) {

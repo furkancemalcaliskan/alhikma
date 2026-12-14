@@ -11,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
-import com.alhikma.android.api.DownloadSourceUtils
 import com.alhikma.android.api.ResourceDownloadProxy
 import com.alhikma.android.ui.components.common.AlertCard
 import com.alhikma.android.ui.components.common.RadioItem
@@ -27,9 +26,8 @@ fun ResourceDownloadSrcSheet(isOpen: Boolean, onDismiss: () -> Unit) {
     val currentDownloadSrc = AppPreferences.observeResourceDownloadProxy()
 
     val items = listOf(
-        Pair(ResourceDownloadProxy.ALFAAZ_PLUS, "AlfaazPlus"),
         Pair(ResourceDownloadProxy.GITHUB, "GitHub Raw"),
-        Pair(ResourceDownloadProxy.JSDELIVR, "JsDelivr"),
+        Pair(ResourceDownloadProxy.JSDELIVR, "jsDelivr"),
     )
 
     BottomSheet(
@@ -54,11 +52,11 @@ fun ResourceDownloadSrcSheet(isOpen: Boolean, onDismiss: () -> Unit) {
             items.forEach { (downloadSrc, title) ->
                 RadioItem(
                     titleStr = title,
-                    subtitleStr = DownloadSourceUtils.getDownloadSourceName(downloadSrc),
+                    subtitleStr = downloadSrc.host,
                     selected = currentDownloadSrc == downloadSrc,
                     onClick = {
                         scope.launch {
-                            DownloadSourceUtils.setDownloadSource(downloadSrc)
+                            AppPreferences.setResourceDownloadProxy(downloadSrc)
                         }
                         onDismiss()
                     },

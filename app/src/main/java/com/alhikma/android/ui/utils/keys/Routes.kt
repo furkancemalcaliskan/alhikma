@@ -1,6 +1,5 @@
 /*
  * --------------------------------------------------------------------------
- * Project: SunnahApp
  * Created by Faisal Khan (http://github.com/faisalcodes) on July 06, 2023
  *
  * Copyright (c) 2023 All rights reserved.
