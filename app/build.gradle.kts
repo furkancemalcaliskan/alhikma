@@ -11,6 +11,12 @@ plugins {
     alias(libs.plugins.androidx.room3)
 }
 
+val releaseKeystore = providers.environmentVariable("ALHIKMA_KEYSTORE_FILE")
+
+fun releaseSigningSecret(name: String): String =
+    providers.environmentVariable(name).orNull?.takeIf { it.isNotBlank() }
+        ?: error("Missing release signing variable: $name")
+
 android {
     namespace = "com.alfaazplus.sunnah"
     compileSdk = 36
@@ -32,6 +38,17 @@ android {
 
     }
 
+    signingConfigs {
+        releaseKeystore.orNull?.let { keystorePath ->
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = releaseSigningSecret("ALHIKMA_KEYSTORE_PASSWORD")
+                keyAlias = releaseSigningSecret("ALHIKMA_KEY_ALIAS")
+                keyPassword = releaseSigningSecret("ALHIKMA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isDebuggable = true
@@ -45,6 +62,7 @@ android {
         }
 
         release {
+            signingConfig = signingConfigs.findByName("release")
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
