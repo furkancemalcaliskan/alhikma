@@ -7,4 +7,4 @@
 - Start from a scoped issue. Branch from `develop` as `<type>/<issue>-<description>`, use `#<issue> <type>(<scope>): <description>` for commits, and open a pull request to `develop` with `Closes #<issue>`. Squash merge topic pull requests.
 - Run the relevant local checks. Record build and device or emulator verification in the pull request when they apply.
 - Promote a release from `develop` to `main` with a merge-commit pull request. Tag the promoted `main` commit with a signed `vMAJOR.MINOR.PATCH` tag.
-- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the release process.
+- Before release promotion, complete required milestone work and update `versionName` and `versionCode` in `app/build.gradle.kts` through a pull request. For the first release, confirm the Alhikma application ID and configure the release keystore in Actions secrets (`ALHIKMA_KEYSTORE_BASE64`, `ALHIKMA_KEYSTORE_PASSWORD`, `ALHIKMA_KEY_ALIAS`, and `ALHIKMA_KEY_PASSWORD`). Push the signed tag and review the draft release. Install-test the signed APK before publishing.

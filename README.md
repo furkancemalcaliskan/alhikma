@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="repo_assets/alhikma_transparent.png" alt="Al-Hikma app icon" width="192" />
+<img src="repo_assets/alhikma_transparent.png" alt="Al-Hikma app icon" width="256" />
 
 # Al-Hikma
 
@@ -22,7 +22,7 @@ Browse hadith collections in Arabic and English, search the corpus, and follow r
 
 - [GitHub releases](https://github.com/furkancemalcaliskan/alhikma/releases)
 - [Downloadable hadith content and translations](https://github.com/furkancemalcaliskan/alhikma-content)
-- [Issue tracker](https://github.com/furkancemalcaliskan/alhikma/issues) · [Contributing](CONTRIBUTING.md)
+- [Issue tracker](https://github.com/furkancemalcaliskan/alhikma/issues)
 
 ## Credits
 
