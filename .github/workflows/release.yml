@@ -61,12 +61,12 @@ jobs:
           mapping=app/build/outputs/mapping/release/mapping.txt
           version="${GITHUB_REF_NAME#v}"
           apk_name=$(jq -er --arg version "$version" '
-            select((.applicationId | length) > 0 and .applicationId != "com.alfaazplus.sunnah")
+            select(.applicationId == "com.alhikma.android")
             | .elements
             | select(length == 1 and .[0].versionName == $version)
             | .[0].outputFile
           ' "$metadata") || {
-            echo "::error::Use Alhikma’s independent application ID and match versionName to the Git tag"
+            echo "::error::Use the Al-Hikma application ID and match versionName to the Git tag"
             exit 1
           }
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$output/$apk_name"

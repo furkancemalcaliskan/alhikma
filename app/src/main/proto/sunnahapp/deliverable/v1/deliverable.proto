@@ -4,7 +4,7 @@ package sunnahapp.deliverable.v1;
 
 // Wire format version for Android: reject unknown values.
 option java_multiple_files = true;
-option java_package = "com.alfaazplus.sunnah.deliverable.v1";
+option java_package = "com.alhikma.android.deliverable.v1";
 
 message CollectionRow {
     string id = 1;

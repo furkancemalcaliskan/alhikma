@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name" translatable="false">SunnahApp</string>
-    <string name="app_name_generated" translatable="false">SunnahApp</string>
-    <string name="app_description" translatable="false">SunnahApp</string>
+    <string name="app_name" translatable="false">Al-Hikma</string>
+    <string name="app_name_generated" translatable="false">Al-Hikma</string>
+    <string name="app_description" translatable="false">Al-Hikma</string>
     <string name="app_version">App version</string>
     <string name="lorem_ipsum" translatable="false">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris volutpat, dolor id interdum
@@ -123,9 +123,10 @@
     <string name="github_description">Visit app\'s GitHub repository to report issues or contribute</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="about_us">About Us</string>
+    <string name="original_project">Original project</string>
     <string name="rate_app">Rate App</string>
     <string name="share_app">Share App</string>
-    <string name="share_app_msg">SunnahApp is a free and open-source app to read and explore the Sunnah of the Prophet ﷺ. This app has a nice and clean interface with features like translation, advanced search, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
+    <string name="share_app_msg">Al-Hikma is a free and open-source app to read and explore the Sunnah of the Prophet ﷺ. This app has a nice and clean interface with features like translation, advanced search, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
     <string name="install_quranapp">Install QuranApp</string>
     <string name="install_quranapp_description">Read this Quran reference with translations, word-by-word meaning, recitation, and more. QuranApp is Free, secure &amp; open source</string>
     <string name="install_quranapp_description_short">Free, secure &amp; open source</string>

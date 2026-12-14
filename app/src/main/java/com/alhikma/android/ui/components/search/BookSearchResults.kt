@@ -1,0 +1,177 @@
+package com.alhikma.android.ui.components.search
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
+import com.alhikma.android.R
+import com.alhikma.android.ui.LocalNavHostController
+import com.alhikma.android.ui.components.common.Loader
+import com.alhikma.android.ui.safeNavigate
+import com.alhikma.android.ui.screens.BookMetaInfoCard
+import com.alhikma.android.ui.screens.NumberingCard
+import com.alhikma.android.ui.search.BooksSearchResult
+import com.alhikma.android.ui.utils.keys.Routes
+import com.alhikma.android.ui.utils.reader.ReaderItemsBuilder
+import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataLangCodes
+import com.alhikma.android.ui.utils.text.textStyle
+import com.alhikma.android.ui.utils.text.toAnnotatedString
+import com.alhikma.android.ui.viewModels.SearchViewModel
+
+@Composable
+private fun BookSearchItem(
+    item: BooksSearchResult,
+    onNavigate: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = CardDefaults.outlinedCardBorder(),
+        onClick = onNavigate,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            NumberingCard(
+                numbering = ReaderItemsBuilder.buildNumbering(
+                    item.collectionName,
+                    item.book.number,
+                    item.langCode,
+                ),
+            )
+
+            metadataLangCodes(item.langCode).forEach { langCode ->
+                val title = when (langCode) {
+                    "ar" -> item.titleAr
+                    else -> item.title
+                }
+                title?.let {
+                    Text(
+                        text = it.toAnnotatedString(),
+                        style = textStyle(
+                            langCode = langCode,
+                            fontSize = typography.titleSmall.fontSize,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    )
+                }
+            }
+
+            BookMetaInfoCard(stringResource(R.string.totalHadiths, item.hadithCount))
+        }
+    }
+}
+
+@Composable
+fun BookSearchResults(vm: SearchViewModel, listState: LazyListState) {
+    val navController = LocalNavHostController.current
+    val booksSearchResults = vm.booksSearchResults.collectAsLazyPagingItems()
+    val quickSearchResults by vm.quickBookResults.collectAsState()
+    val isLoading = booksSearchResults.loadState.refresh is LoadState.Loading
+
+
+    if (isLoading) {
+        Loader(fill = true)
+        return
+    }
+
+
+    if (booksSearchResults.itemCount == 0 && quickSearchResults.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp), contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "No results found",
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        }
+        return
+    }
+
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 100.dp),
+    ) {
+        items(
+            count = quickSearchResults.size,
+            key = { index ->
+                val item = quickSearchResults[index]
+                "${item.bookId}-${item.collectionId}-quick"
+            },
+        ) { index ->
+            val item = quickSearchResults[index]
+            QuickHadithSearchResult(
+                title = buildAnnotatedString {
+                    append("${item.bookNumber}. ${item.bookTitle}")
+                },
+                description = {
+                    Text(
+                        text = item.collectionName,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Normal,
+                    )
+                },
+            ) {
+                navController.safeNavigate(Routes.READER.args(item.bookId))
+            }
+        }
+
+        item {
+            SearchResultCount(
+                text = if (booksSearchResults.itemCount == 1) {
+                    stringResource(R.string.one_result_found)
+                } else {
+                    stringResource(R.string.n_results_found, booksSearchResults.itemCount)
+                }
+            )
+        }
+
+        items(
+            booksSearchResults.itemCount,
+            key = { index ->
+                val item = booksSearchResults[index]
+                "${item?.book?.id}-${item?.book?.collectionId}-$index"
+            },
+        ) { index ->
+            val item = booksSearchResults[index]
+            if (item != null) {
+                BookSearchItem(item) {
+                    navController.safeNavigate(Routes.READER.args(item.book.id))
+                }
+            }
+        }
+    }
+}

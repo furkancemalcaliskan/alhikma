@@ -96,10 +96,11 @@
     <string name="github_description">مسائل رپورٹ کرنے یا تعاون کے لیے ایپ کی GitHub ریپوزٹری دیکھیں</string>
     <string name="privacy_policy">پرائیویسی پالیسی</string>
     <string name="about_us">ہمارے بارے میں</string>
+    <string name="original_project">اصل منصوبہ</string>
     <string name="rate_app">ایپ کو ریٹ کریں</string>
     <string name="share_app">ایپ شیئر کریں</string>
 
-    <string name="share_app_msg">SunnahApp ایک مفت اور اوپن سورس ایپ ہے جس کے ذریعے آپ نبی ﷺ کی سنت
+    <string name="share_app_msg">Al-Hikma ایک مفت اور اوپن سورس ایپ ہے جس کے ذریعے آپ نبی ﷺ کی سنت
         پڑھ اور دریافت کر سکتے ہیں۔ اس میں خوبصورت اور آسان انٹرفیس کے ساتھ ترجمہ، ایڈوانس سرچ، یاد
         دہانی اور بہت سے مفید فیچرز شامل ہیں۔ \n\nابھی ڈاؤن لوڈ کریں:\n%s</string>
 
