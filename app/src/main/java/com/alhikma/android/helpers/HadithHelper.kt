@@ -3,21 +3,10 @@ package com.alhikma.android.helpers
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.graphics.Color
-import androidx.core.text.parseAsHtml
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alhikma.android.R
-import com.alhikma.android.db.entities.v2.HadithBlockType
 import com.alhikma.android.db.entities.v2.HadithGradeEntity
 import com.alhikma.android.db.entities.v2.HadithGradeType
 import com.alhikma.android.db.relations.HadithWithContents
-import com.alhikma.android.repository.hadith.HadithRepository
-import com.alhikma.android.ui.models.HadithOfTheDay
-import com.alhikma.android.ui.models.HadithOfTheDayHolder
-import com.alhikma.android.ui.utils.keys.Keys
-import com.alhikma.android.ui.utils.preferences.ReaderPreferences
-import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
-import java.util.Date
 
 data class HadithGradeText(
     val type: HadithGradeType,
@@ -98,74 +87,6 @@ object HadithHelper {
                 grade.label,
                 texts.second,
             ).filter { it.isNotEmpty() },
-        )
-    }
-
-    suspend fun getHadithOfTheDay(repo: HadithRepository): HadithOfTheDay? {
-        val hotdKey = stringPreferencesKey(Keys.HADITH_OF_THE_DAY)
-
-        val hotdValue = DataStoreManager.readFirst(hotdKey, "")
-        val hotdHolder = HadithOfTheDayHolder.parse(hotdValue)
-
-        if (hotdHolder != null) {
-            val langCode = ReaderPreferences.getHadithTranslation()
-            val cached = repo.getHotd(hotdHolder.hadithId, langCode)
-
-            if (cached != null) {
-                return cached
-            }
-
-            DataStoreManager.write(hotdKey, "")
-        }
-
-        val minPreviewLength = 50
-        val maxPreviewLength = 300
-        var attempts = 0
-
-        while (attempts <= 100) {
-            val hwc = repo.getRandomSahihHadith() ?: break
-
-            val preview = hwc.hotdPreviewText()
-            val length = preview
-                ?.parseAsHtml()
-                ?.toString()?.length ?: 0
-
-            if (length in minPreviewLength..maxPreviewLength) {
-                return persistHotd(hotdKey, repo, hwc)
-            }
-
-            attempts++
-        }
-
-        return null
-    }
-
-    private fun HadithWithContents.hotdPreviewText(): String? {
-        val blocks = contents.firstOrNull { it.lang != "ar" }?.blocks ?: return null
-
-        return buildString {
-            blocks.forEach { block ->
-                if (block.type == HadithBlockType.NARRATOR || block.type == HadithBlockType.MATN) {
-                    block.text?.let { append(it) }
-                }
-            }
-        }.takeIf { it.isNotBlank() }
-    }
-
-    private suspend fun persistHotd(
-        key: Preferences.Key<String>,
-        repo: HadithRepository,
-        hwc: HadithWithContents,
-    ): HadithOfTheDay {
-        val holder = HadithOfTheDayHolder(hwc.hadithId, Date(System.currentTimeMillis()))
-
-        DataStoreManager.write(key, holder.toString())
-
-        val langCode = ReaderPreferences.getHadithTranslation()
-
-        return HadithOfTheDay(
-            hwc = hwc,
-            collectionName = repo.getCollectionName(hwc.hadith.collectionId, langCode),
         )
     }
 

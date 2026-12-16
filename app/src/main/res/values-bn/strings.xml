@@ -14,11 +14,6 @@
     <string name="goBack">ফিরে যান</string>
     <string name="copy">কপি</string>
     <string name="selectAll">সব নির্বাচন</string>
-    <string name="enable">চালু করুন</string>
-    <string name="disable">বন্ধ করুন</string>
-    <string name="enabled">চালু</string>
-    <string name="disabled">বন্ধ</string>
-    <string name="allow">অনুমতি দিন</string>
     <string name="downloading">ডাউনলোড হচ্ছে…</string>
     <string name="downloaded">ডাউনলোড হয়েছে</string>
     <string name="viewAll">সব দেখুন</string>
@@ -201,7 +196,6 @@
 
     <string name="paste_reference_github_issue">হাদীস রেফারেন্স ক্লিপবোর্ডে কপি হয়েছে। GitHub issue-তে পেস্ট করুন।</string>
 
-    <string name="hadith_of_the_day">আজকের হাদীস</string>
 
     <string name="hadith_options">হাদীস অপশন</string>
 
@@ -266,16 +260,6 @@
     <string name="resource_download_source_desc">একটি উৎস কাজ না করলে অন্য উৎস থেকে হাদীস ডাউনলোড করতে পারবেন।</string>
 
     <string name="open_github_issues">GitHub issues খুলুন</string>
-
-    <string name="daily_reminder">দৈনিক স্মরণ</string>
-
-    <string name="daily_reminder_desc">প্রতিদিন হাদীসের স্মরণ পাবেন।</string>
-
-    <string name="notification_permission">নোটিফিকেশন অনুমতি</string>
-
-    <string name="notification_permission_desc">দৈনিক হাদীস স্মরণ পেতে নোটিফিকেশন অনুমতি দিন।</string>
-
-    <string name="download_collection_first">এই সুবিধা ব্যবহার করতে আগে অন্তত একটি হাদীস সংগ্রহ ডাউনলোড করুন।</string>
 
     <string name="setting_up">সেটআপ হচ্ছে… %1$d%%। কয়েক সেকেন্ড লাগবে।</string>
     <string name="downloadingTranslationProgress">অনুবাদ ডাউনলোড হচ্ছে… %1$d%%</string>

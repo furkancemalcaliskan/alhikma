@@ -14,11 +14,6 @@
     <string name="goBack">واپس جائیں</string>
     <string name="copy">کاپی کریں</string>
     <string name="selectAll">سبھی کو منتخب کریں</string>
-    <string name="enable">فعال کریں</string>
-    <string name="disable">غیرفعال کریں</string>
-    <string name="enabled">فعال</string>
-    <string name="disabled">غیرفعال</string>
-    <string name="allow">اجازت دیں</string>
     <string name="downloading">ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="downloaded">ڈاؤن لوڈ مکمل</string>
     <string name="viewAll">سب دیکھیں</string>
@@ -209,7 +204,6 @@
     <string name="paste_reference_github_issue">حدیث ریفرنس کلپ بورڈ میں کاپی ہو گیا ہے۔ براہِ کرم
         اسے GitHub issue میں پیسٹ کریں۔</string>
 
-    <string name="hadith_of_the_day">آج کی حدیث</string>
 
     <string name="hadith_options">حدیث آپشنز</string>
 
@@ -275,18 +269,6 @@
         سورس سے ڈاؤن لوڈ کریں۔</string>
 
     <string name="open_github_issues">GitHub issues کھولیں</string>
-
-    <string name="daily_reminder">روزانہ یاد دہانی</string>
-
-    <string name="daily_reminder_desc">روزانہ حدیث کی یاد دہانی حاصل کریں۔</string>
-
-    <string name="notification_permission">نوٹیفکیشن اجازت</string>
-
-    <string name="notification_permission_desc">روزانہ حدیث یاد دہانی حاصل کرنے کے لیے نوٹیفکیشن کی
-        اجازت دیں۔</string>
-
-    <string name="download_collection_first">اس فیچر کے استعمال کے لیے پہلے کم از کم ایک حدیث کلیکشن
-        ڈاؤن لوڈ کریں۔</string>
 
     <string name="setting_up">سیٹ اپ ہو رہا ہے… %1$d%%۔ اس میں چند سیکنڈ لگ سکتے ہیں۔</string>
     <string name="downloadingTranslationProgress">ترجمہ ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>

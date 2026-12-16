@@ -227,22 +227,4 @@ interface HadithDao {
         """
     )
     suspend fun getNarratorIdsForHadith(hadithId: String, source: String = "scholars"): List<Int>
-
-    // ────────────────────────────────────────────────────────────────────────
-
-    @Query(
-        """
-        SELECT h.id FROM hadiths AS h
-        WHERE NOT EXISTS (
-            SELECT 1 FROM hadith_grades AS g WHERE g.hadith_id = h.id
-        )
-        OR EXISTS (
-            SELECT 1 FROM hadith_grades AS g
-            WHERE g.hadith_id = h.id AND g.grade_id LIKE 'sahih%'
-        )
-        ORDER BY RANDOM()
-        LIMIT 1
-        """
-    )
-    suspend fun getRandomSahihHadithId(): String?
 }

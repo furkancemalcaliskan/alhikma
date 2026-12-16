@@ -22,7 +22,6 @@ import com.alhikma.android.api.DownloadSourceUtils
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.components.common.SwitchItem
-import com.alhikma.android.ui.components.settings.DailyReminderSheet
 import com.alhikma.android.ui.components.settings.HadithTextOptionsSheet
 import com.alhikma.android.ui.components.settings.LayoutOptionSheet
 import com.alhikma.android.ui.components.settings.ListItemCategoryLabel
@@ -30,7 +29,6 @@ import com.alhikma.android.ui.components.settings.ResourceDownloadSrcSheet
 import com.alhikma.android.ui.components.settings.SettingsItem
 import com.alhikma.android.ui.components.settings.TextSizeSheet
 import com.alhikma.android.ui.utils.ThemeUtils
-import com.alhikma.android.ui.utils.app.AppUtils
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_IS_SANAD_ENABLED
@@ -50,7 +48,6 @@ fun SettingsScreen(
 
     val themeMode = ThemeUtils.observeThemeMode()
 
-    var showDailyReminderSheet by remember { mutableStateOf(false) }
     var showLayoutOptionSheet by remember { mutableStateOf(false) }
     var showTextSizesSheet by remember { mutableStateOf(false) }
     var showHadithTextOptionsSheet by remember { mutableStateOf(false) }
@@ -91,12 +88,6 @@ fun SettingsScreen(
                     subtitle = ThemeUtils.resolveThemeModeLabel(themeMode),
                     icon = R.drawable.ic_theme,
                 ) { navController.navigate(Routes.SETTINGS_THEME) }
-
-                SettingsItem(
-                    title = R.string.daily_reminder,
-                    subtitle = AppUtils.observeDailyReminderEnabled(),
-                    icon = R.drawable.bell,
-                ) { showDailyReminderSheet = true }
             }
 
             ListItemCategoryLabel(title = stringResource(R.string.reader_settings))
@@ -153,13 +144,6 @@ fun SettingsScreen(
                     navController.navigate(Routes.APP_LOGS)
                 }
             }
-
-            DailyReminderSheet(
-                isOpen = showDailyReminderSheet,
-                onClose = {
-                    showDailyReminderSheet = false
-                },
-            )
 
             LayoutOptionSheet(isOpen = showLayoutOptionSheet) {
                 showLayoutOptionSheet = false

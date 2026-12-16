@@ -171,7 +171,6 @@ dependencies {
     implementation(libs.androidx.room3.paging)
     implementation(libs.androidx.sqlite.bundled)
 
-    implementation(libs.accompanist.permissions)
     implementation(libs.protobuf.java)
 }
 
