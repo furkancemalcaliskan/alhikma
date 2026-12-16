@@ -52,6 +52,7 @@ import com.alhikma.android.ui.utils.app.UpdateManager
 import com.alhikma.android.ui.utils.keys.Routes
 import kotlinx.coroutines.launch
 
+private const val HomeArtworkScale = 1.25f
 private val SearchButtonSize = 48.dp
 private val SearchButtonClearance = SearchButtonSize + 32.dp
 
@@ -59,7 +60,7 @@ private val SearchButtonClearance = SearchButtonSize + 32.dp
 @Composable
 fun HomeScreen() {
     val navController = LocalNavHostController.current
-    val scrollBehavior = rememberArtworkTopAppBarScrollBehavior()
+    val scrollBehavior = rememberArtworkTopAppBarScrollBehavior(artworkScale = HomeArtworkScale)
     val sections = HadithCollectionSection.entries
     val pagerState = rememberPagerState(pageCount = { sections.size })
     val scope = rememberCoroutineScope()
@@ -77,6 +78,7 @@ fun HomeScreen() {
             Column(Modifier.background(colorScheme.surfaceContainer)) {
                 ArtworkTopAppBar(
                     scrollBehavior = scrollBehavior,
+                    artworkScale = HomeArtworkScale,
                     artwork = { height ->
                         Icon(
                             painter = painterResource(R.drawable.ic_muhammad_calligraphy),
