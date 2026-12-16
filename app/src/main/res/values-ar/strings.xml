@@ -59,7 +59,6 @@
     <string name="searchIndexingInProgress">جارٍ تجهيز بحث الأحاديث. قد تكون النتائج غير مكتملة حتى ينتهي الفهرسة.</string>
 
     <string name="app_version">إصدار التطبيق</string>
-    <string name="menu">القائمة</string>
     <string name="settings">الإعدادات</string>
     <string name="app_settings">إعدادات التطبيق</string>
     <string name="reader_settings">إعدادات القارئ</string>

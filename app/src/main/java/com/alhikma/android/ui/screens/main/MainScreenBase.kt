@@ -12,5 +12,5 @@ sealed class MainScreenBase(
 ) {
     data object Home : MainScreenBase(Routes.HOME, R.string.home, R.drawable.ic_home)
     data object Library : MainScreenBase(Routes.LIBRARY, R.string.library, R.drawable.ic_library)
-    data object Search : MainScreenBase(Routes.SEARCH, R.string.search, R.drawable.ic_search)
+    data object Settings : MainScreenBase(Routes.SETTINGS_TAB, R.string.settings, R.drawable.ic_settings)
 }

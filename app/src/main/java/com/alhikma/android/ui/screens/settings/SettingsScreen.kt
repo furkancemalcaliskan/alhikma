@@ -2,11 +2,14 @@ package com.alhikma.android.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +44,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(
     showReaderSettingsOnly: Boolean = false,
+    isMainTab: Boolean = false,
 ) {
     val navController = LocalNavHostController.current
     val context = LocalContext.current
@@ -65,7 +69,19 @@ fun SettingsScreen(
         selectedLocale?.second ?: ""
     }
 
-    Scaffold(topBar = { AppBar(title = stringResource(R.string.settings)) }) { paddingValues ->
+    Scaffold(
+        contentWindowInsets = if (isMainTab) {
+            ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
+        topBar = {
+            AppBar(
+                title = stringResource(R.string.settings),
+                showNavigationIcon = !isMainTab,
+            )
+        },
+    ) { paddingValues ->
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
@@ -142,6 +158,15 @@ fun SettingsScreen(
                     subtitle = R.string.app_logs_desc,
                 ) {
                     navController.navigate(Routes.APP_LOGS)
+                }
+
+                ListItemCategoryLabel(title = stringResource(R.string.app_name))
+
+                SettingsItem(
+                    title = R.string.about_us,
+                    icon = R.drawable.ic_info,
+                ) {
+                    navController.navigate(Routes.ABOUT_US)
                 }
             }
 

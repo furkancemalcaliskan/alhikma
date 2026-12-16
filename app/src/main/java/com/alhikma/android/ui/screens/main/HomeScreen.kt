@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,13 +28,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
 import com.alhikma.android.ui.LocalNavHostController
-import com.alhikma.android.ui.components.IndexMenuButton
 import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.components.hadith.HadithCollectionList
 import com.alhikma.android.ui.components.homepage.AppUpdateBanner
 import com.alhikma.android.ui.components.homepage.TranslationUpdateBanner
 import com.alhikma.android.ui.safeNavigate
 import com.alhikma.android.ui.utils.keys.Routes
+
+private val SearchButtonSize = 48.dp
+private val SearchButtonClearance = SearchButtonSize + 32.dp
 
 @Composable
 fun HomeScreen() {
@@ -65,17 +69,29 @@ fun HomeScreen() {
                         )
                     }
                 },
-                actions = {
-                    IndexMenuButton()
-                },
             )
+        },
+        floatingActionButton = {
+            SmallFloatingActionButton(
+                onClick = { navController.safeNavigate(Routes.SEARCH) },
+                modifier = Modifier.size(SearchButtonSize),
+                containerColor = colorScheme.primaryContainer,
+                contentColor = colorScheme.onPrimaryContainer,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_search),
+                    contentDescription = stringResource(R.string.search),
+                )
+            }
         },
     ) {
         Column(
             Modifier
                 .fillMaxSize()
                 .padding(it)
+                .consumeWindowInsets(it)
                 .verticalScroll(rememberScrollState())
+                .padding(bottom = SearchButtonClearance)
         ) {
             AppUpdateBanner()
             TranslationUpdateBanner()

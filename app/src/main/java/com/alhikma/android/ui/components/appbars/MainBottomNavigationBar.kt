@@ -25,7 +25,7 @@ fun MainBottomNavigationBar(navController: NavHostController) {
     val items = listOf(
         MainScreenBase.Home,
         MainScreenBase.Library,
-        MainScreenBase.Search,
+        MainScreenBase.Settings,
     )
 
     NavigationBar(
