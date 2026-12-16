@@ -3,14 +3,16 @@ package com.alhikma.android.ui.components.hadith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,13 +31,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.alhikma.android.Logger
 import com.alhikma.android.R
 import com.alhikma.android.db.entities.v2.CollectionType
 import com.alhikma.android.db.relations.CollectionWithTranslation
-import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataLangCodes
 import com.alhikma.android.ui.utils.text.textStyle
 import com.alhikma.android.ui.viewModels.CollectionListViewModel
 
@@ -93,59 +92,66 @@ fun HadithCollectionList(
                 )
             }
 
-            items
-                .chunked(2)
-                .forEach {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        it.forEach { cwt ->
-                            HadithCollectionItem(
-                                cwt = cwt,
-                                translationLangCode = translationLangCode,
-                            ) {
-                                onCollectionClick(cwt.collection.id)
-                            }
-                        }
-                    }
+            items.forEach { collection ->
+                HadithCollectionItem(
+                    cwt = collection,
+                    translationLangCode = translationLangCode,
+                ) {
+                    onCollectionClick(collection.collection.id)
                 }
+            }
         }
 
     }
 }
 
 @Composable
-private fun RowScope.HadithCollectionItem(
+private fun HadithCollectionItem(
     cwt: CollectionWithTranslation,
     translationLangCode: String,
     onClick: () -> Unit,
 ) {
+    val arabicTitle = cwt.getTitle("ar")
+    val translatedTitle = cwt.getTitle(translationLangCode)
+    val title = translatedTitle ?: arabicTitle
+    val titleLangCode = if (translatedTitle == null) "ar" else translationLangCode
+
     Surface(
-        modifier = Modifier.weight(1f),
+        modifier = Modifier.fillMaxWidth(),
         color = colorScheme.surfaceContainerLow,
-        shape = shapes.medium,
-        border = BorderStroke(1.dp, colorScheme.primary.alpha(0.15f)),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, colorScheme.outlineVariant),
+        shadowElevation = 1.dp,
         onClick = onClick,
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            metadataLangCodes(translationLangCode).forEach { langCode ->
-                cwt
-                    .getTitle(langCode)
-                    ?.let {
-                        Text(
-                            text = it,
-                            style = textStyle(
-                                langCode = langCode,
-                                fontSize = typography.titleSmall.fontSize,
-                                fontWeight = FontWeight.SemiBold,
-                            ),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                if (title != null) {
+                    Text(
+                        text = title,
+                        style = textStyle(
+                            langCode = titleLangCode,
+                            fontSize = typography.titleMedium.fontSize,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        color = colorScheme.onSurface,
+                    )
+                }
+            }
+
+            Box(modifier = Modifier.widthIn(max = 112.dp)) {
+                CollectionIcon(
+                    collectionId = cwt.collection.id,
+                    height = 52.dp,
+                    contentDescription = arabicTitle?.takeUnless { it == title },
+                )
             }
         }
     }
