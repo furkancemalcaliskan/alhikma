@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -14,6 +15,7 @@ import androidx.navigation.compose.rememberNavController
 import com.alhikma.android.ui.components.LastCrashReportDialog
 import com.alhikma.android.ui.components.appbars.MainBottomNavigationBar
 import com.alhikma.android.ui.components.reader.SettingUpOverlay
+import com.alhikma.android.ui.screens.settings.SettingsScreen
 import com.alhikma.android.ui.enterTransition
 import com.alhikma.android.ui.exitTransition
 import com.alhikma.android.ui.popEnterTransition
@@ -23,7 +25,8 @@ import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 
 @Composable
 private fun Content() {
-    val navController = rememberNavController()
+    // Older saved tab stacks can contain Search, which now lives in the outer graph.
+    val navController = key(Routes.SETTINGS_TAB) { rememberNavController() }
 
     Column {
         NavHost(
@@ -37,7 +40,7 @@ private fun Content() {
         ) {
             composable(Routes.HOME) { HomeScreen() }
             composable(Routes.LIBRARY) { LibraryScreen() }
-            composable(Routes.SEARCH) { SearchScreen(withBackButton = false) }
+            composable(Routes.SETTINGS_TAB) { SettingsScreen(isMainTab = true) }
         }
 
         MainBottomNavigationBar(navController)

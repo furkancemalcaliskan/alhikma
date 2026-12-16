@@ -41,6 +41,10 @@ private val items = listOf(
         R.drawable.ic_info, R.string.credits,
         onClick = NavigationHelper::openCredits,
     ),
+    AboutItem(
+        R.drawable.ic_share, R.string.share_app,
+        onClick = NavigationHelper::shareApp,
+    ),
 )
 
 @Composable
