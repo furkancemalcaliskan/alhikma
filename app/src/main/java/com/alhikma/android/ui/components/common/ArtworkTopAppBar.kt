@@ -34,9 +34,11 @@ private val CollapsedTitleSpacing = 4.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun rememberArtworkTopAppBarScrollBehavior(): TopAppBarScrollBehavior {
+internal fun rememberArtworkTopAppBarScrollBehavior(
+    artworkScale: Float = 1f,
+): TopAppBarScrollBehavior {
     // Only the artwork and spacing collapse, leaving the full title readable at any font scale.
-    val collapseDistance = (ExpandedArtworkHeight - CollapsedArtworkHeight) +
+    val collapseDistance = (ExpandedArtworkHeight - CollapsedArtworkHeight) * artworkScale +
         (ExpandedVerticalPadding - CollapsedVerticalPadding) * 2 +
         (ExpandedTitleSpacing - CollapsedTitleSpacing)
     val heightOffsetLimit = with(LocalDensity.current) { -collapseDistance.toPx() }
@@ -62,10 +64,11 @@ internal fun ArtworkTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior,
     artwork: @Composable (height: Dp) -> Unit,
     onBack: (() -> Unit)? = null,
+    artworkScale: Float = 1f,
     title: @Composable () -> Unit,
 ) {
     val fraction = scrollBehavior.state.collapsedFraction
-    val artworkHeight = lerp(ExpandedArtworkHeight, CollapsedArtworkHeight, fraction)
+    val artworkHeight = lerp(ExpandedArtworkHeight, CollapsedArtworkHeight, fraction) * artworkScale
     val verticalPadding = lerp(ExpandedVerticalPadding, CollapsedVerticalPadding, fraction)
     val titleSpacing = lerp(ExpandedTitleSpacing, CollapsedTitleSpacing, fraction)
 

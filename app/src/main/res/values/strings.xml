@@ -252,8 +252,19 @@
 
     <string name="sunnah_header_title">Hadith collections for learning the Sunnah of Muhammad ﷺ</string>
     <string name="sunnah_header_title_turkish" translatable="false">Hz. Muhammed’in (sav) sünnetini öğrendiğimiz hadis koleksiyonları</string>
-    <string name="primaryCollections">Primary Collections</string>
-    <string name="selection">Selection</string>
+    <string name="hadith_tab_two_sahihs">The Two Sahihs</string>
+    <string name="hadith_tab_sunan_muwatta">The Four Sunan &amp; Muwatta</string>
+    <string name="hadith_tab_selections">Selections</string>
+    <string name="hadith_sahih_collection">Sahih collection</string>
+    <string name="collection_compiler_bukhari">Muhammad ibn Ismail al-Bukhari</string>
+    <string name="collection_compiler_muslim">Muslim ibn al-Hajjaj</string>
+    <string name="collection_compiler_nasai">Ahmad ibn Shu’ayb al-Nasa’i</string>
+    <string name="collection_compiler_abudawud">Abu Dawud Sulayman ibn al-Ash’ath</string>
+    <string name="collection_compiler_tirmidhi">Muhammad ibn Isa al-Tirmidhi</string>
+    <string name="collection_compiler_ibnmajah">Muhammad ibn Yazid Ibn Majah</string>
+    <string name="collection_compiler_malik">Malik ibn Anas</string>
+    <string name="collection_compilers_forty">Al-Nawawi • Ezzeddin Ibrahim and Denys Johnson-Davies • Shah Waliullah Dehlawi</string>
+    <string name="collection_compiler_nawawi">Yahya ibn Sharaf al-Nawawi</string>
 
     <string name="noUrduTranslation">Urdu translation is not available for this item.</string>
     <string name="noBanglaTranslation">Bengali translation is not available for this item.</string>

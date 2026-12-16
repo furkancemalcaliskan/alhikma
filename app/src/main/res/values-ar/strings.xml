@@ -293,8 +293,19 @@
     <string name="msgTranslationUpdateAvailable">يتوفر إصدار أحدث من ترجمتك.</string>
 
     <string name="sunnah_header_title">مجموعات الأحاديث التي نتعلّم منها سُنّة النبي محمد ﷺ</string>
-    <string name="primaryCollections">المجموعات الأساسية</string>
-    <string name="selection">مجموعات مختارة</string>
+    <string name="hadith_tab_two_sahihs">الصحيحان</string>
+    <string name="hadith_tab_sunan_muwatta">السنن الأربعة والموطأ</string>
+    <string name="hadith_tab_selections">مختارات</string>
+    <string name="hadith_sahih_collection">مجموعة أحاديث صحيحة</string>
+    <string name="collection_compiler_bukhari">محمد بن إسماعيل البخاري</string>
+    <string name="collection_compiler_muslim">مسلم بن الحجاج</string>
+    <string name="collection_compiler_nasai">أحمد بن شعيب النسائي</string>
+    <string name="collection_compiler_abudawud">أبو داود سليمان بن الأشعث</string>
+    <string name="collection_compiler_tirmidhi">محمد بن عيسى الترمذي</string>
+    <string name="collection_compiler_ibnmajah">محمد بن يزيد ابن ماجه</string>
+    <string name="collection_compiler_malik">مالك بن أنس</string>
+    <string name="collection_compilers_forty">النووي • عز الدين إبراهيم ودنيس جونسون ديفيز • شاه ولي الله الدهلوي</string>
+    <string name="collection_compiler_nawawi">يحيى بن شرف النووي</string>
 
     <string name="noUrduTranslation">ترجمة الأردية غير متوفرة لهذا الحديث حالياً.</string>
     <string name="noBanglaTranslation">ترجمة البنغالية غير متوفرة لهذا الحديث حالياً.</string>

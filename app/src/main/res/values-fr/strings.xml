@@ -293,8 +293,19 @@
     <string name="msgTranslationUpdateAvailable">Une version plus récente de votre traduction est disponible.</string>
 
     <string name="sunnah_header_title">Recueils de hadiths pour connaître la Sunna de Muhammad ﷺ</string>
-    <string name="primaryCollections">Collections principales</string>
-    <string name="selection">Sélection</string>
+    <string name="hadith_tab_two_sahihs">Les deux Sahih</string>
+    <string name="hadith_tab_sunan_muwatta">Les quatre Sunan et le Muwatta</string>
+    <string name="hadith_tab_selections">Sélections</string>
+    <string name="hadith_sahih_collection">Recueil de hadiths authentiques</string>
+    <string name="collection_compiler_bukhari">Muhammad ibn Ismail al-Bukhari</string>
+    <string name="collection_compiler_muslim">Muslim ibn al-Hajjaj</string>
+    <string name="collection_compiler_nasai">Ahmad ibn Shu’ayb al-Nasa’i</string>
+    <string name="collection_compiler_abudawud">Abu Dawud Sulayman ibn al-Ash’ath</string>
+    <string name="collection_compiler_tirmidhi">Muhammad ibn Isa al-Tirmidhi</string>
+    <string name="collection_compiler_ibnmajah">Muhammad ibn Yazid Ibn Majah</string>
+    <string name="collection_compiler_malik">Malik ibn Anas</string>
+    <string name="collection_compilers_forty">Al-Nawawi • Ezzeddin Ibrahim et Denys Johnson-Davies • Shah Waliullah Dehlawi</string>
+    <string name="collection_compiler_nawawi">Yahya ibn Sharaf al-Nawawi</string>
 
     <string name="noUrduTranslation">La traduction en ourdou n\'est pas disponible pour cet élément.</string>
     <string name="noBanglaTranslation">La traduction en bengali n\'est pas disponible pour cet élément.</string>

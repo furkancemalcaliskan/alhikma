@@ -302,8 +302,19 @@
     <string name="msgTranslationUpdateAvailable">آپ کے ترجمے کا نیا ورژن دستیاب ہے۔</string>
 
     <string name="sunnah_header_title">محمد ﷺ کی سنت سیکھنے کے لیے احادیث کے مجموعے</string>
-    <string name="primaryCollections">بنیادی مجموعے</string>
-    <string name="selection">منتخب مجموعے</string>
+    <string name="hadith_tab_two_sahihs">صحیحین</string>
+    <string name="hadith_tab_sunan_muwatta">سنن اربعہ اور موطأ</string>
+    <string name="hadith_tab_selections">منتخب مجموعے</string>
+    <string name="hadith_sahih_collection">صحیح احادیث کا مجموعہ</string>
+    <string name="collection_compiler_bukhari">محمد بن اسماعیل بخاری</string>
+    <string name="collection_compiler_muslim">مسلم بن حجاج</string>
+    <string name="collection_compiler_nasai">احمد بن شعیب نسائی</string>
+    <string name="collection_compiler_abudawud">ابو داؤد سلیمان بن اشعث</string>
+    <string name="collection_compiler_tirmidhi">محمد بن عیسیٰ ترمذی</string>
+    <string name="collection_compiler_ibnmajah">محمد بن یزید ابن ماجہ</string>
+    <string name="collection_compiler_malik">مالک بن انس</string>
+    <string name="collection_compilers_forty">نووی • عز الدین ابراہیم اور ڈینس جانسن ڈیوس • شاہ ولی اللہ دہلوی</string>
+    <string name="collection_compiler_nawawi">یحییٰ بن شرف نووی</string>
 
     <string name="noUrduTranslation">اس حدیث کا اردو ترجمہ ابھی دستیاب نہیں ہے۔</string>
     <string name="noBanglaTranslation">اس حدیث کا بنگالی ترجمہ ابھی دستیاب نہیں ہے۔</string>

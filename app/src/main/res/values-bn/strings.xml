@@ -293,8 +293,19 @@
     <string name="msgTranslationUpdateAvailable">আপনার অনুবাদের নতুন সংস্করণ পাওয়া যাচ্ছে।</string>
 
     <string name="sunnah_header_title">মুহাম্মদ ﷺ-এর সুন্নাহ শেখার হাদীস সংকলন</string>
-    <string name="primaryCollections">প্রধান সংগ্রহ</string>
-    <string name="selection">নির্বাচিত সংগ্রহ</string>
+    <string name="hadith_tab_two_sahihs">দুই সহীহ গ্রন্থ</string>
+    <string name="hadith_tab_sunan_muwatta">চার সুনান ও মুয়াত্তা</string>
+    <string name="hadith_tab_selections">নির্বাচিত সংকলন</string>
+    <string name="hadith_sahih_collection">সহীহ হাদীস সংকলন</string>
+    <string name="collection_compiler_bukhari">মুহাম্মদ ইবন ইসমাঈল আল-বুখারী</string>
+    <string name="collection_compiler_muslim">মুসলিম ইবন আল-হাজ্জাজ</string>
+    <string name="collection_compiler_nasai">আহমাদ ইবন শু‘আইব আন-নাসাঈ</string>
+    <string name="collection_compiler_abudawud">আবু দাউদ সুলাইমান ইবন আল-আশ‘আস</string>
+    <string name="collection_compiler_tirmidhi">মুহাম্মদ ইবন ঈসা আত-তিরমিযী</string>
+    <string name="collection_compiler_ibnmajah">মুহাম্মদ ইবন ইয়াযীদ ইবন মাজাহ</string>
+    <string name="collection_compiler_malik">মালিক ইবন আনাস</string>
+    <string name="collection_compilers_forty">আন-নববী • ইজ্জুদ্দীন ইবরাহীম ও ডেনিস জনসন-ডেভিস • শাহ ওয়ালিউল্লাহ দেহলভী</string>
+    <string name="collection_compiler_nawawi">ইয়াহইয়া ইবন শারাফ আন-নববী</string>
 
     <string name="noUrduTranslation">এই হাদীসের উর্দু অনুবাদ এখনো নেই।</string>
     <string name="noBanglaTranslation">এই হাদীসের বাংলা অনুবাদ এখনো নেই।</string>
