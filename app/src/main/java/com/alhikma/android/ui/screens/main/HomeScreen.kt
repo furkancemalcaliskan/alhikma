@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -24,7 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
 import com.alhikma.android.ui.LocalNavHostController
@@ -33,6 +38,7 @@ import com.alhikma.android.ui.components.hadith.HadithCollectionList
 import com.alhikma.android.ui.components.homepage.AppUpdateBanner
 import com.alhikma.android.ui.components.homepage.TranslationUpdateBanner
 import com.alhikma.android.ui.safeNavigate
+import com.alhikma.android.ui.utils.app.LocalAppLocale
 import com.alhikma.android.ui.utils.keys.Routes
 
 private val SearchButtonSize = 48.dp
@@ -95,11 +101,47 @@ fun HomeScreen() {
         ) {
             AppUpdateBanner()
             TranslationUpdateBanner()
+            SunnahHeader()
             HadithCollectionList(
                 onCollectionClick = { collectionId ->
                     navController.safeNavigate(route = Routes.BOOKS_INDEX.arg(collectionId))
                 },
             )
         }
+    }
+}
+
+@Composable
+private fun SunnahHeader() {
+    // The header also has Turkish copy when the app follows the device language.
+    val title = if (LocalAppLocale.current.platformLocale.language == "tr") {
+        R.string.sunnah_header_title_turkish
+    } else {
+        R.string.sunnah_header_title
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_muhammad_calligraphy),
+            contentDescription = null,
+            modifier = Modifier.size(width = 88.dp, height = 80.dp),
+            tint = colorScheme.primary,
+        )
+
+        Text(
+            text = stringResource(title),
+            modifier = Modifier
+                .widthIn(max = 420.dp)
+                .semantics { heading() },
+            style = typography.titleMedium,
+            color = colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
     }
 }

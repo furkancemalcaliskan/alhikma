@@ -250,6 +250,8 @@
     <string name="comingSoon">Coming soon</string>
     <string name="msgTranslationUpdateAvailable">A newer version of your translation is available.</string>
 
+    <string name="sunnah_header_title">Hadith collections for learning the Sunnah of Muhammad ﷺ</string>
+    <string name="sunnah_header_title_turkish" translatable="false">Hz. Muhammed’in (sav) sünnetini öğrendiğimiz hadis koleksiyonları</string>
     <string name="primaryCollections">Primary Collections</string>
     <string name="selection">Selection</string>
 
