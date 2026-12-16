@@ -22,7 +22,6 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -43,10 +42,6 @@ import kotlin.math.pow
 fun AppUpdateBanner() {
     val context = LocalContext.current
     val updateAvailable by UpdateManager.updateAvailable.collectAsState()
-
-    LaunchedEffect(Unit) {
-        UpdateManager.ensureAppUpdatesRefreshed()
-    }
 
     if (!updateAvailable) return
 
