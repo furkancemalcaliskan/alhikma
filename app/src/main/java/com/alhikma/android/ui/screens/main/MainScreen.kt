@@ -5,21 +5,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.NavHost
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.alhikma.android.ui.ScreenNavHost
 import com.alhikma.android.ui.components.LastCrashReportDialog
 import com.alhikma.android.ui.components.appbars.MainBottomNavigationBar
 import com.alhikma.android.ui.components.reader.SettingUpOverlay
 import com.alhikma.android.ui.screens.settings.SettingsScreen
-import com.alhikma.android.ui.enterTransition
-import com.alhikma.android.ui.exitTransition
-import com.alhikma.android.ui.popEnterTransition
-import com.alhikma.android.ui.popExitTransition
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 
@@ -27,23 +30,39 @@ import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 private fun Content() {
     // Older saved tab stacks can contain Search, which now lives in the outer graph.
     val navController = key(Routes.SETTINGS_TAB) { rememberNavController() }
+    val currentEntry by navController.currentBackStackEntryAsState()
+    var instantTargetId by remember { mutableStateOf<String?>(null) }
+    var homeVisit by rememberSaveable { mutableIntStateOf(0) }
 
     Column {
-        NavHost(
+        ScreenNavHost(
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.weight(1f),
-            enterTransition = { enterTransition },
-            exitTransition = { exitTransition },
-            popEnterTransition = { popEnterTransition },
-            popExitTransition = { popExitTransition },
+            skipTransitionTo = { it.id == instantTargetId },
         ) {
-            composable(Routes.HOME) { HomeScreen() }
+            composable(Routes.HOME) {
+                key(homeVisit) { HomeScreen() }
+            }
             composable(Routes.LIBRARY) { LibraryScreen() }
             composable(Routes.SETTINGS_TAB) { SettingsScreen(isMainTab = true) }
         }
 
-        MainBottomNavigationBar(navController)
+        MainBottomNavigationBar(selectedRoute = currentEntry?.destination?.route) { route ->
+            val previousRoute = navController.currentDestination?.route
+            if (route != previousRoute) {
+                navController.navigate(route) {
+                    popUpTo(navController.graph.findStartDestination().id)
+                    launchSingleTop = true
+                }
+                instantTargetId = navController.currentBackStackEntry?.id
+
+                // Home stays on the back stack. Start a fresh visit when it is shown again.
+                if (previousRoute == Routes.HOME) {
+                    homeVisit++
+                }
+            }
+        }
     }
 }
 

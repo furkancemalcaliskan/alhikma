@@ -1,10 +1,6 @@
 package com.alhikma.android.ui
 
 import android.content.Intent
-import androidx.compose.animation.AnimatedContentScope
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -13,13 +9,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
-import androidx.navigation.NamedNavArgument
-import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
-import androidx.navigation.NavDeepLink
-import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
@@ -41,42 +32,11 @@ import com.alhikma.android.ui.utils.keys.Keys
 import com.alhikma.android.ui.utils.keys.Routes
 import kotlinx.coroutines.flow.StateFlow
 
-val enterTransition = slideInHorizontally(
-    initialOffsetX = { fullWidth -> fullWidth }, animationSpec = tween(durationMillis = 100)
-)
-val exitTransition = slideOutHorizontally(
-    targetOffsetX = { fullWidth -> -fullWidth }, animationSpec = tween(durationMillis = 100)
-)
-val popEnterTransition = slideInHorizontally(
-    initialOffsetX = { fullWidth -> -fullWidth }, animationSpec = tween(durationMillis = 100)
-)
-val popExitTransition = slideOutHorizontally(
-    targetOffsetX = { fullWidth -> fullWidth }, animationSpec = tween(durationMillis = 100)
-)
-
 fun NavController.safeNavigate(route: String) {
     navigate(route) {
         launchSingleTop = true
         restoreState = true
     }
-}
-
-private fun NavGraphBuilder.route(
-    route: String,
-    arguments: List<NamedNavArgument> = emptyList(),
-    deepLinks: List<NavDeepLink> = emptyList(),
-    content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit,
-) {
-    composable(
-        route = route,
-        arguments = arguments,
-        deepLinks = deepLinks,
-        enterTransition = { enterTransition },
-        exitTransition = { exitTransition },
-        popEnterTransition = { popEnterTransition },
-        popExitTransition = { popExitTransition },
-        content = content
-    )
 }
 
 @Composable
@@ -97,31 +57,30 @@ fun MainApp(intentFlow: StateFlow<Intent?>) {
 
     CompositionLocalProvider(LocalNavHostController provides navController) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            NavHost(
+            ScreenNavHost(
                 navController = navController,
                 startDestination = Routes.MAIN,
-//                startDestination = Routes.READER.args("muslim_bintroduction"),
             ) {
-                route(Routes.MAIN) { MainScreen() }
-                route(Routes.SEARCH) { SearchScreen() }
-                route(
+                composable(Routes.MAIN) { MainScreen() }
+                composable(Routes.SEARCH) { SearchScreen() }
+                composable(
                     Routes.SETTINGS(), arguments = listOf(
                         navArgument(Keys.SHOW_READER_SETTINGS_ONLY) { type = NavType.BoolType },
                     )
                 ) { rsEntry -> SettingsScreen(rsEntry.arguments?.getBoolean(Keys.SHOW_READER_SETTINGS_ONLY) ?: false) }
-                route(Routes.SETTINGS_THEME) { SettingsThemeScreen() }
-                route(Routes.SETTINGS_LANGUAGE) { SettingsLanguageScreen() }
-                route(Routes.SETTINGS_TRANSLATIONS) { SettingsTranslationsScreen() }
-                route(Routes.APP_LOGS) { AppLogsScreen() }
+                composable(Routes.SETTINGS_THEME) { SettingsThemeScreen() }
+                composable(Routes.SETTINGS_LANGUAGE) { SettingsLanguageScreen() }
+                composable(Routes.SETTINGS_TRANSLATIONS) { SettingsTranslationsScreen() }
+                composable(Routes.APP_LOGS) { AppLogsScreen() }
 
-                route(
+                composable(
                     Routes.BOOKS_INDEX(),
                     arguments = listOf(navArgument(Keys.COLLECTION_ID) { type = NavType.StringType }),
                 ) { bsEntry ->
                     BooksIndexScreen(collectionId = bsEntry.arguments?.getString(Keys.COLLECTION_ID) ?: "")
                 }
 
-                route(
+                composable(
                     Routes.READER(),
                     arguments = listOf(
                         navArgument(Keys.BOOK_ID) { type = NavType.StringType },
@@ -137,15 +96,15 @@ fun MainApp(intentFlow: StateFlow<Intent?>) {
                         hadithId = rsEntry.arguments?.getString(Keys.HADITH_ID),
                     )
                 }
-                route(
+                composable(
                     Routes.SCHOLAR_INFO(),
                     arguments = listOf(navArgument(Keys.SCHOLAR_ID) { type = NavType.IntType }),
                 ) { bsEntry ->
                     ScholarInfoScreen(scholarId = bsEntry.arguments?.getInt(Keys.SCHOLAR_ID) ?: 0)
                 }
-                route(Routes.READING_HISTORY) { ReadingHistoryScreen() }
-                route(Routes.BOOKMARKS) { BookmarksScreen() }
-                route(
+                composable(Routes.READING_HISTORY) { ReadingHistoryScreen() }
+                composable(Routes.BOOKMARKS) { BookmarksScreen() }
+                composable(
                     Routes.SINGLE_COLLECTION(),
                     arguments = listOf(
                         navArgument(Keys.USER_COLLECTION_ID) { type = NavType.LongType },
@@ -156,7 +115,7 @@ fun MainApp(intentFlow: StateFlow<Intent?>) {
                         userCollectionId = bsEntry.arguments?.getLong(Keys.USER_COLLECTION_ID) ?: 0L,
                     )
                 }
-                route(Routes.ABOUT_US) { AboutScreen() }
+                composable(Routes.ABOUT_US) { AboutScreen() }
             }
         }
     }
