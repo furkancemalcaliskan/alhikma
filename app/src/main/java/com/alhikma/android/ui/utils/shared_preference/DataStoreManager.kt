@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager.flowMultiple
@@ -55,6 +57,11 @@ object DataStoreManager {
     fun init(context: Context) {
         appContext = context.applicationContext
         scope.launch {
+            // Remove only the preferences owned by the retired daily hadith feature.
+            removeAll(
+                booleanPreferencesKey("daily_reminder"),
+                stringPreferencesKey("hadith_of_the_day"),
+            )
             dataFlow.first()
         }
     }

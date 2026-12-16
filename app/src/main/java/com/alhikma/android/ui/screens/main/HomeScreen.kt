@@ -26,7 +26,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
 import com.alhikma.android.ui.LocalNavHostController
-import com.alhikma.android.ui.components.HadithOfTheDay
 import com.alhikma.android.ui.components.IndexMenuButton
 import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.components.hadith.HadithCollectionList
@@ -80,7 +79,6 @@ fun HomeScreen() {
         ) {
             AppUpdateBanner()
             TranslationUpdateBanner()
-            HadithOfTheDay()
             HadithCollectionList(
                 onCollectionClick = { collectionId ->
                     navController.safeNavigate(route = Routes.BOOKS_INDEX.arg(collectionId))

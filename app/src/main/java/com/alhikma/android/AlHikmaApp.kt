@@ -1,10 +1,13 @@
 package com.alhikma.android
 
 import android.app.Application
+import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import androidx.work.WorkManager
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.app.refreshAppLocale
 import com.alhikma.android.ui.utils.extended.ExceptionHandler
@@ -50,6 +53,7 @@ class AlHikmaApp : Application(), Configuration.Provider {
         refreshAppLocale(applicationContext)
 
         NotificationUtils.createNotificationChannels(this)
+        removeLegacyDailyReminder()
 
         updateTheme()
 
@@ -59,6 +63,16 @@ class AlHikmaApp : Application(), Configuration.Provider {
 
         runBlocking {
             readerPreferencesRepairer.repairIfNeeded()
+        }
+    }
+
+    private fun removeLegacyDailyReminder() {
+        WorkManager.getInstance(this).cancelUniqueWork("hotd_reminder")
+
+        val notificationManager = getSystemService(NotificationManager::class.java)
+        notificationManager.cancel(10)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            notificationManager.deleteNotificationChannel("hotd")
         }
     }
 

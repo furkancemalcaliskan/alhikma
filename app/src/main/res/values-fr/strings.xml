@@ -14,11 +14,6 @@
     <string name="goBack">Retour</string>
     <string name="copy">Copier</string>
     <string name="selectAll">Tout sélectionner</string>
-    <string name="enable">Activer</string>
-    <string name="disable">Désactiver</string>
-    <string name="enabled">Activé</string>
-    <string name="disabled">Désactivé</string>
-    <string name="allow">Autoriser</string>
     <string name="downloading">Téléchargement…</string>
     <string name="downloaded">Téléchargé</string>
     <string name="viewAll">Tout voir</string>
@@ -201,7 +196,6 @@
 
     <string name="paste_reference_github_issue">Référence du hadith copiée. Collez-la dans l\'issue GitHub.</string>
 
-    <string name="hadith_of_the_day">Hadith du jour</string>
 
     <string name="hadith_options">Options du hadith</string>
 
@@ -266,16 +260,6 @@
     <string name="resource_download_source_desc">Si une source ne fonctionne pas, téléchargez les ressources hadith depuis une autre source.</string>
 
     <string name="open_github_issues">Ouvrir les issues GitHub</string>
-
-    <string name="daily_reminder">Rappel quotidien</string>
-
-    <string name="daily_reminder_desc">Recevez un rappel quotidien avec un hadith.</string>
-
-    <string name="notification_permission">Autorisation de notifications</string>
-
-    <string name="notification_permission_desc">Autorisez les notifications pour recevoir le rappel quotidien du hadith.</string>
-
-    <string name="download_collection_first">Pour utiliser cette fonction, téléchargez d\'abord au moins une collection de hadiths.</string>
 
     <string name="setting_up">Configuration… %1$d%%. Cela prend quelques secondes.</string>
     <string name="downloadingTranslationProgress">Téléchargement de la traduction… %1$d%%</string>

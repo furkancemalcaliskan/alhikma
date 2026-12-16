@@ -27,7 +27,6 @@ import com.alhikma.android.db.relations.ChapterWithTranslation
 import com.alhikma.android.db.relations.CollectionWithTranslation
 import com.alhikma.android.db.relations.HadithWithContents
 import com.alhikma.android.ui.misc.EmptyPagingSource
-import com.alhikma.android.ui.models.HadithOfTheDay
 import com.alhikma.android.ui.search.BookSearchQuickResult
 import com.alhikma.android.ui.search.BooksSearchResult
 import com.alhikma.android.ui.search.HadithSearchQuickResult
@@ -121,20 +120,6 @@ class HadithRepository(
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-
-    suspend fun getHotd(id: String, langCode: String): HadithOfTheDay? {
-        val hwc = getHadithById(id, langCode) ?: return null
-        return HadithOfTheDay(
-            hwc = hwc,
-            collectionName = getCollectionName(hwc.hadith.collectionId, langCode),
-        )
-    }
-
-    suspend fun getRandomSahihHadith(): HadithWithContents? {
-        val hadithId = dao.getRandomSahihHadithId() ?: return null
-        val langCode = ReaderPreferences.getHadithTranslation()
-        return getHadithById(hadithId, langCode)
-    }
 
     suspend fun getHadithById(id: String, langCode: String): HadithWithContents? {
         return dao

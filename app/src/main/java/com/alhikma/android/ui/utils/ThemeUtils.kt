@@ -126,16 +126,6 @@ object ThemeUtils {
         )
     }
 
-    fun widgetAppearancePreferencesFlow(): Flow<Triple<String, String, Boolean>> {
-        return combine(
-            DataStoreManager.flow(KEY_THEME_MODE),
-            DataStoreManager.flow(KEY_THEME_COLOR),
-            DataStoreManager.flow(KEY_THEME_DYNAMIC_COLOR),
-        ) { mode, color, dynamicColor ->
-            Triple(mode, color, dynamicColor)
-        }.distinctUntilChanged()
-    }
-
     private fun buildColorScheme(
         context: Context,
         isDarkTheme: Boolean,

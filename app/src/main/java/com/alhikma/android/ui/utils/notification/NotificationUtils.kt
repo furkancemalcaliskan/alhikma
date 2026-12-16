@@ -22,10 +22,6 @@ object NotificationUtils {
     private const val CHANNEL_NAME_DEFAULT = "Default Channel"
     private const val CHANNEL_DESC_DEFAULT = "Miscellaneous notifications"
 
-    const val CHANNEL_ID_HOTD = "hotd"
-    private const val CHANNEL_NAME_HOTD = "Hadith of The Day"
-    private const val CHANNEL_DESC_HOTD = "Daily hadith reminder notifications"
-
     const val CHANNEL_ID_DOWNLOADS = "downloads"
     private const val CHANNEL_NAME_DOWNLOADS = "Downloads"
     private const val CHANNEL_DESC_DOWNLOADS = "Notifications for downloads"
@@ -36,25 +32,10 @@ object NotificationUtils {
             ctx
                 .getSystemService(NotificationManager::class.java)
                 .apply {
-                    createNotificationChannel(getDefaultChannel())
-                    createNotificationChannel(getHOTDChannel())
+                    createNotificationChannel(createDefaultChannel())
                     createNotificationChannel(createDownloadsChannel())
                 }
         }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private fun getDefaultChannel(): NotificationChannel {
-        return createChannel(
-            CHANNEL_ID_DEFAULT, CHANNEL_NAME_DEFAULT, CHANNEL_DESC_DEFAULT
-        )
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private fun getHOTDChannel(): NotificationChannel {
-        return createChannel(
-            CHANNEL_ID_HOTD, CHANNEL_NAME_HOTD, CHANNEL_DESC_HOTD
-        )
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -73,11 +54,9 @@ object NotificationUtils {
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun createChannel(channelId: String, channelName: String, desc: String): NotificationChannel {
-        return NotificationChannel(
-            channelId, channelName, NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            description = desc
+    private fun createDefaultChannel(): NotificationChannel {
+        return NotificationChannel(CHANNEL_ID_DEFAULT, CHANNEL_NAME_DEFAULT, NotificationManager.IMPORTANCE_HIGH).apply {
+            description = CHANNEL_DESC_DEFAULT
             lightColor = Color.GREEN
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             vibrationPattern = longArrayOf(500, 500)

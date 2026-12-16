@@ -14,11 +14,6 @@
     <string name="goBack">رجوع</string>
     <string name="copy">نسخ</string>
     <string name="selectAll">تحديد الكل</string>
-    <string name="enable">تفعيل</string>
-    <string name="disable">إيقاف</string>
-    <string name="enabled">مفعّل</string>
-    <string name="disabled">معطّل</string>
-    <string name="allow">السماح</string>
     <string name="downloading">جارٍ التنزيل…</string>
     <string name="downloaded">تم التنزيل</string>
     <string name="viewAll">عرض الكل</string>
@@ -201,7 +196,6 @@
 
     <string name="paste_reference_github_issue">تم نسخ مرجع الحديث. يرجى لصقه في بلاغ GitHub.</string>
 
-    <string name="hadith_of_the_day">حديث اليوم</string>
 
     <string name="hadith_options">خيارات الحديث</string>
 
@@ -266,16 +260,6 @@
     <string name="resource_download_source_desc">استخدم مصدراً آخر لتنزيل موارد الأحاديث إذا لم يعمل المصدر الحالي.</string>
 
     <string name="open_github_issues">فتح بلاغات GitHub</string>
-
-    <string name="daily_reminder">تذكير يومي</string>
-
-    <string name="daily_reminder_desc">تلقّ تذكيراً يومياً بحديث.</string>
-
-    <string name="notification_permission">إذن الإشعارات</string>
-
-    <string name="notification_permission_desc">يرجى السماح بالإشعارات لتلقّي تذكير الحديث اليومي.</string>
-
-    <string name="download_collection_first">لاستخدام هذه الميزة، يرجى تنزيل مجموعة أحاديث واحدة على الأقل أولاً.</string>
 
     <string name="setting_up">جارٍ الإعداد… %1$d%%. سيستغرق بضع ثوانٍ.</string>
     <string name="downloadingTranslationProgress">جارٍ تنزيل الترجمة… %1$d%%</string>
