@@ -16,6 +16,7 @@ import com.alhikma.android.R
 fun CollectionIcon(
     collectionId: String,
     height: Dp = 55.dp,
+    contentDescription: String? = null,
 ) {
     fun resolveCollectionIcon(collectionId: String): Int {
         return when (collectionId) {
@@ -37,8 +38,8 @@ fun CollectionIcon(
     if (iconId == 0) return
 
     Image(
-        painter = painterResource(resolveCollectionIcon(collectionId)),
-        contentDescription = null,
+        painter = painterResource(iconId),
+        contentDescription = contentDescription,
         colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
         modifier = Modifier
             .height(height)

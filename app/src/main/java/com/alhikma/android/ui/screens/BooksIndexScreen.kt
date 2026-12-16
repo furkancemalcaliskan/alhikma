@@ -1,36 +1,28 @@
 package com.alhikma.android.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,126 +31,107 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.alhikma.android.R
+import com.alhikma.android.db.relations.BookWithTranslation
+import com.alhikma.android.db.relations.CollectionWithTranslation
 import com.alhikma.android.ui.LocalNavHostController
+import com.alhikma.android.ui.components.common.ArtworkTopAppBar
 import com.alhikma.android.ui.components.common.SearchTextField
+import com.alhikma.android.ui.components.common.rememberArtworkTopAppBarScrollBehavior
 import com.alhikma.android.ui.components.hadith.CollectionIcon
 import com.alhikma.android.ui.components.reader.dialogs.AboutCollectionSheet
 import com.alhikma.android.ui.components.reader.dialogs.BookItemCard
 import com.alhikma.android.ui.safeNavigate
-import com.alhikma.android.ui.theme.type
-import com.alhikma.android.ui.utils.extension.bottomBorder
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataLangCodes
 import com.alhikma.android.ui.utils.text.textStyle
 import com.alhikma.android.ui.viewModels.BookListViewModel
 
 private const val BOOK_SEARCH_GRID_KEY = "book_search"
 
-private val AppBarHeight = 72.dp
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BooksIndexScreen(collectionId: String) {
     val navController = LocalNavHostController.current
+    val vm: BookListViewModel = hiltViewModel()
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val gridState = rememberLazyGridState()
-    val topChromeThresholdPx = with(LocalDensity.current) {
-        AppBarHeight.roundToPx()
-    }
-
-    val showTopSearch by remember(topChromeThresholdPx) {
-        derivedStateOf {
-            val searchItem = gridState.layoutInfo.visibleItemsInfo.find { it.key == BOOK_SEARCH_GRID_KEY }
-
-            if (searchItem != null) {
-                searchItem.offset.y < topChromeThresholdPx
-            } else {
-                gridState.firstVisibleItemIndex > 1
-            }
-        }
-    }
-
-    Box(
-        modifier = Modifier.background(colorScheme.background),
-    ) {
-        ScreenContent(
-            collectionId = collectionId,
-            searchQuery = searchQuery,
-            onSearchQueryChange = { searchQuery = it },
-            gridState = gridState,
-        )
-
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .shadow(if (showTopSearch) 4.dp else 0.dp)
-                .background(
-                    if (showTopSearch) colorScheme.surfaceContainer else Color.Transparent,
-                )
-                .statusBarsPadding()
-                .height(AppBarHeight)
-                .padding(horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            IconButton(
-                onClick = { navController.popBackStack() },
-                modifier = Modifier
-                    .background(colorScheme.surfaceVariant, CircleShape)
-                    .size(38.dp),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_left),
-                    contentDescription = stringResource(R.string.goBack),
-                    tint = colorScheme.onSurfaceVariant,
-                )
-            }
-
-            AnimatedVisibility(
-                visible = showTopSearch,
-                enter = fadeIn(),
-                exit = fadeOut(),
-                modifier = Modifier.weight(1f),
-            ) {
-                SearchTextField(
-                    placeholder = stringResource(R.string.search_book),
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ScreenContent(
-    collectionId: String,
-    searchQuery: String,
-    onSearchQueryChange: (String) -> Unit,
-    gridState: LazyGridState,
-    vm: BookListViewModel = hiltViewModel(),
-) {
-    val navController = LocalNavHostController.current
+    val scrollBehavior = rememberArtworkTopAppBarScrollBehavior()
+    val translationLangCode = ReaderPreferences.observeHadithTranslation()
 
     LaunchedEffect(collectionId) {
         vm.setCollectionId(collectionId)
     }
 
-    val books = vm.books
-    val cwt = vm.cwt
-    val translationLangCode = ReaderPreferences.observeHadithTranslation()
+    val collection = vm.cwt
+    val localizedTitle = collection?.getTitle(translationLangCode)?.takeIf { it.isNotBlank() }
+    val arabicTitle = collection?.getTitle("ar")
+    val title = localizedTitle ?: arabicTitle
+    val titleLangCode = if (localizedTitle == null) "ar" else translationLangCode
 
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            ArtworkTopAppBar(
+                scrollBehavior = scrollBehavior,
+                artwork = { height ->
+                    CollectionIcon(
+                        collectionId,
+                        height = height,
+                        contentDescription = arabicTitle?.takeUnless { it == title },
+                    )
+                },
+                onBack = { navController.popBackStack() },
+                title = {
+                    if (title != null) {
+                        Text(
+                            text = title,
+                            modifier = Modifier.semantics { heading() },
+                            style = textStyle(
+                                langCode = titleLangCode,
+                                fontSize = typography.titleMedium.fontSize,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                },
+            )
+        },
+    ) { paddingValues ->
+        BooksGrid(
+            modifier = Modifier
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
+            collection = collection,
+            books = vm.books,
+            translationLangCode = translationLangCode,
+            searchQuery = searchQuery,
+            onSearchQueryChange = { searchQuery = it },
+            gridState = gridState,
+        )
+    }
+}
+
+@Composable
+private fun BooksGrid(
+    modifier: Modifier,
+    collection: CollectionWithTranslation?,
+    books: List<BookWithTranslation>,
+    translationLangCode: String,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    gridState: LazyGridState,
+) {
+    val navController = LocalNavHostController.current
     val totalBooks = books.size
     val totalHadiths = books.sumOf { it.hadithCount ?: 0 }
 
@@ -181,7 +154,7 @@ private fun ScreenContent(
         }
     }
 
-    BoxWithConstraints {
+    BoxWithConstraints(modifier = modifier) {
         val columnCount = maxOf(1, (maxWidth / 300.dp).toInt())
 
         LazyVerticalGrid(
@@ -192,60 +165,35 @@ private fun ScreenContent(
             contentPadding = PaddingValues(bottom = 128.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(colorScheme.surfaceContainer)
-                        .statusBarsPadding()
-                        .bottomBorder()
-                        .padding(25.dp),
-                    contentAlignment = Alignment.Center,
+                        .padding(horizontal = 25.dp, vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        CollectionIcon(collectionId, height = 70.dp)
+                    Text(
+                        text = "${stringResource(R.string.totalBooks, totalBooks)} • ${stringResource(R.string.totalHadiths, totalHadiths)}",
+                        style = typography.bodyMedium,
+                        color = colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
 
-                        Spacer(Modifier.height(12.dp))
-
-                        metadataLangCodes(translationLangCode).forEach { langCode ->
-                            cwt
-                                ?.getTitle(langCode)
-                                ?.let {
-                                    Text(
-                                        text = it,
-                                        style = textStyle(
-                                            langCode = langCode,
-                                            fontSize = typography.titleMedium.fontSize,
-                                            fontWeight = FontWeight.SemiBold,
-                                        ),
-                                        textAlign = TextAlign.Center,
-                                    )
-                                }
-                        }
-
-                        Spacer(Modifier.height(12.dp))
-
-                        Text(
-                            text = "${stringResource(R.string.totalBooks, totalBooks)} • ${stringResource(R.string.totalHadiths, totalHadiths)}",
-                            style = type.bodyMedium,
-                            color = colorScheme.onSurfaceVariant,
-                        )
-
-                        if (cwt != null) {
-                            AboutCollectionSheet(cwt)
-                        }
+                    if (collection != null) {
+                        AboutCollectionSheet(collection)
                     }
                 }
             }
 
-            item(key = BOOK_SEARCH_GRID_KEY, span = { GridItemSpan(maxLineSpan) }) {
-                SearchTextField(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    placeholder = stringResource(R.string.search_book),
-                    value = searchQuery,
-                    onValueChange = onSearchQueryChange,
-                )
+            stickyHeader(key = BOOK_SEARCH_GRID_KEY) {
+                Surface(color = colorScheme.background) {
+                    SearchTextField(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                        placeholder = stringResource(R.string.search_book),
+                        value = searchQuery,
+                        onValueChange = onSearchQueryChange,
+                    )
+                }
             }
 
             items(
