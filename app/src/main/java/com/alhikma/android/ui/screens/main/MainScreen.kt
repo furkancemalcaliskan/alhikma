@@ -31,7 +31,7 @@ private fun Content() {
     // Older saved tab stacks can contain Search, which now lives in the outer graph.
     val navController = key(Routes.SETTINGS_TAB) { rememberNavController() }
     val currentEntry by navController.currentBackStackEntryAsState()
-    var instantTargetId by remember { mutableStateOf<String?>(null) }
+    var lastTabSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
     var homeVisit by rememberSaveable { mutableIntStateOf(0) }
 
     Column {
@@ -39,7 +39,7 @@ private fun Content() {
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.weight(1f),
-            skipTransitionTo = { it.id == instantTargetId },
+            skipTransition = { from, to -> lastTabSwitch == (from.id to to.id) },
         ) {
             composable(Routes.HOME) {
                 key(homeVisit) { HomeScreen() }
@@ -49,18 +49,18 @@ private fun Content() {
         }
 
         MainBottomNavigationBar(selectedRoute = currentEntry?.destination?.route) { route ->
-            val previousRoute = navController.currentDestination?.route
-            if (route != previousRoute) {
-                navController.navigate(route) {
-                    popUpTo(navController.graph.findStartDestination().id)
-                    launchSingleTop = true
-                }
-                instantTargetId = navController.currentBackStackEntry?.id
+            val from = navController.currentBackStackEntry ?: return@MainBottomNavigationBar
+            if (route == from.destination.route) return@MainBottomNavigationBar
 
-                // Home stays on the back stack. Start a fresh visit when it is shown again.
-                if (previousRoute == Routes.HOME) {
-                    homeVisit++
-                }
+            navController.navigate(route) {
+                popUpTo(navController.graph.findStartDestination().id)
+                launchSingleTop = true
+            }
+            lastTabSwitch = navController.currentBackStackEntry?.let { from.id to it.id }
+
+            // Home stays on the back stack. Start a fresh visit when it is shown again.
+            if (from.destination.route == Routes.HOME) {
+                homeVisit++
             }
         }
     }
