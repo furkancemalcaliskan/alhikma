@@ -1,6 +1,7 @@
 package com.alhikma.android.db.entities.userdata.v2
 
 import androidx.room3.ColumnInfo
+import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.Ignore
 import androidx.room3.PrimaryKey
@@ -29,6 +30,11 @@ data class UserCollection(
     @Ignore
     var itemsCount: Int = 0
 }
+
+data class UserCollectionWithCount(
+    @Embedded val collection: UserCollection,
+    @ColumnInfo(name = "item_count") val itemsCount: Int,
+)
 
 data class UserCollectionItemsCount(
     @ColumnInfo(name = "id")

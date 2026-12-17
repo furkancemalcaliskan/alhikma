@@ -12,6 +12,7 @@ import com.alhikma.android.db.entities.userdata.v2.ReadHistory
 import com.alhikma.android.db.entities.userdata.v2.UserBookmark
 import com.alhikma.android.db.entities.userdata.v2.UserCollection
 import com.alhikma.android.db.entities.userdata.v2.UserCollectionItem
+import com.alhikma.android.db.entities.userdata.v2.UserCollectionWithCount
 import com.alhikma.android.repository.hadith.HadithRepository
 import com.alhikma.android.repository.userdata.UserRepository
 import com.alhikma.android.ui.models.userdata.ReadHistoryNormalized
@@ -27,15 +28,23 @@ import com.alhikma.android.ui.utils.text.textStyleForLang
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+
+internal data class LibraryPreview(
+    val readHistory: List<ReadHistoryNormalized>,
+    val bookmarks: List<UserBookmarkNormalized>,
+    val collections: List<UserCollectionWithCount>,
+)
 
 @HiltViewModel
 class UserDataViewModel @Inject constructor(
@@ -51,18 +60,6 @@ class UserDataViewModel @Inject constructor(
         .distinctUntilChanged()
         .map {
             normalizeReadHistory(it, true)
-        }
-        .stateIn(
-            viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = null,
-        )
-
-    val recentReadHistory: StateFlow<List<ReadHistoryNormalized>?> = repo.dao
-        .observeRecentReadHistory()
-        .distinctUntilChanged()
-        .map {
-            normalizeReadHistory(it, false)
         }
         .stateIn(
             viewModelScope,
@@ -94,17 +91,31 @@ class UserDataViewModel @Inject constructor(
             initialValue = null,
         )
 
-    val recentUserBookmarks: StateFlow<List<UserBookmarkNormalized>?> = repo.dao
-        .observeRecentUserBookmarks()
-        .distinctUntilChanged()
-        .map {
-            normalizeBookmarks(it, false)
+    // The main destination requests this once, before the Library tab is visited.
+    internal val libraryPreview: StateFlow<LibraryPreview?> by lazy {
+        val language = combine(
+            ReaderPreferences.hadithTextOptionFlow(),
+            ReaderPreferences.hadithTranslationFlow(),
+        ) { option, translation ->
+            if (option == HadithTextOption.ONLY_ARABIC) "ar" else translation
+        }.distinctUntilChanged()
+
+        val recentEntries = combine(
+            repo.dao.observeRecentReadHistory().distinctUntilChanged(),
+            repo.dao.observeRecentUserBookmarks().distinctUntilChanged(),
+            language,
+        ) { history, bookmarks, langCode ->
+            coroutineScope {
+                val normalizedHistory = async { normalizeReadHistory(history, false, langCode) }
+                val normalizedBookmarks = async { normalizeBookmarks(bookmarks, false, langCode) }
+                normalizedHistory.await() to normalizedBookmarks.await()
+            }
         }
-        .stateIn(
-            viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = null,
-        )
+
+        combine(recentEntries, repo.dao.observeUserCollectionsWithCounts()) { (history, bookmarks), collections ->
+            LibraryPreview(history, bookmarks, collections)
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    }
 
     private val _collectionItems = MutableStateFlow<List<UserCollectionItemNormalized>>(emptyList())
     val collectionItems: StateFlow<List<UserCollectionItemNormalized>> = _collectionItems
@@ -150,12 +161,17 @@ class UserDataViewModel @Inject constructor(
         }
     }
 
-    private suspend fun normalizeReadHistory(items: List<ReadHistory>, withText: Boolean): List<ReadHistoryNormalized> {
+    private suspend fun normalizeReadHistory(
+        items: List<ReadHistory>,
+        withText: Boolean,
+        language: String? = null,
+    ): List<ReadHistoryNormalized> {
         return normalizeItems(
             items
                 .map { it.hadithId }
                 .distinct(),
             withText,
+            language,
         ) { index, ui ->
             ReadHistoryNormalized(
                 items[index], ui
@@ -163,12 +179,17 @@ class UserDataViewModel @Inject constructor(
         }
     }
 
-    private suspend fun normalizeBookmarks(items: List<UserBookmark>, withText: Boolean): List<UserBookmarkNormalized> {
+    private suspend fun normalizeBookmarks(
+        items: List<UserBookmark>,
+        withText: Boolean,
+        language: String? = null,
+    ): List<UserBookmarkNormalized> {
         return normalizeItems(
             items
                 .map { it.hadithId }
                 .distinct(),
             withText,
+            language,
         ) { index, ui ->
             UserBookmarkNormalized(
                 items[index], ui
@@ -192,12 +213,16 @@ class UserDataViewModel @Inject constructor(
     private suspend fun <RESULT : Any> normalizeItems(
         hadithIds: List<String>,
         withText: Boolean,
+        language: String? = null,
         transform: (Int, UserDataUserItem) -> RESULT,
     ): List<RESULT> = withContext(Dispatchers.IO) {
         if (hadithIds.isEmpty()) return@withContext emptyList()
 
-        val textOption = ReaderPreferences.getHadithTextOption()
-        val langCode = if (textOption == HadithTextOption.ONLY_ARABIC) "ar" else ReaderPreferences.getHadithTranslation()
+        val langCode = language ?: if (ReaderPreferences.getHadithTextOption() == HadithTextOption.ONLY_ARABIC) {
+            "ar"
+        } else {
+            ReaderPreferences.getHadithTranslation()
+        }
 
         val hadiths = hadithRepo.getHadithsByIds(
             hadithIds,
