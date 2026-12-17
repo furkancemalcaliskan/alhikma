@@ -154,7 +154,6 @@ class ReaderViewModel @Inject constructor(
                 translationSizePercent = config.txtSizePercentTranslation,
                 hadithTextOption = config.hadithTextOption,
                 isSanadEnabled = config.isSanadEnabled,
-                isSerifFontStyle = config.isSerifFontStyle,
             )
 
             if (bookId == null) return@collectLatest

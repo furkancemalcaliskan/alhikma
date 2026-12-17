@@ -116,8 +116,7 @@
     <string name="change_to_horizontal_layout">Passer en affichage horizontal</string>
     <string name="change_to_vertical_layout">Passer en affichage vertical</string>
 
-    <string name="text_size_and_style">Taille et style du texte</string>
-    <string name="serif_font_style">Police serif</string>
+    <string name="text_sizes">Tailles du texte</string>
     <string name="arabic_text_size">Taille du texte arabe</string>
     <string name="translation_text_size">Taille de la traduction</string>
 

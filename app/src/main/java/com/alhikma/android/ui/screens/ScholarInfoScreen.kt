@@ -38,6 +38,7 @@ import com.alhikma.android.helpers.ScholarsHelper
 import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.components.common.Loader
 import com.alhikma.android.ui.theme.alpha
+import com.alhikma.android.ui.theme.appFontFamily
 import com.alhikma.android.ui.theme.fontUthmani
 import com.alhikma.android.ui.utils.text.toAnnotatedString
 import com.alhikma.android.ui.viewModels.ScholarInfoViewModel
@@ -154,7 +155,7 @@ fun BiographySection(title: String, content: String) {
             text = content
                 .replace("\n", "<br/>")
                 .toAnnotatedString(),
-            style = TextStyle(fontSize = 16.sp),
+            style = TextStyle(fontFamily = appFontFamily, fontSize = 16.sp),
         )
 
     }
@@ -232,4 +233,3 @@ fun ScholarInfoScreen(
         }
     }
 }
-

@@ -198,7 +198,6 @@ class UserDataViewModel @Inject constructor(
 
         val textOption = ReaderPreferences.getHadithTextOption()
         val langCode = if (textOption == HadithTextOption.ONLY_ARABIC) "ar" else ReaderPreferences.getHadithTranslation()
-        val serifFontStyle = ReaderPreferences.getIsSerifFontStyle()
 
         val hadiths = hadithRepo.getHadithsByIds(
             hadithIds,
@@ -234,10 +233,7 @@ class UserDataViewModel @Inject constructor(
             .associate { it.book.id to (it.getTitle(langCode) ?: it.getTitle("ar")) }
 
 
-        val trTextStyle = textStyleForLang(
-            langCode,
-            isSerifFontStyle = serifFontStyle,
-        )
+        val trTextStyle = textStyleForLang(langCode)
         val trParagraphStyle = trTextStyle.toParagraphStyle();
         val trSpanStyle = trTextStyle.toSpanStyle();
 

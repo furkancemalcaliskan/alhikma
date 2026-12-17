@@ -61,7 +61,8 @@ object ReaderItemsBuilder {
 
         val translationTextStyle = getTranslationTextStyle(
             TranslationTextStyleParams(
-                translationId = params.translationId, sizePercent = params.translationSizePercent, isSerif = params.isSerifFontStyle
+                translationId = params.translationId,
+                sizePercent = params.translationSizePercent,
             )
         )
 

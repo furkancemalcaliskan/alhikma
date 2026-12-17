@@ -81,7 +81,6 @@ private fun Content(bwt: BookWithTranslation) {
     val translationLangCode = ReaderPreferences.observeHadithTranslation()
     val arabicSizePercent = ReaderPreferences.observeTextSizePercentArabic()
     val translationSizePercent = ReaderPreferences.observeTextSizePercentTranslation()
-    val isSerifFontStyle = ReaderPreferences.observeIsSerifFontStyle()
 
     val preambleBlocks = rememberBookContentBlocks(
         bwt,
@@ -89,7 +88,6 @@ private fun Content(bwt: BookWithTranslation) {
         hadithTextOption,
         arabicSizePercent,
         translationSizePercent,
-        isSerifFontStyle,
         bwt::getPreamble,
     )
     val notesBlocks = rememberBookContentBlocks(
@@ -98,7 +96,6 @@ private fun Content(bwt: BookWithTranslation) {
         hadithTextOption,
         arabicSizePercent,
         translationSizePercent,
-        isSerifFontStyle,
         bwt::getNotes,
     )
     val introBlocks = rememberBookContentBlocks(
@@ -107,7 +104,6 @@ private fun Content(bwt: BookWithTranslation) {
         hadithTextOption,
         arabicSizePercent,
         translationSizePercent,
-        isSerifFontStyle,
         bwt::getIntro,
     )
 
@@ -293,7 +289,6 @@ private fun rememberBookContentBlocks(
     textOption: HadithTextOption,
     arabicSizePercent: Int,
     translationSizePercent: Int,
-    isSerifFontStyle: Boolean,
     getter: (String) -> String?,
 ): List<BookContentBlock> {
     val colors by rememberUpdatedState(colorScheme)
@@ -307,7 +302,6 @@ private fun rememberBookContentBlocks(
         actions,
         arabicSizePercent,
         translationSizePercent,
-        isSerifFontStyle,
     ) {
         val langCodes = buildList {
             if (textOption != HadithTextOption.ONLY_ARABIC) {
@@ -328,7 +322,6 @@ private fun rememberBookContentBlocks(
                         langCode = lang,
                         colors = colors,
                         sizePercent = if (lang == "ar") arabicSizePercent else translationSizePercent,
-                        isSerifFontStyle = isSerifFontStyle,
                         actions = actions,
                     ),
                 )
