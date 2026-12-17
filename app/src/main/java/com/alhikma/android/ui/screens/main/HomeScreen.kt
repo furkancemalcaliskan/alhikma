@@ -47,7 +47,6 @@ import com.alhikma.android.ui.components.hadith.HadithCollectionSection
 import com.alhikma.android.ui.components.homepage.AppUpdateBanner
 import com.alhikma.android.ui.components.homepage.TranslationUpdateBanner
 import com.alhikma.android.ui.safeNavigate
-import com.alhikma.android.ui.utils.app.LocalAppLocale
 import com.alhikma.android.ui.utils.app.UpdateManager
 import com.alhikma.android.ui.utils.keys.Routes
 import kotlinx.coroutines.launch
@@ -156,15 +155,8 @@ fun HomeScreen() {
 
 @Composable
 private fun SunnahTitle() {
-    // The header also has Turkish copy when the app follows the device language.
-    val title = if (LocalAppLocale.current.platformLocale.language == "tr") {
-        R.string.sunnah_header_title_turkish
-    } else {
-        R.string.sunnah_header_title
-    }
-
     Text(
-        text = stringResource(title),
+        text = stringResource(R.string.sunnah_header_title),
         modifier = Modifier
             .widthIn(max = 420.dp)
             .semantics { heading() },

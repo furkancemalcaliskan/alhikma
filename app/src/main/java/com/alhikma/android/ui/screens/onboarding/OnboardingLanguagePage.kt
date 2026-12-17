@@ -7,10 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -53,14 +50,10 @@ fun OnboardingLanguagePage() {
         }
     }
 
-    var committed by remember {
-        mutableStateOf(SPAppConfigs.getLocale(context))
-    }
+    val selectedTag = LocalAppLocale.current.rawLanguageTag
 
-    fun save(selectedTag: String) {
-        val applied = appLocaleForLanguageChange(context, selectedTag, NumeralSystem.LATN)
-        setAppLocale(context, applied)
-        committed = applied.rawLanguageTag
+    fun save(languageTag: String) {
+        setAppLocale(context, appLocaleForLanguageChange(context, languageTag, NumeralSystem.LATN))
     }
 
     val listState = rememberLazyListState()
@@ -87,7 +80,7 @@ fun OnboardingLanguagePage() {
                     } else {
                         null
                     },
-                    selected = model.rawLanguageTag == committed,
+                    selected = model.rawLanguageTag == selectedTag,
                     onClick = { save(model.rawLanguageTag) },
                 )
             }

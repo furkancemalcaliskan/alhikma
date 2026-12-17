@@ -32,41 +32,34 @@ object ScholarsHelper {
         }
     }
 
+    @Composable
     fun getInterestNames(interests: String?): String {
-        val interestIds = interests
-            ?.split(",")
-            ?.map {
-                it
-                    .trim()
-                    .toInt()
-            } ?: return ""
-
-        return interestIds
-            .map { id ->
-                when (id) {
-                    1 -> "Tafsir/Quran"
-                    2 -> "Recitation/Quran"
-                    3 -> "Hadith"
-                    4 -> "Narrator"
-                    5 -> "Fiqh"
-                    6 -> "Aqeedah"
-                    7 -> "History"
-                    8 -> "Seerah"
-                    9 -> "Theology"
-                    10 -> "Medicine"
-                    11 -> "Science"
-                    14 -> "Art/Poetry"
-                    16 -> "Commander"
-                    17 -> "Khalifah"
-                    18 -> "Governor"
-                    19 -> "Qadhi(Judge)"
-                    20 -> "Reformer"
-                    21 -> "Thinker"
-                    22 -> "Linguistic"
-                    else -> ""
-                }
+        val names = ArrayList<String>()
+        for (interest in interests.orEmpty().split(",")) {
+            val name = when (interest.trim().toIntOrNull()) {
+                1 -> R.string.scholar_interest_tafsir
+                2 -> R.string.scholar_interest_recitation
+                3 -> R.string.scholar_interest_hadith
+                4 -> R.string.scholar_interest_narrator
+                5 -> R.string.scholar_interest_fiqh
+                6 -> R.string.scholar_interest_aqeedah
+                7 -> R.string.scholar_interest_history
+                8 -> R.string.scholar_interest_seerah
+                9 -> R.string.scholar_interest_theology
+                10 -> R.string.scholar_interest_medicine
+                11 -> R.string.scholar_interest_science
+                14 -> R.string.scholar_interest_poetry
+                16 -> R.string.scholar_interest_commander
+                17 -> R.string.scholar_interest_caliph
+                18 -> R.string.scholar_interest_governor
+                19 -> R.string.scholar_interest_judge
+                20 -> R.string.scholar_interest_reformer
+                21 -> R.string.scholar_interest_thinker
+                22 -> R.string.scholar_interest_linguistics
+                else -> null
             }
-            .filter { it.isNotEmpty() }
-            .joinToString(", ")
+            if (name != null) names.add(stringResource(name))
+        }
+        return names.joinToString(", ")
     }
 }

@@ -15,37 +15,32 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.work.ForegroundInfo
 import com.alhikma.android.R
+import com.alhikma.android.ui.utils.app.withAppLocale
 import com.alhikma.android.ui.utils.receivers.CrashReceiver
 
 object NotificationUtils {
     const val CHANNEL_ID_DEFAULT = "default"
-    private const val CHANNEL_NAME_DEFAULT = "Default Channel"
-    private const val CHANNEL_DESC_DEFAULT = "Miscellaneous notifications"
-
     const val CHANNEL_ID_DOWNLOADS = "downloads"
-    private const val CHANNEL_NAME_DOWNLOADS = "Downloads"
-    private const val CHANNEL_DESC_DOWNLOADS = "Notifications for downloads"
 
 
     fun createNotificationChannels(ctx: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ctx
-                .getSystemService(NotificationManager::class.java)
-                .apply {
-                    createNotificationChannel(createDefaultChannel())
-                    createNotificationChannel(createDownloadsChannel())
-                }
+            val localizedContext = ctx.withAppLocale()
+            ctx.getSystemService(NotificationManager::class.java).apply {
+                createNotificationChannel(createDefaultChannel(localizedContext))
+                createNotificationChannel(createDownloadsChannel(localizedContext))
+            }
         }
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private fun createDownloadsChannel(): NotificationChannel {
+    private fun createDownloadsChannel(context: Context): NotificationChannel {
         return NotificationChannel(
             CHANNEL_ID_DOWNLOADS,
-            CHANNEL_NAME_DOWNLOADS,
+            context.getString(R.string.notifications_downloads),
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = CHANNEL_DESC_DOWNLOADS
+            description = context.getString(R.string.notifications_downloads_description)
             setShowBadge(false)
             enableLights(false)
             enableVibration(false)
@@ -54,9 +49,13 @@ object NotificationUtils {
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun createDefaultChannel(): NotificationChannel {
-        return NotificationChannel(CHANNEL_ID_DEFAULT, CHANNEL_NAME_DEFAULT, NotificationManager.IMPORTANCE_HIGH).apply {
-            description = CHANNEL_DESC_DEFAULT
+    private fun createDefaultChannel(context: Context): NotificationChannel {
+        return NotificationChannel(
+            CHANNEL_ID_DEFAULT,
+            context.getString(R.string.notifications_default),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = context.getString(R.string.notifications_default_description)
             lightColor = Color.GREEN
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             vibrationPattern = longArrayOf(500, 500)

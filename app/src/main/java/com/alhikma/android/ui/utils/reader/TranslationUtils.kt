@@ -15,7 +15,8 @@ enum class HadithTranslation(val langCode: String, val label: String, val isComi
     ENGLISH("en", "English"),
     URDU("ur", "اردو"),
     BENGALI("bn", "বাংলা"),
-    FRENCH("fr", "Française");
+    FRENCH("fr", "Française"),
+    TURKISH("tr", "Türkçe");
 
     companion object {
         fun fromLangCode(langCode: String): HadithTranslation {
@@ -28,6 +29,7 @@ enum class HadithTranslation(val langCode: String, val label: String, val isComi
 object TranslationUtils {
     const val ARABIC_LANG = "ar"
     const val ENGLISH_LANG = "en"
+    const val TURKISH_LANG = "tr"
 
     val DEFAULT_TRANSLATION = HadithTranslation.ENGLISH
 
@@ -51,6 +53,7 @@ object TranslationUtils {
             "bn" -> context.getString(R.string.noBanglaTranslation)
             "fr" -> context.getString(R.string.noFrenchTranslation)
             "in" -> context.getString(R.string.noIndonesianTranslation)
+            "tr" -> context.getString(R.string.noTurkishTranslation)
             "ur" -> context.getString(R.string.noUrduTranslation)
             else -> ""
         }

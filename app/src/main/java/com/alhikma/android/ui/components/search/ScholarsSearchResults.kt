@@ -104,7 +104,7 @@ fun ScholarsSearchResults(vm: SearchViewModel, listState: LazyListState) {
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "No results found",
+                text = stringResource(R.string.no_results_found),
                 style = MaterialTheme.typography.headlineSmall,
             )
         }

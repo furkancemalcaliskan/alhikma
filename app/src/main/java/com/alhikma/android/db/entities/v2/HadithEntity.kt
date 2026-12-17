@@ -68,6 +68,8 @@ enum class HadithBlockType(val type: String) {
     COMMENTARY("commentary"),
     NOTE("note"),
     TRANSLATION("translation"),
+    TRANSLATION_SOURCE("translation_source"),
+    TRANSLATION_DRAFT("translation_draft"),
     UNKNOWN("unknown");
 
     companion object {

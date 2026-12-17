@@ -177,6 +177,7 @@ private fun ItemRow(
                     )
 
                     downloadStatus is ResourceDownloadStatus.Started -> stringResource(R.string.downloading)
+                    downloadStatus is ResourceDownloadStatus.Failed -> stringResource(R.string.translation_download_failed)
                     row.hasUpdate -> stringResource(R.string.updateAvailable)
                     isDownloaded -> stringResource(R.string.downloaded)
                     else -> null
