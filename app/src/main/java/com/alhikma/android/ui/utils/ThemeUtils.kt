@@ -12,9 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alhikma.android.R
-import com.alhikma.android.ui.theme.colors.BaseColors
-import com.alhikma.android.ui.theme.colors.ThemeBlueColors
+import com.alhikma.android.ui.models.theme.ThemeItem
 import com.alhikma.android.ui.theme.colors.ThemeDefaultColors
+import com.alhikma.android.ui.theme.colors.ThemeGreenColors
 import com.alhikma.android.ui.theme.colors.ThemeMonoColors
 import com.alhikma.android.ui.theme.colors.ThemePurpleColors
 import com.alhikma.android.ui.theme.colors.ThemeRedColors
@@ -36,15 +36,33 @@ object ThemeUtils {
     private val KEY_THEME_COLOR = PrefKey(stringPreferencesKey("theme_color"), THEME_COLOR_DEFAULT)
     private val KEY_THEME_DYNAMIC_COLOR = PrefKey(booleanPreferencesKey("theme_dynamic_color"), DEFAULT_DYNAMIC_COLOR)
 
-    const val THEME_COLOR_DEFAULT = "default"
-    const val THEME_COLOR_BLUE = "blue"
-    const val THEME_COLOR_RED = "red"
-    const val THEME_COLOR_PURPLE = "purple"
-    const val THEME_COLOR_MONO = "mono"
-    const val THEME_COLOR_VIOLET = "violet"
-    const val THEME_COLOR_YELLOW = "yellow"
+    private const val THEME_COLOR_DEFAULT = "default"
+    private const val THEME_COLOR_GREEN = "green"
+    private const val LEGACY_THEME_COLOR_BLUE = "blue"
+    private const val THEME_COLOR_RED = "red"
+    private const val THEME_COLOR_PURPLE = "purple"
+    private const val THEME_COLOR_MONO = "mono"
+    private const val THEME_COLOR_VIOLET = "violet"
+    private const val THEME_COLOR_YELLOW = "yellow"
+
+    private val defaultTheme = ThemeItem(THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors())
+
+    val themeItems: List<ThemeItem> = listOf(
+        defaultTheme,
+        ThemeItem(THEME_COLOR_GREEN, R.string.theme_green, ThemeGreenColors()),
+        ThemeItem(THEME_COLOR_RED, R.string.theme_red, ThemeRedColors()),
+        ThemeItem(THEME_COLOR_PURPLE, R.string.theme_purple, ThemePurpleColors()),
+        ThemeItem(THEME_COLOR_VIOLET, R.string.theme_violet, ThemeVioletColors()),
+        ThemeItem(THEME_COLOR_YELLOW, R.string.theme_yellow, ThemeYellowColors()),
+        ThemeItem(THEME_COLOR_MONO, R.string.theme_mono, ThemeMonoColors()),
+    )
 
     const val DEFAULT_DYNAMIC_COLOR = false
+
+    internal fun themeItemFor(themeColor: String): ThemeItem {
+        val id = if (themeColor == LEGACY_THEME_COLOR_BLUE) THEME_COLOR_GREEN else themeColor
+        return themeItems.firstOrNull { it.id == id } ?: defaultTheme
+    }
 
     fun isDynamicColorSupported(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -84,11 +102,11 @@ object ThemeUtils {
 
     @Composable
     fun observeThemeColor(): String {
-        return DataStoreManager.observe(KEY_THEME_COLOR)
+        return themeItemFor(DataStoreManager.observe(KEY_THEME_COLOR)).id
     }
 
     suspend fun setThemeColor(themeColor: String) {
-        DataStoreManager.write(KEY_THEME_COLOR, themeColor)
+        DataStoreManager.write(KEY_THEME_COLOR, themeItemFor(themeColor).id)
     }
 
     @Composable
@@ -106,7 +124,7 @@ object ThemeUtils {
             DataStoreManager.flow(KEY_THEME_COLOR),
             DataStoreManager.flow(KEY_THEME_DYNAMIC_COLOR),
         ) { mode, color, isDynamic ->
-            "$mode-$color-$isDynamic"
+            "$mode-${themeItemFor(color).id}-$isDynamic"
         }.distinctUntilChanged()
     }
 
@@ -139,15 +157,7 @@ object ThemeUtils {
             )
         }
 
-        val preferredColor: BaseColors = when (themeColor) {
-            THEME_COLOR_BLUE -> ThemeBlueColors()
-            THEME_COLOR_RED -> ThemeRedColors()
-            THEME_COLOR_PURPLE -> ThemePurpleColors()
-            THEME_COLOR_MONO -> ThemeMonoColors()
-            THEME_COLOR_VIOLET -> ThemeVioletColors()
-            THEME_COLOR_YELLOW -> ThemeYellowColors()
-            else -> ThemeDefaultColors()
-        }
+        val preferredColor = themeItemFor(themeColor).color
 
         return if (isDarkTheme) preferredColor.darkColors() else preferredColor.lightColors()
     }

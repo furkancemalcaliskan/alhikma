@@ -8,92 +8,91 @@ import androidx.compose.ui.graphics.Color
 class ThemeDefaultColors : BaseColors() {
     override fun lightColors(): ColorScheme {
         return lightColorScheme(
-            primary = Color(0xFF008B5B),
+            primary = Color(0xFF223862),
             onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFD9E3FA),
+            onPrimaryContainer = Color(0xFF112445),
 
-            primaryContainer = Color(0xFFB8F2D7),
-            onPrimaryContainer = Color(0xFF002116),
-
-            secondary = Color(0xFF0094A7),
+            secondary = Color(0xFF505E78),
             onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFDCE5F9),
+            onSecondaryContainer = Color(0xFF162238),
 
-            secondaryContainer = Color(0xFFB8F4FC),
-            onSecondaryContainer = Color(0xFF001F24),
-
-            tertiary = Color(0xFF9C3E00),
+            tertiary = Color(0xFF356376),
             onTertiary = Color(0xFFFFFFFF),
-
-            tertiaryContainer = Color(0xFFFFDCCB),
-            onTertiaryContainer = Color(0xFF321200),
+            tertiaryContainer = Color(0xFFBDE9FC),
+            onTertiaryContainer = Color(0xFF0C3341),
 
             error = Color(0xFFBA1A1A),
             onError = Color(0xFFFFFFFF),
             errorContainer = Color(0xFFFFDAD6),
             onErrorContainer = Color(0xFF410002),
 
-            background = Color(0xFFF2F2F2),
-            onBackground = Color(0xFF111111),
-
+            background = Color(0xFFF2F3F7),
+            onBackground = Color(0xFF171C26),
             surface = Color(0xFFFFFFFF),
-            onSurface = Color(0xFF1B1B1F),
+            onSurface = Color(0xFF171C26),
+            surfaceVariant = Color(0xFFE1E5EF),
+            onSurfaceVariant = Color(0xFF444C5D),
 
-            surfaceVariant = Color(0xFFE2E3E7),
-            onSurfaceVariant = Color(0xFF44464F),
+            surfaceDim = Color(0xFFDBDFEA),
+            surfaceBright = Color(0xFFFFFFFF),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF7F8FC),
+            surfaceContainer = Color(0xFFF0F2F8),
+            surfaceContainerHigh = Color(0xFFE8ECF4),
+            surfaceContainerHighest = Color(0xFFE2E7F0),
 
-            surfaceContainerLow = Color(0xFFFFFFFF),
-            surfaceContainer = Color(0xFFFFFFFF),
-
-            inverseSurface = Color(0xFF303034),
-            inverseOnSurface = Color(0xFFF2F0F4),
-
-            inversePrimary = Color(0xFF5FE0AA),
+            outline = Color(0xFF6E7789),
+            outlineVariant = Color(0xFFC2CADB),
+            inverseSurface = Color(0xFF2C323E),
+            inverseOnSurface = Color(0xFFF0F2F8),
+            inversePrimary = Color(0xFFADC6FF),
         )
     }
 
     override fun darkColors(): ColorScheme {
         return darkColorScheme(
+            primary = Color(0xFFADC6FF),
+            onPrimary = Color(0xFF132C55),
+            primaryContainer = Color(0xFF334C77),
+            onPrimaryContainer = Color(0xFFD9E3FA),
 
-            primary = Color(0xFF008B5B),
+            secondary = Color(0xFFB9C7E4),
+            onSecondary = Color(0xFF23314B),
+            secondaryContainer = Color(0xFF374661),
+            onSecondaryContainer = Color(0xFFDCE5F9),
 
-            onPrimary = Color(0xFFFFFFFF),
-
-            primaryContainer = Color(0xFF005C3D),
-            onPrimaryContainer = Color(0xFFB8F2D7),
-
-            secondary = Color(0xFF0094A7),
-            onSecondary = Color(0xFFFFFFFF),
-
-            secondaryContainer = Color(0xFF004E59),
-            onSecondaryContainer = Color(0xFFB8F4FC),
-
-            tertiary = Color(0xFF9C3E00),
-            onTertiary = Color(0xFFFFFFFF),
-
-            tertiaryContainer = Color(0xFF6D2C01),
-            onTertiaryContainer = Color(0xFFFFDCCB),
+            tertiary = Color(0xFFA0CDDF),
+            onTertiary = Color(0xFF143B4A),
+            tertiaryContainer = Color(0xFF254C5C),
+            onTertiaryContainer = Color(0xFFBDE9FC),
 
             error = Color(0xFFFFB4AB),
             onError = Color(0xFF690005),
-
             errorContainer = Color(0xFF93000A),
             onErrorContainer = Color(0xFFFFDAD6),
 
-            background = Color(0xFF101010),
-            onBackground = Color(0xFFE5E5E5),
+            background = Color(0xFF10131A),
+            onBackground = Color(0xFFE4E8F0),
+            surface = Color(0xFF171B22),
+            onSurface = Color(0xFFE4E8F0),
+            surfaceVariant = Color(0xFF3F4858),
+            onSurfaceVariant = Color(0xFFC2CADB),
 
-            surface = Color(0xFF1A1A1A),
-            onSurface = Color(0xFFE5E5E5),
+            surfaceDim = Color(0xFF10131A),
+            surfaceBright = Color(0xFF383E4B),
+            surfaceContainerLowest = Color(0xFF0D1016),
+            surfaceContainerLow = Color(0xFF191E28),
+            surfaceContainer = Color(0xFF222835),
+            surfaceContainerHigh = Color(0xFF2D3442),
+            surfaceContainerHighest = Color(0xFF373E4E),
 
-            surfaceVariant = Color(0xFF30343A),
-            onSurfaceVariant = Color(0xFFC6C6CC),
-
-            surfaceContainerLow = Color(0xFF161616),
-            surfaceContainer = Color(0xFF242424),
-
-            inverseSurface = Color(0xFFE5E5E5),
-            inverseOnSurface = Color(0xFF1A1A1A),
-
-            inversePrimary = Color(0xFF5FE0AA),
+            outline = Color(0xFF909BAF),
+            outlineVariant = Color(0xFF424B5C),
+            inverseSurface = Color(0xFFE4E8F0),
+            inverseOnSurface = Color(0xFF2C323E),
+            inversePrimary = Color(0xFF223862),
         )
     }
 }

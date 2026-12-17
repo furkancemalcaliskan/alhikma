@@ -21,29 +21,13 @@ import com.alhikma.android.ui.components.common.RadioItem
 import com.alhikma.android.ui.components.common.SwitchItem
 import com.alhikma.android.ui.components.settings.ListItemCategoryLabel
 import com.alhikma.android.ui.components.settings.SettingsThemeItem
-import com.alhikma.android.ui.models.theme.ThemeItem
-import com.alhikma.android.ui.theme.colors.ThemeBlueColors
-import com.alhikma.android.ui.theme.colors.ThemeDefaultColors
-import com.alhikma.android.ui.theme.colors.ThemeMonoColors
-import com.alhikma.android.ui.theme.colors.ThemePurpleColors
-import com.alhikma.android.ui.theme.colors.ThemeRedColors
-import com.alhikma.android.ui.theme.colors.ThemeVioletColors
-import com.alhikma.android.ui.theme.colors.ThemeYellowColors
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.extension.verticalFadingEdge
 import kotlinx.coroutines.launch
 
 @Composable
 fun OnboardingThemePage() {
-    val themeItems = listOf(
-        ThemeItem(ThemeUtils.THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_BLUE, R.string.theme_blue, ThemeBlueColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_RED, R.string.theme_red, ThemeRedColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_PURPLE, R.string.theme_purple, ThemePurpleColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_VIOLET, R.string.theme_violet, ThemeVioletColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_YELLOW, R.string.theme_yellow, ThemeYellowColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_MONO, R.string.theme_mono, ThemeMonoColors()),
-    )
+    val themeItems = ThemeUtils.themeItems
 
     val themeMode = ThemeUtils.observeThemeMode()
     val isDarkTheme = ThemeUtils.observeDarkTheme()
