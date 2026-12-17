@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AlHikma.Splash" parent="Theme.AlHikma.Splash.Base">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">@bool/splash_light_system_bars</item>
+    </style>
+</resources>
