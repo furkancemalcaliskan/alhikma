@@ -62,7 +62,10 @@
     <string name="settings">Paramètres</string>
     <string name="app_settings">Paramètres de l\'app</string>
     <string name="reader_settings">Paramètres du lecteur</string>
-    <string name="other_settings">Autres</string>
+    <string name="other_settings">Autres paramètres</string>
+    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="translation">Traduction</string>
+    <string name="source_code">Code source</string>
 
     <string name="history">Historique</string>
     <string name="library">Bibliothèque</string>
@@ -251,10 +254,6 @@
     <string name="create_issue">Créer une issue</string>
 
     <string name="no_logs_found">Aucun journal trouvé</string>
-
-    <string name="resource_download_source">Source de téléchargement</string>
-
-    <string name="resource_download_source_desc">Si une source ne fonctionne pas, téléchargez les ressources hadith depuis une autre source.</string>
 
     <string name="open_github_issues">Ouvrir les issues GitHub</string>
 

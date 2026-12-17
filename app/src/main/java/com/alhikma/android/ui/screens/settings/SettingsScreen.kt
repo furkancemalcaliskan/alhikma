@@ -21,16 +21,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
-import com.alhikma.android.api.DownloadSourceUtils
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.components.common.SwitchItem
 import com.alhikma.android.ui.components.settings.HadithTextOptionsSheet
 import com.alhikma.android.ui.components.settings.LayoutOptionSheet
 import com.alhikma.android.ui.components.settings.ListItemCategoryLabel
-import com.alhikma.android.ui.components.settings.ResourceDownloadSrcSheet
 import com.alhikma.android.ui.components.settings.SettingsItem
-import com.alhikma.android.ui.components.settings.TextSizeSheet
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
@@ -53,9 +50,7 @@ fun SettingsScreen(
     val themeMode = ThemeUtils.observeThemeMode()
 
     var showLayoutOptionSheet by remember { mutableStateOf(false) }
-    var showTextSizesSheet by remember { mutableStateOf(false) }
     var showHadithTextOptionsSheet by remember { mutableStateOf(false) }
-    var showResourceDownloadSrcSheet by remember { mutableStateOf(false) }
 
     val availableLocales = availableAppLocales()
 
@@ -83,7 +78,7 @@ fun SettingsScreen(
         },
     ) { paddingValues ->
         Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxHeight()
                 .padding(paddingValues)
@@ -96,23 +91,17 @@ fun SettingsScreen(
                 SettingsItem(
                     title = R.string.app_langauge,
                     subtitleStr = selectedLanguage,
-                    icon = R.drawable.ic_language,
+                    icon = R.drawable.dr_icon_language,
                 ) { navController.navigate(Routes.SETTINGS_LANGUAGE) }
 
                 SettingsItem(
                     title = R.string.app_theme,
                     subtitle = ThemeUtils.resolveThemeModeLabel(themeMode),
-                    icon = R.drawable.ic_theme,
+                    icon = R.drawable.dr_icon_theme,
                 ) { navController.navigate(Routes.SETTINGS_THEME) }
             }
 
             ListItemCategoryLabel(title = stringResource(R.string.reader_settings))
-
-            SettingsItem(
-                title = R.string.selectTranslation,
-                subtitleStr = TranslationUtils.resolveHadithTranslationLabel(),
-                icon = R.drawable.ic_translations,
-            ) { navController.navigate(Routes.SETTINGS_TRANSLATIONS) }
 
             SettingsItem(
                 title = R.string.hadith_layout,
@@ -122,8 +111,14 @@ fun SettingsScreen(
 
             SettingsItem(
                 title = R.string.text_sizes,
-                icon = R.drawable.ic_text_size,
-            ) { showTextSizesSheet = true }
+                icon = R.drawable.icon_font_size,
+            ) { navController.navigate(Routes.SETTINGS_TEXT_SIZES) }
+
+            SettingsItem(
+                title = R.string.translation,
+                icon = R.drawable.ic_translations,
+                subtitleStr = TranslationUtils.resolveHadithTranslationLabel(),
+            ) { navController.navigate(Routes.SETTINGS_TRANSLATIONS) }
 
             SettingsItem(
                 title = R.string.hadith_text_option,
@@ -145,26 +140,15 @@ fun SettingsScreen(
                 ListItemCategoryLabel(title = stringResource(R.string.other_settings))
 
                 SettingsItem(
-                    title = R.string.resource_download_source,
-                    icon = R.drawable.ic_download,
-                    subtitleStr = DownloadSourceUtils.observeCurrentSourceName(),
-                ) {
-                    showResourceDownloadSrcSheet = true
-                }
-
-                SettingsItem(
-                    title = R.string.app_logs,
-                    icon = R.drawable.bug,
-                    subtitle = R.string.app_logs_desc,
-                ) {
-                    navController.navigate(Routes.APP_LOGS)
-                }
+                    title = R.string.advanced_settings,
+                    icon = R.drawable.ic_wrench,
+                ) { navController.navigate(Routes.ADVANCED_SETTINGS) }
 
                 ListItemCategoryLabel(title = stringResource(R.string.app_name))
 
                 SettingsItem(
                     title = R.string.about_us,
-                    icon = R.drawable.ic_info,
+                    icon = R.drawable.dr_icon_info,
                 ) {
                     navController.navigate(Routes.ABOUT_US)
                 }
@@ -174,16 +158,8 @@ fun SettingsScreen(
                 showLayoutOptionSheet = false
             }
 
-            TextSizeSheet(isOpen = showTextSizesSheet) {
-                showTextSizesSheet = false
-            }
-
             HadithTextOptionsSheet(isOpen = showHadithTextOptionsSheet) {
                 showHadithTextOptionsSheet = false
-            }
-
-            ResourceDownloadSrcSheet(isOpen = showResourceDownloadSrcSheet) {
-                showResourceDownloadSrcSheet = false
             }
         }
     }

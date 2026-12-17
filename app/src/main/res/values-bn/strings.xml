@@ -62,7 +62,10 @@
     <string name="settings">সেটিংস</string>
     <string name="app_settings">অ্যাপ সেটিংস</string>
     <string name="reader_settings">পাঠক সেটিংস</string>
-    <string name="other_settings">অন্যান্য</string>
+    <string name="other_settings">অন্যান্য সেটিংস</string>
+    <string name="advanced_settings">উন্নত সেটিংস</string>
+    <string name="translation">অনুবাদ</string>
+    <string name="source_code">সোর্স কোড</string>
 
     <string name="history">ইতিহাস</string>
     <string name="library">লাইব্রেরি</string>
@@ -251,10 +254,6 @@
     <string name="create_issue">Issue তৈরি</string>
 
     <string name="no_logs_found">কোনো লগ নেই</string>
-
-    <string name="resource_download_source">ডাউনলোডের উৎস</string>
-
-    <string name="resource_download_source_desc">একটি উৎস কাজ না করলে অন্য উৎস থেকে হাদীস ডাউনলোড করতে পারবেন।</string>
 
     <string name="open_github_issues">GitHub issues খুলুন</string>
 

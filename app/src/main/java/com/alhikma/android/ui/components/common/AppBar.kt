@@ -134,7 +134,7 @@ fun BackButton(
             onClick = ::handleClick,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_arrow_left),
+                painter = painterResource(R.drawable.dr_icon_arrow_left),
                 contentDescription = backLabel,
             )
         }

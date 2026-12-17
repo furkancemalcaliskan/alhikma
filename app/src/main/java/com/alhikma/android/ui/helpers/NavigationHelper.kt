@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import com.alhikma.android.Logger
-import com.alhikma.android.R
 import com.alhikma.android.api.ApiConfig
 import com.alhikma.android.ui.models.QuranReference
 import com.alhikma.android.ui.utils.browseLink
@@ -42,8 +41,8 @@ object NavigationHelper {
         browseLink(context, ApiConfig.GITHUB_RELEASES_URL)
     }
 
-    fun openCredits(context: Context) {
-        browseLink(context, ApiConfig.GITHUB_CREDITS_URL)
+    fun openPrivacyPolicy(context: Context) {
+        browseLink(context, ApiConfig.PRIVACY_POLICY_URL)
     }
 
     fun openAppSettings(context: Context) {
@@ -59,17 +58,4 @@ object NavigationHelper {
         }
     }
 
-    fun shareApp(context: Context) {
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(
-                Intent.EXTRA_TEXT,
-                context.getString(R.string.share_app_msg, ApiConfig.GITHUB_RELEASES_URL),
-            )
-        }
-
-        context.startActivity(
-            Intent.createChooser(intent, "Share via")
-        )
-    }
 }

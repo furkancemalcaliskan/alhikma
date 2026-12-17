@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
-import com.alhikma.android.ui.components.dialogs.BottomSheet
+import com.alhikma.android.ui.components.common.AppBar
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_TEXT_SIZE_PER_ARABIC
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_TEXT_SIZE_PER_TRANSLATION
@@ -31,19 +34,18 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
+fun TextSizeScreen() {
     val translationId = ReaderPreferences.observeHadithTranslation()
 
-    BottomSheet(
-        isOpen = isOpen,
-        onDismiss = onDismiss,
-        icon = R.drawable.ic_text_size,
-        title = stringResource(R.string.text_sizes),
-    ) {
+    Scaffold(
+        topBar = { AppBar(stringResource(R.string.text_sizes)) },
+    ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(paddingValues)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
         ) {
             TextSizeSlider(
                 KEY_TEXT_SIZE_PER_ARABIC,
