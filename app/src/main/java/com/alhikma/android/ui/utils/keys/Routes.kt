@@ -9,6 +9,8 @@
 
 package com.alhikma.android.ui.utils.keys
 
+import android.net.Uri
+
 data class SingleArgRoute(private val route: String, private val argName: String) {
     operator fun invoke() = "$route/{$argName}"
 
@@ -21,7 +23,7 @@ data class MultiArgRoute(private val route: String, private val argNames: List<S
     fun args(vararg args: Any) = "$route?${
         argNames
             .zip(args)
-            .joinToString("&") { "${it.first}=${it.second}" }
+            .joinToString("&") { (name, value) -> "$name=${Uri.encode(value.toString())}" }
     }"
 }
 

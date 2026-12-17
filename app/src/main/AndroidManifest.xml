@@ -50,6 +50,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+                android:name=".ui.activities.ScreenActivity"
+                android:exported="false" />
+
         <activity android:name=".ui.activities.OnboardingActivity" />
     </application>
 

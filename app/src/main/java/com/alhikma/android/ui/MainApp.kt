@@ -1,15 +1,14 @@
 package com.alhikma.android.ui
 
-import android.content.Intent
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -30,36 +29,20 @@ import com.alhikma.android.ui.screens.settings.SettingsThemeScreen
 import com.alhikma.android.ui.screens.settings.SettingsTranslationsScreen
 import com.alhikma.android.ui.utils.keys.Keys
 import com.alhikma.android.ui.utils.keys.Routes
-import kotlinx.coroutines.flow.StateFlow
-
-fun NavController.safeNavigate(route: String) {
-    navigate(route) {
-        launchSingleTop = true
-        restoreState = true
-    }
-}
 
 @Composable
-fun MainApp(intentFlow: StateFlow<Intent?>) {
-    val navController = rememberNavController()
-    val intentState = intentFlow.collectAsState(initial = null)
-
-    LaunchedEffect(intentState.value) {
-        val startDestination = intentState.value?.getStringExtra(Keys.NAV_DESTINATION)
-
-        if (startDestination != null) {
-            navController.navigate(startDestination) {
-                launchSingleTop = true
-                restoreState = true
-            }
-        }
+internal fun MainApp(activity: ComponentActivity, startDestination: String = Routes.MAIN) {
+    // Saved destinations that predate the Activity stack belong to the original host.
+    val navController = key("screen-activities") { rememberNavController() }
+    val screenNavigator = remember(activity, startDestination) {
+        ScreenNavigator(activity, startDestination)
     }
 
-    CompositionLocalProvider(LocalNavHostController provides navController) {
+    CompositionLocalProvider(LocalNavHostController provides screenNavigator) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             ScreenNavHost(
                 navController = navController,
-                startDestination = Routes.MAIN,
+                startDestination = startDestination,
             ) {
                 composable(Routes.MAIN) { MainScreen() }
                 composable(Routes.SEARCH) { SearchScreen() }

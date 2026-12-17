@@ -58,8 +58,8 @@ private fun Content() {
             }
             lastTabSwitch = navController.currentBackStackEntry?.let { from.id to it.id }
 
-            // Home stays on the back stack. Start a fresh visit when it is shown again.
-            if (from.destination.route == Routes.HOME) {
+            // Home stays on the back stack across tab switches.
+            if (route == Routes.HOME) {
                 homeVisit++
             }
         }
