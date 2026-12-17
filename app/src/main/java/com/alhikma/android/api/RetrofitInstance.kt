@@ -1,7 +1,6 @@
 package com.alhikma.android.api
 
 import com.alhikma.android.Logger
-import com.alhikma.android.ui.utils.preferences.AppPreferences
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.ExperimentalSerializationApi
 import okhttp3.MediaType.Companion.toMediaType
@@ -18,12 +17,9 @@ object RetrofitInstance {
         }
         .build()
 
-    private val contentApis = ResourceDownloadProxy.entries.associateWith { source ->
-        lazy { createRetrofit(source.baseUrl).create(ContentApi::class.java) }
+    val content: ContentApi by lazy {
+        createRetrofit(ApiConfig.CONTENT_BASE_URL).create(ContentApi::class.java)
     }
-
-    val content: ContentApi
-        get() = contentApis.getValue(AppPreferences.getResourceDownloadProxy()).value
 
     val github: GithubApi by lazy {
         createRetrofit("https://api.github.com/").create(GithubApi::class.java)

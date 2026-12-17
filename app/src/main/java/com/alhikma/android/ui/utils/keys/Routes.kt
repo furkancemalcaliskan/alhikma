@@ -36,6 +36,7 @@ object Routes {
     const val SETTINGS_LANGUAGE = "settings_language"
     const val SETTINGS_TRANSLATIONS = "settings_translations"
 
+    const val ADVANCED_SETTINGS = "advanced_settings"
     const val APP_LOGS = "app_logs"
     val BOOKS_INDEX = SingleArgRoute("books_index", Keys.COLLECTION_ID)
     val READER = MultiArgRoute("reader", listOf(Keys.BOOK_ID, Keys.HADITH_ID))

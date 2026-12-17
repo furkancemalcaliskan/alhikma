@@ -1,6 +1,6 @@
 package com.alhikma.android
 
-import com.alhikma.android.api.ResourceDownloadProxy
+import com.alhikma.android.api.ApiConfig
 import com.alhikma.android.repository.hadith.getHighlightPatterns
 import com.alhikma.android.repository.hadith.toFtsMatchQuery
 import com.alhikma.android.ui.models.QuranReference
@@ -14,12 +14,11 @@ import org.junit.Test
 
 class ExampleUnitTest {
     @Test
-    fun unknownDownloadSourceFallsBackToTheAlHikmaRepository() {
-        assertEquals(ResourceDownloadProxy.GITHUB, ResourceDownloadProxy.fromValue("obsolete"))
-        for (source in ResourceDownloadProxy.entries) {
-            assertTrue(source.baseUrl.contains("furkancemalcaliskan/alhikma-content"))
-            assertEquals(source, ResourceDownloadProxy.fromValue(source.value))
-        }
+    fun downloadsUseTheCanonicalAlHikmaContentUrl() {
+        assertEquals(
+            "https://raw.githubusercontent.com/furkancemalcaliskan/alhikma-content/main/",
+            ApiConfig.CONTENT_BASE_URL,
+        )
     }
 
     @Test

@@ -23,6 +23,7 @@ import com.alhikma.android.ui.screens.ScholarInfoScreen
 import com.alhikma.android.ui.screens.SingleUserCollectionScreen
 import com.alhikma.android.ui.screens.main.MainScreen
 import com.alhikma.android.ui.screens.main.SearchScreen
+import com.alhikma.android.ui.screens.settings.AdvancedSettingsScreen
 import com.alhikma.android.ui.screens.settings.AppLogsScreen
 import com.alhikma.android.ui.screens.settings.SettingsLanguageScreen
 import com.alhikma.android.ui.screens.settings.SettingsScreen
@@ -71,6 +72,7 @@ fun MainApp(intentFlow: StateFlow<Intent?>) {
                 composable(Routes.SETTINGS_THEME) { SettingsThemeScreen() }
                 composable(Routes.SETTINGS_LANGUAGE) { SettingsLanguageScreen() }
                 composable(Routes.SETTINGS_TRANSLATIONS) { SettingsTranslationsScreen() }
+                composable(Routes.ADVANCED_SETTINGS) { AdvancedSettingsScreen() }
                 composable(Routes.APP_LOGS) { AppLogsScreen() }
 
                 composable(

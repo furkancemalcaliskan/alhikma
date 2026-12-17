@@ -62,7 +62,10 @@
     <string name="settings">الإعدادات</string>
     <string name="app_settings">إعدادات التطبيق</string>
     <string name="reader_settings">إعدادات القارئ</string>
-    <string name="other_settings">أخرى</string>
+    <string name="other_settings">إعدادات أخرى</string>
+    <string name="advanced_settings">الإعدادات المتقدمة</string>
+    <string name="translation">الترجمة</string>
+    <string name="source_code">الشفرة المصدرية</string>
 
     <string name="history">السجل</string>
     <string name="library">المكتبة</string>
@@ -251,10 +254,6 @@
     <string name="create_issue">إنشاء بلاغ</string>
 
     <string name="no_logs_found">لم يُعثر على سجلات</string>
-
-    <string name="resource_download_source">مصدر تنزيل الموارد</string>
-
-    <string name="resource_download_source_desc">استخدم مصدراً آخر لتنزيل موارد الأحاديث إذا لم يعمل المصدر الحالي.</string>
 
     <string name="open_github_issues">فتح بلاغات GitHub</string>
 

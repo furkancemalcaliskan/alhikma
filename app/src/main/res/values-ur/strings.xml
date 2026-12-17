@@ -62,7 +62,10 @@
     <string name="settings">ترتیبات</string>
     <string name="app_settings">ایپ ترتیبات</string>
     <string name="reader_settings">ریڈر ترتیبات</string>
-    <string name="other_settings">دیگر</string>
+    <string name="other_settings">دیگر ترتیبات</string>
+    <string name="advanced_settings">اعلیٰ ترتیبات</string>
+    <string name="translation">ترجمہ</string>
+    <string name="source_code">سورس کوڈ</string>
 
     <string name="history">تاریخچہ</string>
     <string name="library">لائبریری</string>
@@ -259,11 +262,6 @@
     <string name="create_issue">Issue بنائیں</string>
 
     <string name="no_logs_found">کوئی لاگ نہیں ملا</string>
-
-    <string name="resource_download_source">ریسورس ڈاؤن لوڈ سورس</string>
-
-    <string name="resource_download_source_desc">اگر ایک سورس کام نہ کرے تو حدیث ریسورس کسی دوسرے
-        سورس سے ڈاؤن لوڈ کریں۔</string>
 
     <string name="open_github_issues">GitHub issues کھولیں</string>
 
