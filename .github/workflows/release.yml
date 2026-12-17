@@ -22,17 +22,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify the tag and release commit
+      - name: Verify the signed tag and release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           git merge-base --is-ancestor HEAD origin/main
 
+          tag_ref="refs/tags/$GITHUB_REF_NAME"
+          if [[ "$(git cat-file -t "$tag_ref")" != tag ]]; then
+            echo "::error::Use an annotated, signed Git tag"
+            exit 1
+          fi
+          tag_sha=$(git rev-parse "$tag_ref")
+          verified=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_sha" --jq .verification.verified)
+          if [[ "$verified" != true ]]; then
+            echo "::error::GitHub could not verify the release tag signature"
+            exit 1
+          fi
+
       - uses: actions/setup-java@v6
         with:
-          java-version: '17'
+          java-version: "17.0.21.1+2"
           distribution: temurin
           cache: gradle
       - uses: android-actions/setup-android@v4
+      - name: Install the Android build SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Decode Alhikma release keystore
         env:
@@ -52,7 +68,12 @@ jobs:
           ALHIKMA_KEYSTORE_PASSWORD: ${{ secrets.ALHIKMA_KEYSTORE_PASSWORD }}
           ALHIKMA_KEY_ALIAS: ${{ secrets.ALHIKMA_KEY_ALIAS }}
           ALHIKMA_KEY_PASSWORD: ${{ secrets.ALHIKMA_KEY_PASSWORD }}
-        run: bash ./gradlew --no-daemon --stacktrace assembleRelease
+        run: |
+          if [[ -z "$ALHIKMA_KEYSTORE_PASSWORD" || -z "$ALHIKMA_KEY_ALIAS" || -z "$ALHIKMA_KEY_PASSWORD" ]]; then
+            echo "::error::Missing Al-Hikma release signing secrets"
+            exit 1
+          fi
+          bash ./gradlew --no-daemon --stacktrace assembleRelease
 
       - name: Verify and prepare release assets
         run: |
@@ -63,18 +84,18 @@ jobs:
           apk_name=$(jq -er --arg version "$version" '
             select(.applicationId == "com.alhikma.android")
             | .elements
-            | select(length == 1 and .[0].versionName == $version)
+            | select(length == 1 and .[0].versionName == $version and .[0].versionCode > 0)
             | .[0].outputFile
           ' "$metadata") || {
             echo "::error::Use the Al-Hikma application ID and match versionName to the Git tag"
             exit 1
           }
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$output/$apk_name"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$output/$apk_name"
 
-          release_name="Alhikma-${GITHUB_REF_NAME}.apk"
+          release_name="Al-Hikma-${GITHUB_REF_NAME}.apk"
           cp "$output/$apk_name" "$output/$release_name"
           (cd "$output" && sha256sum "$release_name") > "$output/SHA256SUMS.txt"
-          gzip -9 -c "$mapping" > "$output/mapping.txt.gz"
+          gzip -n -9 -c "$mapping" > "$output/mapping.txt.gz"
 
           {
             echo "RELEASE_APK=$output/$release_name"
