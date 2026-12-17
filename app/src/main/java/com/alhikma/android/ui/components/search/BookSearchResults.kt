@@ -34,7 +34,6 @@ import com.alhikma.android.ui.screens.NumberingCard
 import com.alhikma.android.ui.search.BooksSearchResult
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.reader.ReaderItemsBuilder
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataLangCodes
 import com.alhikma.android.ui.utils.text.textStyle
 import com.alhikma.android.ui.utils.text.toAnnotatedString
 import com.alhikma.android.ui.viewModels.SearchViewModel
@@ -68,7 +67,7 @@ private fun BookSearchItem(
                 ),
             )
 
-            metadataLangCodes(item.langCode).forEach { langCode ->
+            listOf("ar", item.langCode).distinct().forEach { langCode ->
                 val title = when (langCode) {
                     "ar" -> item.titleAr
                     else -> item.title

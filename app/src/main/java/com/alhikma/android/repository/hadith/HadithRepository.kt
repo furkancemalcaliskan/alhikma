@@ -191,7 +191,7 @@ class HadithRepository(
     }
 
     suspend fun deleteTranslationData(lang: String) {
-        importDao.deleteTranslationData(lang)
+        importDao.deleteTranslationData(lang, keepTitles = lang == TranslationUtils.TURKISH_LANG)
     }
 
     fun searchBooks(

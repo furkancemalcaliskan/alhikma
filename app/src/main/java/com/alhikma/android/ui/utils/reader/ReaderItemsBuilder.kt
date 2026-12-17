@@ -21,6 +21,7 @@ import com.alhikma.android.ui.models.ReaderLayoutItem
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.theme.tightTextStyle
 import com.alhikma.android.ui.utils.StringUtils
+import com.alhikma.android.ui.utils.app.appLocale
 import com.alhikma.android.ui.utils.preferences.HadithTextOption
 import com.alhikma.android.ui.utils.text.ArabicTextStyleParams
 import com.alhikma.android.ui.utils.text.TextBuilderParams
@@ -259,17 +260,32 @@ object ReaderItemsBuilder {
         val colors = params.uiConfig.colors
         val styles = sessionStyle!!
 
-        val textParts = buildList {
-            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION) {
-                add(Triple("ar", styles.arParagraphStyle, styles.arSpanStyle))
+        val catalogLanguage = TranslationUtils.metadataDisplayLangCode(params.translationId)
+        val showTurkishHeadings = appLocale().platformLocale.language == TranslationUtils.TURKISH_LANG
+        val arabicStyle = Triple("ar", styles.arParagraphStyle, styles.arSpanStyle)
+        val translationStyle = Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle)
+        val titleParts = buildList {
+            val needsArabicFallback = showTurkishHeadings && chapter.getTitle(catalogLanguage).isNullOrBlank()
+            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION || needsArabicFallback) {
+                add(arabicStyle)
             }
 
-            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) {
-                add(Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle))
+            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC || showTurkishHeadings) {
+                if (catalogLanguage == params.translationId) {
+                    add(translationStyle)
+                } else {
+                    val headingStyle = getTranslationTextStyle(
+                        TranslationTextStyleParams(
+                            translationId = catalogLanguage,
+                            sizePercent = params.translationSizePercent,
+                        ),
+                    )
+                    add(Triple(catalogLanguage, headingStyle.toParagraphStyle(), headingStyle.toSpanStyle()))
+                }
             }
         }
 
-        val titles = textParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
+        val titles = titleParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
             chapter
                 .getTitle(langCode)
                 ?.let {
@@ -290,7 +306,11 @@ object ReaderItemsBuilder {
                 }
         }
 
-        val intros = textParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
+        val introParts = buildList {
+            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION) add(arabicStyle)
+            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) add(translationStyle)
+        }
+        val intros = introParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
             chapter
                 .getIntro(langCode)
                 ?.let {

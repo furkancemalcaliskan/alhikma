@@ -94,7 +94,10 @@ class TranslationDownloadWorker @AssistedInject constructor(
             }
 
             database.withWriteTransaction {
-                database.importDao.deleteTranslationData(translationId)
+                database.importDao.deleteTranslationData(
+                    translationId,
+                    keepTitles = translationId == TranslationUtils.TURKISH_LANG,
+                )
                 database.insertCorpusImportPayload(payload)
             }
 

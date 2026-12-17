@@ -16,11 +16,9 @@ import java.util.zip.GZIPInputStream
 
 private fun isGzipPayload(bytes: ByteArray): Boolean = bytes.size >= 2 && (bytes[0].toInt() and 0xff) == 0x1f && (bytes[1].toInt() and 0xff) == 0x8b
 
-private fun AssetManager.readCorpusAssetBytes(collectionId: String): Pair<String, ByteArray>? {
-    val base = "prebuilt-hadiths/$collectionId"
-
-    for (name in listOf("corpus.pb.gz", "corpus.pb")) {
-        val path = "$base/$name"
+private fun AssetManager.readCorpusAssetBytes(basePath: String): Pair<String, ByteArray>? {
+    for (extension in listOf(".pb.gz", ".pb")) {
+        val path = basePath + extension
 
         try {
             open(path).use { return path to it.readBytes() }
@@ -31,7 +29,40 @@ private fun AssetManager.readCorpusAssetBytes(collectionId: String): Pair<String
     return null
 }
 
+private fun parseCorpusAsset(bytes: ByteArray): CorpusBundle =
+    if (isGzipPayload(bytes)) {
+        GZIPInputStream(ByteArrayInputStream(bytes)).use { CorpusBundle.parseFrom(it) }
+    } else {
+        CorpusBundle.parseFrom(bytes)
+    }
+
 object DatabaseHelper {
+    const val TURKISH_CATALOG_VERSION = 1
+
+    suspend fun populateTurkishCatalog(context: Context, database: HadithDatabase) =
+        withContext(Dispatchers.IO) {
+            val (_, rawBytes) = checkNotNull(context.assets.readCorpusAssetBytes("catalog/tr")) {
+                "Bundled Turkish catalog is missing"
+            }
+            val bundle = parseCorpusAsset(rawBytes)
+            check(bundle.corpusId == "tr" && bundle.contentVersion == TURKISH_CATALOG_VERSION) {
+                "Unexpected bundled Turkish catalog version"
+            }
+            val catalog = requireNotNull(bundle.toImportPayloadOrNull())
+
+            database.withWriteTransaction {
+                // Fill empty slots without replacing titles from a newer downloaded package.
+                val dao = database.importDao
+                dao.insertMissingCollectionTranslations(catalog.collectionTranslations)
+                dao.insertMissingBookTranslations(catalog.bookTranslations)
+                catalog.chapterTranslations.chunked(500).forEach { chapters ->
+                    dao.insertMissingChapterTranslations(chapters)
+                }
+            }
+
+            AppPreferences.setTurkishCatalogVersion(TURKISH_CATALOG_VERSION)
+        }
+
     suspend fun populateHadithDataFromAssets(
         context: Context,
         database: HadithDatabase,
@@ -46,6 +77,7 @@ object DatabaseHelper {
         val totalCollections = collections.size.coerceAtLeast(1)
 
         onProgress?.invoke(0)
+        AppPreferences.setTurkishCatalogVersion(0)
 
         // Collections are processed sequentially so only one corpus lives in memory at a time,
         // preventing OOM on low-RAM devices. All DB writes are committed in a single write
@@ -53,20 +85,14 @@ object DatabaseHelper {
         withContext(Dispatchers.IO) {
             database.withWriteTransaction {
                 collections.forEachIndexed { index, collectionId ->
-                    val (assetPath, rawBytes) = assets.readCorpusAssetBytes(collectionId) ?: run {
+                    val (assetPath, rawBytes) = assets.readCorpusAssetBytes("prebuilt-hadiths/$collectionId/corpus") ?: run {
                         Logger.d("DatabaseHelperV2: no corpus asset under prebuilt-hadiths/$collectionId")
                         onProgress?.invoke(((index + 1) * 100 / totalCollections).coerceIn(0, 100))
                         return@forEachIndexed
                     }
 
                     val bundle = try {
-                        if (isGzipPayload(rawBytes)) {
-                            GZIPInputStream(ByteArrayInputStream(rawBytes)).use {
-                                CorpusBundle.parseFrom(it)
-                            }
-                        } else {
-                            CorpusBundle.parseFrom(rawBytes)
-                        }
+                        parseCorpusAsset(rawBytes)
                     } catch (e: Exception) {
                         Logger.d("DatabaseHelperV2: invalid protobuf for $assetPath: ${e.message}")
                         onProgress?.invoke(((index + 1) * 100 / totalCollections).coerceIn(0, 100))
