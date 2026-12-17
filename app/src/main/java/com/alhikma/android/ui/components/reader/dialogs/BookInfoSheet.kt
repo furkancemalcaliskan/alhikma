@@ -304,12 +304,12 @@ private fun rememberBookContentBlocks(
         translationSizePercent,
     ) {
         val langCodes = buildList {
-            if (textOption != HadithTextOption.ONLY_ARABIC) {
-                add(translationLangCode)
-            }
-
             if (textOption != HadithTextOption.ONLY_TRANSLATION) {
                 add("ar")
+            }
+
+            if (textOption != HadithTextOption.ONLY_ARABIC) {
+                add(translationLangCode)
             }
         }
 
