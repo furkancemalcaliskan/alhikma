@@ -28,7 +28,6 @@ import com.alhikma.android.ui.components.settings.HadithTextOptionsSheet
 import com.alhikma.android.ui.components.settings.LayoutOptionSheet
 import com.alhikma.android.ui.components.settings.ListItemCategoryLabel
 import com.alhikma.android.ui.components.settings.SettingsItem
-import com.alhikma.android.ui.components.settings.TextSizeSheet
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
@@ -51,7 +50,6 @@ fun SettingsScreen(
     val themeMode = ThemeUtils.observeThemeMode()
 
     var showLayoutOptionSheet by remember { mutableStateOf(false) }
-    var showTextSizesSheet by remember { mutableStateOf(false) }
     var showHadithTextOptionsSheet by remember { mutableStateOf(false) }
 
     val availableLocales = availableAppLocales()
@@ -93,13 +91,13 @@ fun SettingsScreen(
                 SettingsItem(
                     title = R.string.app_langauge,
                     subtitleStr = selectedLanguage,
-                    icon = R.drawable.ic_language,
+                    icon = R.drawable.dr_icon_language,
                 ) { navController.navigate(Routes.SETTINGS_LANGUAGE) }
 
                 SettingsItem(
                     title = R.string.app_theme,
                     subtitle = ThemeUtils.resolveThemeModeLabel(themeMode),
-                    icon = R.drawable.ic_theme,
+                    icon = R.drawable.dr_icon_theme,
                 ) { navController.navigate(Routes.SETTINGS_THEME) }
             }
 
@@ -113,8 +111,8 @@ fun SettingsScreen(
 
             SettingsItem(
                 title = R.string.text_sizes,
-                icon = R.drawable.ic_text_size,
-            ) { showTextSizesSheet = true }
+                icon = R.drawable.icon_font_size,
+            ) { navController.navigate(Routes.SETTINGS_TEXT_SIZES) }
 
             SettingsItem(
                 title = R.string.translation,
@@ -143,14 +141,14 @@ fun SettingsScreen(
 
                 SettingsItem(
                     title = R.string.advanced_settings,
-                    icon = R.drawable.ic_settings,
+                    icon = R.drawable.ic_wrench,
                 ) { navController.navigate(Routes.ADVANCED_SETTINGS) }
 
                 ListItemCategoryLabel(title = stringResource(R.string.app_name))
 
                 SettingsItem(
                     title = R.string.about_us,
-                    icon = R.drawable.ic_info,
+                    icon = R.drawable.dr_icon_info,
                 ) {
                     navController.navigate(Routes.ABOUT_US)
                 }
@@ -158,10 +156,6 @@ fun SettingsScreen(
 
             LayoutOptionSheet(isOpen = showLayoutOptionSheet) {
                 showLayoutOptionSheet = false
-            }
-
-            TextSizeSheet(isOpen = showTextSizesSheet) {
-                showTextSizesSheet = false
             }
 
             HadithTextOptionsSheet(isOpen = showHadithTextOptionsSheet) {

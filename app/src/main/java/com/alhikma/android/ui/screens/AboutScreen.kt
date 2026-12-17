@@ -47,7 +47,7 @@ fun AboutScreen() {
 
             SettingsItem(
                 title = R.string.privacy_policy,
-                icon = R.drawable.ic_shield,
+                icon = R.drawable.ic_lock_keyhole_closed,
             ) { NavigationHelper.openPrivacyPolicy(context) }
         }
     }
@@ -71,7 +71,7 @@ private fun VersionCard() {
         },
         trailing = {
             Icon(
-                painter = painterResource(R.drawable.ic_clipboard),
+                painter = painterResource(R.drawable.icon_copy),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
             )

@@ -34,6 +34,7 @@ object Routes {
     val SETTINGS = SingleArgRoute("settings", Keys.SHOW_READER_SETTINGS_ONLY)
     const val SETTINGS_THEME = "settings_theme"
     const val SETTINGS_LANGUAGE = "settings_language"
+    const val SETTINGS_TEXT_SIZES = "settings_text_sizes"
     const val SETTINGS_TRANSLATIONS = "settings_translations"
 
     const val ADVANCED_SETTINGS = "advanced_settings"

@@ -2,6 +2,7 @@ package com.alhikma.android.ui.components.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +32,8 @@ fun SettingsItem(
         leading = {
             if (icon != null) Icon(
                 painter = painterResource(id = icon),
-                contentDescription = stringResource(title),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
             )
             else if (iconImage != null) iconImage()
         },
@@ -79,7 +81,7 @@ fun SettingsItemContent(
 @Composable
 fun SettingsItemArrow() {
     Icon(
-        painter = painterResource(id = R.drawable.ic_chevron_right),
+        painter = painterResource(id = R.drawable.dr_icon_chevron_right),
         contentDescription = null,
         modifier = Modifier.padding(start = 15.dp),
     )

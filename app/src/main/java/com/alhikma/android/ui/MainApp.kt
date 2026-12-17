@@ -14,6 +14,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.alhikma.android.ui.components.settings.TextSizeScreen
 import com.alhikma.android.ui.screens.AboutScreen
 import com.alhikma.android.ui.screens.BookmarksScreen
 import com.alhikma.android.ui.screens.BooksIndexScreen
@@ -72,6 +73,7 @@ fun MainApp(intentFlow: StateFlow<Intent?>) {
                 composable(Routes.SETTINGS_THEME) { SettingsThemeScreen() }
                 composable(Routes.SETTINGS_LANGUAGE) { SettingsLanguageScreen() }
                 composable(Routes.SETTINGS_TRANSLATIONS) { SettingsTranslationsScreen() }
+                composable(Routes.SETTINGS_TEXT_SIZES) { TextSizeScreen() }
                 composable(Routes.ADVANCED_SETTINGS) { AdvancedSettingsScreen() }
                 composable(Routes.APP_LOGS) { AppLogsScreen() }
 

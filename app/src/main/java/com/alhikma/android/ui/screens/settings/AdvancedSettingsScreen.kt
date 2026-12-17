@@ -31,7 +31,7 @@ fun AdvancedSettingsScreen() {
             SettingsItem(
                 title = R.string.app_logs,
                 subtitle = R.string.app_logs_desc,
-                icon = R.drawable.bug,
+                icon = R.drawable.dr_icon_bug,
             ) { navController.navigate(Routes.APP_LOGS) }
         }
     }
