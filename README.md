@@ -22,7 +22,8 @@ Browse hadith collections in Arabic and English, search the corpus, and follow r
 
 - [GitHub releases](https://github.com/furkancemalcaliskan/alhikma/releases)
 - [Downloadable hadith content and translations](https://github.com/furkancemalcaliskan/alhikma-content)
-- [Issue tracker](https://github.com/furkancemalcaliskan/alhikma/issues)
+- [Support](SUPPORT.md)
+- [Privacy Policy](PRIVACY.md)
 
 ## Credits
 
