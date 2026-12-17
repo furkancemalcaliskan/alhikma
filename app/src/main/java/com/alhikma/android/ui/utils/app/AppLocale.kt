@@ -1,11 +1,14 @@
 package com.alhikma.android.ui.utils.app
 
 import android.content.Context
+import android.content.res.Configuration
 import android.content.res.Resources
+import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.LocaleListCompat
+import com.alhikma.android.ui.utils.notification.NotificationUtils
 import com.alhikma.android.ui.utils.shared_preference.SPAppConfigs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -77,16 +80,22 @@ fun coerceNumeralForLanguage(language: String, preference: NumeralSystem?): Nume
 }
 
 fun readAppLocale(context: Context): AppLocale {
-    val languageTag = SPAppConfigs.getLocale(context)
-
-    val baseLocale = when {
-        languageTag == SPAppConfigs.LOCALE_DEFAULT -> systemDisplayLocale(context)
-        else -> {
-            val appLocales = AppCompatDelegate.getApplicationLocales()
-
-            if (!appLocales.isEmpty) appLocales[0]!!
-            else Locale.forLanguageTag(languageTag.normalizedLanguageTag())
-        }
+    val usesSystemAppLocales = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    val appLocales = if (usesSystemAppLocales) {
+        LocaleManagerCompat.getApplicationLocales(context)
+    } else {
+        AppCompatDelegate.getApplicationLocales()
+    }
+    val selectedLocale = appLocales[0]
+    val languageTag = selectedLocale?.toLanguageTag() ?: if (usesSystemAppLocales) {
+        SPAppConfigs.LOCALE_DEFAULT
+    } else {
+        SPAppConfigs.getLocale(context)
+    }
+    val baseLocale = selectedLocale ?: if (languageTag == SPAppConfigs.LOCALE_DEFAULT) {
+        systemDisplayLocale(context)
+    } else {
+        Locale.forLanguageTag(languageTag.normalizedLanguageTag())
     }
 
     return AppLocale(
@@ -129,7 +138,12 @@ private val _appLocaleFlow = MutableStateFlow(
 val appLocaleFlow: StateFlow<AppLocale> = _appLocaleFlow
 
 fun refreshAppLocale(context: Context) {
-    _appLocaleFlow.value = readAppLocale(context.applicationContext)
+    val previous = _appLocaleFlow.value
+    val current = readAppLocale(context.applicationContext)
+    _appLocaleFlow.value = current
+    if (previous.platformLocale != current.platformLocale) {
+        NotificationUtils.createNotificationChannels(context)
+    }
 }
 
 fun setAppLocale(context: Context, locale: AppLocale) {
@@ -148,6 +162,11 @@ fun setAppLocale(context: Context, locale: AppLocale) {
 fun appLocale(): AppLocale = _appLocaleFlow.value
 
 fun appPlatformLocale(): Locale = appLocale().platformLocale
+
+internal fun Context.withAppLocale(): Context =
+    createConfigurationContext(Configuration(resources.configuration).apply {
+        setLocale(appPlatformLocale())
+    })
 
 fun appFallbackLanguageCodes(default: String = "en"): Sequence<String> = appLocale().fallbackLanguageCodes(default)
 

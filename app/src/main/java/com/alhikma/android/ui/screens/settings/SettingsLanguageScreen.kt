@@ -57,6 +57,7 @@ fun availableAppLocales(): Set<Pair<String, String>> {
         "ar" to "العربية",
         "bn" to "বাংলা",
         "fr" to "Français",
+        "tr" to "Türkçe",
         "ur" to "اردو",
     )
 }
@@ -89,11 +90,7 @@ fun SettingsLanguageScreen() {
     }
 
 
-    var committed by remember {
-        mutableStateOf(
-            SPAppConfigs.getLocale(context)
-        )
-    }
+    val selectedTag = LocalAppLocale.current.rawLanguageTag
 
     var searchQuery by remember { mutableStateOf("") }
 
@@ -118,15 +115,9 @@ fun SettingsLanguageScreen() {
         }
     }
 
-    fun save(selectedTag: String) {
-        val applied = appLocaleForLanguageChange(context, selectedTag, NumeralSystem.LATN)
-
-        setAppLocale(context, applied)
-
-        committed = applied.rawLanguageTag
+    fun save(languageTag: String) {
+        setAppLocale(context, appLocaleForLanguageChange(context, languageTag, NumeralSystem.LATN))
     }
-
-    val selectedTag = committed
 
     Scaffold(
         modifier = Modifier

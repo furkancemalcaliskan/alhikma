@@ -14,4 +14,8 @@ interface ContentApi {
     @Streaming
     @GET("translations/{language}.pb.gz")
     suspend fun downloadTranslation(@Path("language") language: String): Response<ResponseBody>
+
+    @Streaming
+    @GET("translations/tr.sources.json.gz")
+    suspend fun downloadTurkishTranslationSources(): Response<ResponseBody>
 }

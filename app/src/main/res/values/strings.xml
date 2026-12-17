@@ -51,7 +51,7 @@
 
     <string name="hadithNumber">Hadith %s</string>
     <string name="hadithNumberFull">Hadith number %s</string>
-    <string name="bookNumberTitle">Book %s: %s</string>
+    <string name="bookNumberTitle">Book %1$s: %2$s</string>
 
     <string name="books">Books</string>
     <string name="hadiths">Hadiths</string>
@@ -250,7 +250,6 @@
     <string name="msgTranslationUpdateAvailable">A newer version of your translation is available.</string>
 
     <string name="sunnah_header_title">Hadith collections for learning the Sunnah of Muhammad ﷺ</string>
-    <string name="sunnah_header_title_turkish" translatable="false">Hz. Muhammed’in (sav) sünnetini öğrendiğimiz hadis koleksiyonları</string>
     <string name="hadith_tab_two_sahihs">The Two Sahihs</string>
     <string name="hadith_tab_sunan_muwatta">The Four Sunan &amp; Muwatta</string>
     <string name="hadith_tab_selections">Selections</string>
@@ -269,6 +268,47 @@
     <string name="noBanglaTranslation">Bengali translation is not available for this item.</string>
     <string name="noFrenchTranslation">French translation is not available for this item.</string>
     <string name="noIndonesianTranslation">Indonesian translation is not available for this item.</string>
+    <string name="noTurkishTranslation">A Turkish translation is unavailable for this hadith.</string>
+    <string name="translation_source_sunnetimiz">Translation source: Sünnetimiz.com</string>
+    <string name="translation_source_variant">Translation source: Sünnetimiz.com (%1$d)</string>
+    <string name="translation_draft">Al-Hikma translation draft</string>
+    <string name="scholar_biography">Biography</string>
+    <string name="scholar_full_name">Full name</string>
+    <string name="scholar_kunya">Kunya</string>
+    <string name="scholar_birth">Birth</string>
+    <string name="scholar_death">Death</string>
+    <string name="scholar_parents">Parents</string>
+    <string name="scholar_siblings">Siblings</string>
+    <string name="scholar_spouses">Spouses</string>
+    <string name="scholar_children">Children</string>
+    <string name="scholar_residence">Places of stay</string>
+    <string name="scholar_interests">Interests</string>
+    <string name="scholar_teachers">Teachers</string>
+    <string name="scholar_students">Students</string>
+    <string name="scholar_interest_tafsir">Tafsir and Quran</string>
+    <string name="scholar_interest_recitation">Quran recitation</string>
+    <string name="scholar_interest_hadith">Hadith</string>
+    <string name="scholar_interest_narrator">Narration</string>
+    <string name="scholar_interest_fiqh">Fiqh</string>
+    <string name="scholar_interest_aqeedah">Aqeedah</string>
+    <string name="scholar_interest_history">History</string>
+    <string name="scholar_interest_seerah">Seerah</string>
+    <string name="scholar_interest_theology">Theology</string>
+    <string name="scholar_interest_medicine">Medicine</string>
+    <string name="scholar_interest_science">Science</string>
+    <string name="scholar_interest_poetry">Art and poetry</string>
+    <string name="scholar_interest_commander">Military command</string>
+    <string name="scholar_interest_caliph">Caliphate</string>
+    <string name="scholar_interest_governor">Governorship</string>
+    <string name="scholar_interest_judge">Judiciary</string>
+    <string name="scholar_interest_reformer">Reform</string>
+    <string name="scholar_interest_thinker">Thought</string>
+    <string name="scholar_interest_linguistics">Linguistics</string>
+    <string name="notifications_default">General notifications</string>
+    <string name="notifications_default_description">Miscellaneous notifications</string>
+    <string name="notifications_downloads">Downloads</string>
+    <string name="notifications_downloads_description">Translation and resource downloads</string>
+    <string name="translation_download_failed">Download failed. Try again.</string>
 
     <string name="hadith_grade_label_format">Grade: %s</string>
 

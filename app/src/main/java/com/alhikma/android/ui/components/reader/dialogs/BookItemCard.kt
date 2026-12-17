@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
 import com.alhikma.android.db.relations.BookWithTranslation
 import com.alhikma.android.ui.utils.StringUtils.formatNumbering
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataLangCodes
+import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataDisplayLangCode
 import com.alhikma.android.ui.utils.text.textStyle
 import com.alhikma.android.ui.utils.text.toAnnotatedString
 
@@ -84,7 +84,8 @@ fun BookItemCard(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                metadataLangCodes(translationLangCode).forEach { langCode ->
+                val titleLangCode = metadataDisplayLangCode(translationLangCode)
+                listOf("ar", titleLangCode).distinct().forEach { langCode ->
                     bwt
                         .getTitle(langCode)
                         ?.let {

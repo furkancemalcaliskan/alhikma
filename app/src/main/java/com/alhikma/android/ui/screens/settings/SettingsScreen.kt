@@ -34,7 +34,7 @@ import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_IS_SANAD_ENABLED
 import com.alhikma.android.ui.utils.reader.TranslationUtils
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
-import com.alhikma.android.ui.utils.shared_preference.SPAppConfigs
+import com.alhikma.android.ui.utils.app.LocalAppLocale
 import kotlinx.coroutines.launch
 
 
@@ -52,17 +52,8 @@ fun SettingsScreen(
     var showLayoutOptionSheet by remember { mutableStateOf(false) }
     var showHadithTextOptionsSheet by remember { mutableStateOf(false) }
 
-    val availableLocales = availableAppLocales()
-
-    val selectedLanguage = remember(context, availableLocales) {
-        val selectedLocale = SPAppConfigs
-            .getLocale(context)
-            .let { languageCode ->
-                availableLocales.firstOrNull { it.first == languageCode }
-            }
-
-        selectedLocale?.second ?: ""
-    }
+    val languageTag = LocalAppLocale.current.rawLanguageTag
+    val selectedLanguage = availableAppLocales().firstOrNull { it.first == languageTag }?.second.orEmpty()
 
     Scaffold(
         contentWindowInsets = if (isMainTab) {

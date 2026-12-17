@@ -21,6 +21,7 @@ import com.alhikma.android.helpers.insertCorpusImportPayload
 import com.alhikma.android.helpers.toImportPayloadOrNull
 import com.alhikma.android.ui.activities.MainActivity
 import com.alhikma.android.ui.search.SearchIndexScheduler
+import com.alhikma.android.ui.utils.app.withAppLocale
 import com.alhikma.android.ui.utils.isGzip
 import com.alhikma.android.ui.utils.keys.Keys
 import com.alhikma.android.ui.utils.keys.Routes
@@ -84,10 +85,19 @@ class TranslationDownloadWorker @AssistedInject constructor(
             }
 
             val bundle = CorpusBundle.parseFrom(decodePayload(tmpFile))
-            val payload = bundle.toImportPayloadOrNull() ?: error("")
+            val imported = bundle.toImportPayloadOrNull() ?: error("Unsupported translation package schema")
+            val payload = if (translationId == TranslationUtils.TURKISH_LANG) {
+                check(bundle.corpusId == translationId) { "Unexpected Turkish translation package" }
+                imported.withTurkishAttribution(tmpFile, bundle.contentVersion)
+            } else {
+                imported
+            }
 
             database.withWriteTransaction {
-                database.importDao.deleteTranslationData(translationId)
+                database.importDao.deleteTranslationData(
+                    translationId,
+                    keepTitles = translationId == TranslationUtils.TURKISH_LANG,
+                )
                 database.insertCorpusImportPayload(payload)
             }
 
@@ -132,8 +142,8 @@ class TranslationDownloadWorker @AssistedInject constructor(
         progress: Int?,
     ): ForegroundInfo {
         val channelId = NotificationUtils.CHANNEL_ID_DOWNLOADS
-        val builder = NotificationCompat
-            .Builder(ctx, channelId)
+        val localizedContext = ctx.withAppLocale()
+        val builder = NotificationCompat.Builder(ctx, channelId)
             .apply {
                 setAutoCancel(false)
                 setOngoing(true)
@@ -141,7 +151,7 @@ class TranslationDownloadWorker @AssistedInject constructor(
                 setSilent(true)
                 setOnlyAlertOnce(true)
                 setSmallIcon(R.drawable.ic_book)
-                setContentTitle(ctx.getString(R.string.downloading))
+                setContentTitle(localizedContext.getString(R.string.downloading))
                 setContentText(TranslationUtils.getHadithTranslation(translationId).label)
                 setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 setProgress(100, progress ?: 0, progress == null)
@@ -163,7 +173,7 @@ class TranslationDownloadWorker @AssistedInject constructor(
 
         builder.addAction(
             R.drawable.ic_x,
-            ctx.getString(R.string.cancel),
+            localizedContext.getString(R.string.cancel),
             WorkManager
                 .getInstance(applicationContext)
                 .createCancelPendingIntent(id)

@@ -5,6 +5,7 @@ import androidx.room3.Ignore
 import androidx.room3.Relation
 import com.alhikma.android.db.entities.v2.CollectionEntity
 import com.alhikma.android.db.entities.v2.CollectionTranslationEntity
+import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataDisplayLangCode
 
 data class CollectionWithTranslation(
     @Embedded
@@ -24,7 +25,9 @@ data class CollectionWithTranslation(
 
 
     fun getTitle(langCode: String): String? {
-        return getTranslation(langCode)?.title?.takeIf { it.isNotEmpty() }
+        val displayLang = metadataDisplayLangCode(langCode)
+        return getTranslation(displayLang)?.title?.takeIf { it.isNotBlank() }
+            ?: getTranslation(langCode)?.title?.takeIf { it.isNotBlank() }
     }
 
     fun getTitlePair(langCode: String): String {
