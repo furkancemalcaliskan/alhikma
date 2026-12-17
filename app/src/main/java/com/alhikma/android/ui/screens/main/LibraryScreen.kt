@@ -36,7 +36,6 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,7 +56,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.toColorInt
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.alhikma.android.R
 import com.alhikma.android.db.entities.userdata.v2.UserCollection
 import com.alhikma.android.ui.LocalNavHostController
@@ -75,14 +73,10 @@ import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.theme.tightTextStyle
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.utils.text.textDirectionForLang
-import com.alhikma.android.ui.viewModels.UserDataViewModel
+import com.alhikma.android.ui.viewModels.LibraryPreview
 
 @Composable
-fun LibraryScreen(
-    viewModel: UserDataViewModel = hiltViewModel(),
-) {
-    val uCollections by viewModel.userCollections.collectAsState()
-    val userCollections = uCollections
+internal fun LibraryScreen(preview: LibraryPreview?) {
     var showCreateCollectionSheet by remember { mutableStateOf(false) }
     val navController = LocalNavHostController.current
 
@@ -102,6 +96,12 @@ fun LibraryScreen(
             )
         },
     ) { paddingValues ->
+        if (preview == null) {
+            Box(Modifier.padding(paddingValues)) { Loader(fill = true) }
+            return@Scaffold
+        }
+
+        val userCollections = preview.collections
         BoxWithConstraints(
             modifier = Modifier
                 .padding(paddingValues)
@@ -135,7 +135,7 @@ fun LibraryScreen(
                 }
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionReadHistory()
+                    SectionReadHistory(preview.readHistory)
                 }
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -152,7 +152,7 @@ fun LibraryScreen(
                 }
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionBookmarks()
+                    SectionBookmarks(preview.bookmarks)
                 }
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -161,7 +161,7 @@ fun LibraryScreen(
                         iconRes = R.drawable.ic_library,
                         title = stringResource(R.string.collections),
                         headerRightContent = {
-                            if (!userCollections.isNullOrEmpty()) {
+                            if (userCollections.isNotEmpty()) {
                                 SectionHeaderActionButton(
                                     icon = R.drawable.ic_add,
                                     text = stringResource(R.string.label_new),
@@ -171,16 +171,7 @@ fun LibraryScreen(
                     )
                 }
 
-                if (userCollections == null) {
-                    item(span = { GridItemSpan(maxLineSpan) }) {
-                        Box(
-                            modifier = Modifier.padding(36.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Loader()
-                        }
-                    }
-                } else if (userCollections.isEmpty()) {
+                if (userCollections.isEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         CollectionsEmptyState(
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -190,8 +181,9 @@ fun LibraryScreen(
                 } else {
                     itemsIndexed(
                         items = userCollections,
-                        key = { _, collection -> collection.id },
-                    ) { index, collection ->
+                        key = { _, summary -> summary.collection.id },
+                    ) { index, summary ->
+                        val collection = summary.collection
                         val column = index % collectionColumnCount
 
                         Box(
@@ -200,7 +192,7 @@ fun LibraryScreen(
                                 end = if (column == collectionColumnCount - 1) 16.dp else 0.dp,
                             ),
                         ) {
-                            UserCollectionCard(collection) {
+                            UserCollectionCard(collection, itemsCount = summary.itemsCount) {
                                 navController.navigate(
                                     Routes.SINGLE_COLLECTION.args(collection.id, collection.name),
                                 )
@@ -214,22 +206,10 @@ fun LibraryScreen(
 }
 
 @Composable
-private fun SectionReadHistory(
-    viewModel: UserDataViewModel = hiltViewModel(),
-) {
+private fun SectionReadHistory(readHistory: List<ReadHistoryNormalized>) {
     val navController = LocalNavHostController.current
 
-    val _readHistory by viewModel.recentReadHistory.collectAsState()
-    val readHistory = _readHistory
-
-    if (readHistory == null) {
-        Box(
-            modifier = Modifier.padding(36.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Loader()
-        }
-    } else if (readHistory.isEmpty()) {
+    if (readHistory.isEmpty()) {
         SectionEmptyMessage(
             message = stringResource(R.string.no_reading_history),
         )
@@ -302,26 +282,14 @@ private fun ReadHistoryItemCard(
 }
 
 @Composable
-private fun SectionBookmarks(
-    viewModel: UserDataViewModel = hiltViewModel(),
-) {
-    val _userBookmarks by viewModel.recentUserBookmarks.collectAsState()
+private fun SectionBookmarks(userBookmarks: List<UserBookmarkNormalized>) {
     var bookmarkViewerData by remember { mutableStateOf<BookmarkViewerData?>(null) }
 
     BookmarkViewerSheet(bookmarkViewerData) {
         bookmarkViewerData = null
     }
 
-    val userBookmarks = _userBookmarks
-
-    if (userBookmarks == null) {
-        Box(
-            modifier = Modifier.padding(36.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Loader()
-        }
-    } else if (userBookmarks.isEmpty()) {
+    if (userBookmarks.isEmpty()) {
         SectionEmptyMessage(
             message = stringResource(R.string.no_bookmarks),
         )
@@ -421,7 +389,11 @@ private fun UserBookmarkCard(
 
 
 @Composable
-fun UserCollectionCard(collection: UserCollection, onClick: (UserCollection) -> Unit) {
+fun UserCollectionCard(
+    collection: UserCollection,
+    itemsCount: Int = collection.itemsCount,
+    onClick: (UserCollection) -> Unit,
+) {
     val userColor = collection.color?.let { Color(it.toColorInt()) } ?: Color.Gray
 
     val gradientColors = listOf(
@@ -470,7 +442,7 @@ fun UserCollectionCard(collection: UserCollection, onClick: (UserCollection) -> 
             )
 
             Text(
-                text = "${collection.itemsCount} items",
+                text = "$itemsCount items",
                 style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
                 color = colorScheme.onSurfaceVariant.alpha(0.8f),
                 textAlign = TextAlign.Center,

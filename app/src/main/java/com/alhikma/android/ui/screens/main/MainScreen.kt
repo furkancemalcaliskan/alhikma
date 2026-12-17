@@ -25,9 +25,11 @@ import com.alhikma.android.ui.components.reader.SettingUpOverlay
 import com.alhikma.android.ui.screens.settings.SettingsScreen
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.viewModels.HadithSetupViewModel
+import com.alhikma.android.ui.viewModels.UserDataViewModel
 
 @Composable
-private fun Content() {
+private fun Content(viewModel: UserDataViewModel = hiltViewModel()) {
+    val libraryPreview = viewModel.libraryPreview
     // Older saved tab stacks can contain Search, which now lives in the outer graph.
     val navController = key(Routes.SETTINGS_TAB) { rememberNavController() }
     val currentEntry by navController.currentBackStackEntryAsState()
@@ -44,7 +46,10 @@ private fun Content() {
             composable(Routes.HOME) {
                 key(homeVisit) { HomeScreen() }
             }
-            composable(Routes.LIBRARY) { LibraryScreen() }
+            composable(Routes.LIBRARY) {
+                val preview by libraryPreview.collectAsStateWithLifecycle()
+                LibraryScreen(preview)
+            }
             composable(Routes.SETTINGS_TAB) { SettingsScreen(isMainTab = true) }
         }
 

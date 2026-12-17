@@ -11,6 +11,7 @@ import com.alhikma.android.db.entities.userdata.v2.UserBookmark
 import com.alhikma.android.db.entities.userdata.v2.UserCollectionItem
 import com.alhikma.android.db.entities.userdata.v2.UserCollection
 import com.alhikma.android.db.entities.userdata.v2.UserCollectionItemsCount
+import com.alhikma.android.db.entities.userdata.v2.UserCollectionWithCount
 import kotlinx.coroutines.flow.Flow
 import java.util.Date
 
@@ -18,6 +19,16 @@ import java.util.Date
 interface UserDataDao {
     @Query("SELECT * FROM user_collections ORDER BY updated_at DESC")
     fun observeUserCollections(): Flow<List<UserCollection>>
+
+    @Query("""
+        SELECT collection.*, (
+            SELECT COUNT(*) FROM user_collection_items AS item
+            WHERE item.collection_id = collection.id
+        ) AS item_count
+        FROM user_collections AS collection
+        ORDER BY collection.updated_at DESC
+    """)
+    fun observeUserCollectionsWithCounts(): Flow<List<UserCollectionWithCount>>
 
     @Query("SELECT COUNT(id) FROM user_collection_items WHERE collection_id = :collectionId")
     suspend  fun getUserCollectionItemsCount(collectionId: Long): Int
