@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.navOptions
+import com.alhikma.android.ui.safeNavigate
 import com.alhikma.android.R
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.common.Loader
@@ -160,12 +160,7 @@ private fun QuickReferenceContent(
             onOpen = {
                 val first = items.firstOrNull() ?: return@QuickReferenceHeader
 
-                navController.navigate(
-                    Routes.READER.args(first.bookId, first.hadithId),
-                    navOptions = navOptions {
-                        launchSingleTop = true
-                    },
-                )
+                navController.safeNavigate(Routes.READER.args(first.bookId, first.hadithId))
 
                 onClose()
             },
