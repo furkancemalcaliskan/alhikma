@@ -39,7 +39,7 @@ internal fun ScreenNavHost(
     navController: NavHostController,
     startDestination: String,
     modifier: Modifier = Modifier,
-    skipTransitionTo: (NavBackStackEntry) -> Boolean = { false },
+    skipTransition: (NavBackStackEntry, NavBackStackEntry) -> Boolean = { _, _ -> false },
     builder: NavGraphBuilder.() -> Unit,
 ) {
     val distance = with(LocalDensity.current) { 96.dp.roundToPx() }
@@ -57,10 +57,18 @@ internal fun ScreenNavHost(
         navController = navController,
         startDestination = startDestination,
         modifier = modifier.clipToBounds().background(MaterialTheme.colorScheme.background),
-        enterTransition = { if (skipTransitionTo(targetState)) EnterTransition.None else enter },
-        exitTransition = { if (skipTransitionTo(targetState)) ExitTransition.None else exit },
-        popEnterTransition = { if (skipTransitionTo(targetState)) EnterTransition.None else popEnter },
-        popExitTransition = { if (skipTransitionTo(targetState)) ExitTransition.None else popExit },
+        enterTransition = {
+            if (skipTransition(initialState, targetState)) EnterTransition.None else enter
+        },
+        exitTransition = {
+            if (skipTransition(initialState, targetState)) ExitTransition.None else exit
+        },
+        popEnterTransition = {
+            if (skipTransition(initialState, targetState)) EnterTransition.None else popEnter
+        },
+        popExitTransition = {
+            if (skipTransition(initialState, targetState)) ExitTransition.None else popExit
+        },
         builder = builder,
     )
 }
