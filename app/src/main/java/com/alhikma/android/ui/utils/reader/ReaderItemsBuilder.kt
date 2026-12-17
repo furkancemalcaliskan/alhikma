@@ -255,12 +255,12 @@ object ReaderItemsBuilder {
         val styles = sessionStyle!!
 
         val textParts = buildList {
-            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) {
-                add(Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle))
-            }
-
             if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION) {
                 add(Triple("ar", styles.arParagraphStyle, styles.arSpanStyle))
+            }
+
+            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) {
+                add(Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle))
             }
         }
 

@@ -46,14 +46,14 @@ fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
                 .padding(16.dp)
         ) {
             TextSizeSlider(
-                KEY_TEXT_SIZE_PER_TRANSLATION,
-                R.string.translation_text_size,
+                KEY_TEXT_SIZE_PER_ARABIC,
+                R.string.arabic_text_size,
                 translationId,
             )
 
             TextSizeSlider(
-                KEY_TEXT_SIZE_PER_ARABIC,
-                R.string.arabic_text_size,
+                KEY_TEXT_SIZE_PER_TRANSLATION,
+                R.string.translation_text_size,
                 translationId,
             )
         }

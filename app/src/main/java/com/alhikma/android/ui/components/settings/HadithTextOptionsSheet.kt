@@ -58,19 +58,19 @@ fun HadithTextOptionsSheet(isOpen: Boolean, onClose: () -> Unit) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    if (showTranslation) {
-                        HadithTextPreview(
-                            selectedTranslationId,
-                            translationTextSizePercent,
-                            isArabic = false,
-                        )
-                    }
-
                     if (showArabic) {
                         HadithTextPreview(
                             selectedTranslationId,
                             arabicTextSizePercent,
                             isArabic = true,
+                        )
+                    }
+
+                    if (showTranslation) {
+                        HadithTextPreview(
+                            selectedTranslationId,
+                            translationTextSizePercent,
+                            isArabic = false,
                         )
                     }
                 }
