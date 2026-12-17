@@ -120,8 +120,7 @@
     <string name="change_to_horizontal_layout">افقی لے آؤٹ پر تبدیل کریں</string>
     <string name="change_to_vertical_layout">عمودی لے آؤٹ پر تبدیل کریں</string>
 
-    <string name="text_size_and_style">ٹیکسٹ سائز اور اسٹائل</string>
-    <string name="serif_font_style">سیرف فونٹ اسٹائل</string>
+    <string name="text_sizes">متن کے سائز</string>
     <string name="arabic_text_size">عربی متن کا سائز</string>
     <string name="translation_text_size">ترجمے کے متن کا سائز</string>
 

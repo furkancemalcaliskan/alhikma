@@ -17,10 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
-import com.alhikma.android.ui.components.common.SwitchItem
 import com.alhikma.android.ui.components.dialogs.BottomSheet
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
-import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_IS_SERIF_FONT_STYLE
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_TEXT_SIZE_PER_ARABIC
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.KEY_TEXT_SIZE_PER_TRANSLATION
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
@@ -34,16 +32,13 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
-    val coroutineScope = rememberCoroutineScope()
-
     val translationId = ReaderPreferences.observeHadithTranslation()
-    val isSerifFontStyle = ReaderPreferences.observeIsSerifFontStyle()
 
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
         icon = R.drawable.ic_text_size,
-        title = stringResource(R.string.text_size_and_style),
+        title = stringResource(R.string.text_sizes),
     ) {
         Column(
             modifier = Modifier
@@ -54,20 +49,7 @@ fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
                 KEY_TEXT_SIZE_PER_TRANSLATION,
                 R.string.translation_text_size,
                 translationId,
-                isSerifFontStyle,
             )
-
-            if (translationId == "en") {
-                SwitchItem(
-                    modifier = Modifier.padding(top = 16.dp),
-                    title = R.string.serif_font_style,
-                    checked = isSerifFontStyle,
-                ) {
-                    coroutineScope.launch {
-                        DataStoreManager.write(KEY_IS_SERIF_FONT_STYLE, it)
-                    }
-                }
-            }
 
             TextSizeSlider(
                 KEY_TEXT_SIZE_PER_ARABIC,
@@ -79,7 +61,7 @@ fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun TextSizeSlider(key: PrefKey<Int>, title: Int, translationId: String, isSerif: Boolean = false) {
+private fun TextSizeSlider(key: PrefKey<Int>, title: Int, translationId: String) {
     val coroutineScope = rememberCoroutineScope()
     val textSizePercent = DataStoreManager.observe(key)
 
@@ -121,7 +103,6 @@ private fun TextSizeSlider(key: PrefKey<Int>, title: Int, translationId: String,
             translationId,
             textSizePercent,
             key == KEY_TEXT_SIZE_PER_ARABIC,
-            isSerif,
         )
     }
 }
@@ -131,7 +112,6 @@ fun HadithTextPreview(
     translationId: String,
     sizePercent: Int,
     isArabic: Boolean,
-    isSerif: Boolean,
 ) {
     // hadith id = nasai_urn_1122120
     val previewText = when {
@@ -156,7 +136,6 @@ fun HadithTextPreview(
             params = TranslationTextStyleParams(
                 translationId = translationId,
                 sizePercent = sizePercent,
-                isSerif = isSerif,
             )
         )
     }

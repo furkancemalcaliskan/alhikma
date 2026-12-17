@@ -6,7 +6,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDirection
@@ -14,9 +13,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.alhikma.android.ui.components.reader.HadithActions
+import com.alhikma.android.ui.theme.appFontFamily
 import com.alhikma.android.ui.theme.fontBengali
 import com.alhikma.android.ui.theme.fontUrdu
 import com.alhikma.android.ui.theme.fontUthmani
+import com.alhikma.android.ui.theme.translationFontFamily
 import com.alhikma.android.ui.utils.StringUtils
 import com.alhikma.android.ui.utils.app.isUrduLanguageCode
 import com.alhikma.android.ui.utils.preferences.HadithTextOption
@@ -35,12 +36,10 @@ data class TextBuilderParams(
     val isSanadEnabled: Boolean,
     val arabicSizePercent: Int,
     val translationSizePercent: Int,
-    val isSerifFontStyle: Boolean,
 )
 
 data class TranslationTextStyleParams(
     val translationId: String,
-    val isSerif: Boolean,
     val sizePercent: Int,
 )
 
@@ -63,8 +62,7 @@ fun getTranslationTextStyle(
     val fontFamily = when (langCode) {
         "ur" -> fontUrdu
         "bn" -> fontBengali
-        else -> if (params.isSerif) FontFamily.Serif
-        else FontFamily.SansSerif
+        else -> translationFontFamily
     }
 
     return TextStyle(
@@ -106,7 +104,6 @@ fun textDirectionForLang(
 fun textStyleForLang(
     langCode: String,
     sizePercent: Int = 100,
-    isSerifFontStyle: Boolean = false,
 ): TextStyle {
     return if (langCode == "ar") {
         getArabicTextStyle(
@@ -119,7 +116,6 @@ fun textStyleForLang(
             TranslationTextStyleParams(
                 translationId = langCode,
                 sizePercent = sizePercent,
-                isSerif = isSerifFontStyle,
             ),
         )
     }
@@ -130,7 +126,12 @@ fun textStyle(
     fontSize: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
 ): TextStyle {
-    val base = textStyleForLang(langCode)
+    val languageStyle = textStyleForLang(langCode)
+    val base = if (languageStyle.fontFamily == translationFontFamily) {
+        languageStyle.copy(fontFamily = appFontFamily)
+    } else {
+        languageStyle
+    }
 
     val sized = if (fontSize == TextUnit.Unspecified) {
         base
@@ -174,7 +175,6 @@ fun buildStyledHadithAnnotatedString(
     langCode: String,
     colors: ColorScheme,
     sizePercent: Int,
-    isSerifFontStyle: Boolean,
     actions: HadithActions,
 ): AnnotatedString {
     val raw = buildHadithAnnotatedString(
@@ -186,7 +186,6 @@ fun buildStyledHadithAnnotatedString(
     val textStyle = textStyleForLang(
         langCode = langCode,
         sizePercent = sizePercent,
-        isSerifFontStyle = isSerifFontStyle,
     )
 
     return buildAnnotatedString {

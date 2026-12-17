@@ -66,6 +66,7 @@ import com.alhikma.android.ui.components.dialogs.BottomSheetMenu
 import com.alhikma.android.ui.components.dialogs.BottomSheetMenuItem
 import com.alhikma.android.ui.components.library.CreateUpdateCollectionSheet
 import com.alhikma.android.ui.models.userdata.UserCollectionItemNormalized
+import com.alhikma.android.ui.theme.appFontFamily
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.formatDateTimeShort
 import com.alhikma.android.ui.utils.keys.Routes
@@ -400,7 +401,10 @@ private fun CollectionItemMenu(
 
     BottomSheetMenu(
         title = item.ui.numbering.toString(),
-        titleStyle = TextStyle(textDirection = textDirectionForLang(item.ui.langCode)),
+        titleStyle = TextStyle(
+            fontFamily = appFontFamily,
+            textDirection = textDirectionForLang(item.ui.langCode),
+        ),
         isOpen = isOpen,
         onDismiss = onClose,
         headerArrangement = Arrangement.Center,

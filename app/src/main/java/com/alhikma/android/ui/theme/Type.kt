@@ -7,20 +7,24 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.alhikma.android.R
 
-/*val provider = GoogleFont.Provider(
-    providerAuthority = "com.google.android.gms.fonts",
-    providerPackage = "com.google.android.gms",
-    certificates = R.array.com_google_android_gms_fonts_certs
+internal val appFontFamily = FontFamily(
+    Font(R.font.google_sans_regular, weight = FontWeight.Normal),
+    Font(R.font.google_sans_medium, weight = FontWeight.Medium),
+    Font(R.font.google_sans_bold, weight = FontWeight.Bold),
 )
-val fontName = GoogleFont("Inter")*/
 
-val appFontFamilyTitle = FontFamily.Default
-val appFontFamily = FontFamily.Default
+internal val translationFontFamily = FontFamily(
+    Font(R.font.lora_regular, weight = FontWeight.Normal),
+    Font(R.font.lora_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(R.font.lora_bold, weight = FontWeight.Bold),
+    Font(R.font.lora_bold_italic, weight = FontWeight.Bold, style = FontStyle.Italic),
+)
 
 val fontUrdu by lazy {
     FontFamily(
@@ -73,13 +77,15 @@ private val platformTextStyle = PlatformTextStyle(false)
 
 @Composable
 fun getAppTypography(): Typography {
-    val baseFont = appFontFamily
-    val titleFont = appFontFamilyTitle
+    val defaults = Typography()
 
     return Typography(
+        headlineLarge = defaults.headlineLarge.copy(fontFamily = appFontFamily),
+        headlineMedium = defaults.headlineMedium.copy(fontFamily = appFontFamily),
+        headlineSmall = defaults.headlineSmall.copy(fontFamily = appFontFamily),
         bodyLarge = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = 16.sp,
             lineHeight = 24.sp,
@@ -87,7 +93,7 @@ fun getAppTypography(): Typography {
         ),
         bodyMedium = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -95,7 +101,7 @@ fun getAppTypography(): Typography {
         ),
         bodySmall = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = 12.sp,
             lineHeight = 16.sp,
@@ -103,7 +109,7 @@ fun getAppTypography(): Typography {
         ),
         titleLarge = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
             lineHeight = 28.sp,
@@ -111,7 +117,7 @@ fun getAppTypography(): Typography {
         ),
         titleMedium = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 17.sp,
             lineHeight = 24.sp,
@@ -119,7 +125,7 @@ fun getAppTypography(): Typography {
         ),
         titleSmall = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             lineHeight = 20.sp,
@@ -127,7 +133,7 @@ fun getAppTypography(): Typography {
         ),
         labelLarge = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             lineHeight = 20.sp,
@@ -135,7 +141,7 @@ fun getAppTypography(): Typography {
         ),
         labelMedium = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 14.sp,
             lineHeight = 16.sp,
@@ -143,7 +149,7 @@ fun getAppTypography(): Typography {
         ),
         labelSmall = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = baseFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp,
             lineHeight = 16.sp,
@@ -151,7 +157,7 @@ fun getAppTypography(): Typography {
         ),
         displayLarge = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 32.sp,
             lineHeight = 40.sp,
@@ -159,7 +165,7 @@ fun getAppTypography(): Typography {
         ),
         displayMedium = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 28.sp,
             lineHeight = 36.sp,
@@ -167,7 +173,7 @@ fun getAppTypography(): Typography {
         ),
         displaySmall = TextStyle(
             platformStyle = platformTextStyle,
-            fontFamily = titleFont,
+            fontFamily = appFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
             lineHeight = 32.sp,

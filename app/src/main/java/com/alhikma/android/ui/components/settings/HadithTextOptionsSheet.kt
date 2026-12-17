@@ -63,7 +63,6 @@ fun HadithTextOptionsSheet(isOpen: Boolean, onClose: () -> Unit) {
                             selectedTranslationId,
                             translationTextSizePercent,
                             isArabic = false,
-                            false,
                         )
                     }
 
@@ -72,7 +71,6 @@ fun HadithTextOptionsSheet(isOpen: Boolean, onClose: () -> Unit) {
                             selectedTranslationId,
                             arabicTextSizePercent,
                             isArabic = true,
-                            false,
                         )
                     }
                 }

@@ -116,8 +116,7 @@
     <string name="change_to_horizontal_layout">আড়াআড়ি দেখায় বদলান</string>
     <string name="change_to_vertical_layout">উল্লম্ব দেখায় বদলান</string>
 
-    <string name="text_size_and_style">লেখার আকার ও ধরন</string>
-    <string name="serif_font_style">সেরিফ ফন্ট</string>
+    <string name="text_sizes">লেখার আকার</string>
     <string name="arabic_text_size">আরবি লেখার আকার</string>
     <string name="translation_text_size">অনুবাদের আকার</string>
 

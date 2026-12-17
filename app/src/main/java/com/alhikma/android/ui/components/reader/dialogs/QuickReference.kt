@@ -129,7 +129,6 @@ private fun QuickReferenceContent(
                         translationSizePercent = config.txtSizePercentTranslation,
                         hadithTextOption = config.hadithTextOption,
                         isSanadEnabled = config.isSanadEnabled,
-                        isSerifFontStyle = config.isSerifFontStyle,
                     )
 
                     items = ReaderItemsBuilder.buildQuickReferenceItems(

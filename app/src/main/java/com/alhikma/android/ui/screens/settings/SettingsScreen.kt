@@ -121,7 +121,7 @@ fun SettingsScreen(
             ) { showLayoutOptionSheet = true }
 
             SettingsItem(
-                title = R.string.text_size_and_style,
+                title = R.string.text_sizes,
                 icon = R.drawable.ic_text_size,
             ) { showTextSizesSheet = true }
 

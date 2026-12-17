@@ -116,8 +116,7 @@
     <string name="change_to_horizontal_layout">التبديل إلى العرض الأفقي</string>
     <string name="change_to_vertical_layout">التبديل إلى العرض العمودي</string>
 
-    <string name="text_size_and_style">حجم الخط والنمط</string>
-    <string name="serif_font_style">خط Serif</string>
+    <string name="text_sizes">أحجام الخط</string>
     <string name="arabic_text_size">حجم النص العربي</string>
     <string name="translation_text_size">حجم نص الترجمة</string>
 
