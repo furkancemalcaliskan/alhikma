@@ -1,5 +1,6 @@
 package com.alhikma.android.ui.utils
 
+import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -96,8 +97,9 @@ object ThemeUtils {
         return DataStoreManager.read(KEY_THEME_MODE)
     }
 
-    suspend fun setThemeMode(themeMode: String) {
+    suspend fun setThemeMode(context: Context, themeMode: String) {
         DataStoreManager.write(KEY_THEME_MODE, themeMode)
+        applyThemeMode(context, themeMode)
     }
 
     @Composable
@@ -177,11 +179,22 @@ object ThemeUtils {
     }
 
 
-    fun resolveThemeModeForDelegate(themeMode: String? = null): Int {
-        return when (themeMode ?: getThemeMode()) {
-            THEME_MODE_DARK -> AppCompatDelegate.MODE_NIGHT_YES
-            THEME_MODE_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    fun applyThemeMode(context: Context, themeMode: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Persist the app's night mode in Android so it can select the starting window.
+            val mode = when (themeMode) {
+                THEME_MODE_DARK -> UiModeManager.MODE_NIGHT_YES
+                THEME_MODE_LIGHT -> UiModeManager.MODE_NIGHT_NO
+                else -> UiModeManager.MODE_NIGHT_AUTO
+            }
+            context.getSystemService(UiModeManager::class.java)?.setApplicationNightMode(mode)
+        } else {
+            val mode = when (themeMode) {
+                THEME_MODE_DARK -> AppCompatDelegate.MODE_NIGHT_YES
+                THEME_MODE_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            }
+            AppCompatDelegate.setDefaultNightMode(mode)
         }
     }
 }

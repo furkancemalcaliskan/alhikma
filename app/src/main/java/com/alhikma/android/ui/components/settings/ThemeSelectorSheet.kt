@@ -1,11 +1,11 @@
 package com.alhikma.android.ui.components.settings
 
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun ThemeSelectorSheet(isOpen: Boolean, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val themeMode = ThemeUtils.observeThemeMode()
 
@@ -43,12 +44,7 @@ fun ThemeSelectorSheet(isOpen: Boolean, onDismiss: () -> Unit) {
                     selected = themeMode == theme,
                     onClick = {
                         coroutineScope.launch {
-                            ThemeUtils.setThemeMode(theme)
-                            AppCompatDelegate.setDefaultNightMode(
-                                ThemeUtils.resolveThemeModeForDelegate(
-                                    theme
-                                )
-                            )
+                            ThemeUtils.setThemeMode(context, theme)
 
                             withContext(Dispatchers.Main) {
                                 onDismiss()

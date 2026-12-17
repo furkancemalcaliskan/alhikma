@@ -4,7 +4,6 @@ import android.app.Application
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import androidx.work.WorkManager
@@ -41,10 +40,6 @@ class AlHikmaApp : Application(), Configuration.Provider {
         appFilesDir = base.filesDir
     }
 
-    private fun updateTheme() {
-        AppCompatDelegate.setDefaultNightMode(ThemeUtils.resolveThemeModeForDelegate())
-    }
-
     override fun onCreate() {
         super.onCreate()
 
@@ -55,7 +50,7 @@ class AlHikmaApp : Application(), Configuration.Provider {
         NotificationUtils.createNotificationChannels(this)
         removeLegacyDailyReminder()
 
-        updateTheme()
+        ThemeUtils.applyThemeMode(this, ThemeUtils.getThemeMode())
 
         // Handler for uncaught exceptions
         Thread.setDefaultUncaughtExceptionHandler(ExceptionHandler(this))

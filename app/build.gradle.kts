@@ -139,6 +139,7 @@ dependencies {
 
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.core.ktx)
+    implementation(libs.core.splashscreen)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.navigation.fragment.ktx)

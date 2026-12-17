@@ -1,6 +1,5 @@
 package com.alhikma.android.ui.screens.onboarding
 
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun OnboardingThemePage() {
+    val context = LocalContext.current
     val themeItems = ThemeUtils.themeItems
 
     val themeMode = ThemeUtils.observeThemeMode()
@@ -58,10 +59,7 @@ fun OnboardingThemePage() {
                     selected = themeMode == mode,
                     onClick = {
                         scope.launch {
-                            ThemeUtils.setThemeMode(mode)
-                            AppCompatDelegate.setDefaultNightMode(
-                                ThemeUtils.resolveThemeModeForDelegate(mode),
-                            )
+                            ThemeUtils.setThemeMode(context, mode)
                         }
                     },
                 )
