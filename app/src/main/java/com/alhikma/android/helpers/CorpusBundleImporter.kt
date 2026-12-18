@@ -46,6 +46,36 @@ data class CorpusImportPayload(
     val hadithNarrators: List<HadithNarratorEntity>,
 )
 
+internal fun CorpusImportPayload.withNawawiOnly(): CorpusImportPayload {
+    val fortyId = HadithHelper.FORTY_COLLECTION_ID
+    val nawawiId = HadithHelper.NAWAWI_FORTY_BOOK_ID
+    val removedBooks = (books.map { it.id } + bookTranslations.map { it.bookId })
+        .filterTo(mutableSetOf()) { it.startsWith("${fortyId}_") && it != nawawiId }
+    if (removedBooks.isEmpty()) return this
+
+    val removedChapters = chapters.filter { it.bookId in removedBooks }.mapTo(mutableSetOf()) { it.id }
+    val removedHadiths = hadiths.filter { it.bookId in removedBooks }.mapTo(mutableSetOf()) { it.id }
+
+    return copy(
+        books = books.filterNot { it.id in removedBooks },
+        chapters = chapters.filterNot { it.id in removedChapters },
+        hadiths = hadiths.filterNot { it.id in removedHadiths },
+        // Older Turkish packages used a plural title for the collection.
+        collectionTranslations = collectionTranslations.filterNot {
+            it.collectionId == fortyId && it.lang == "tr"
+        },
+        bookTranslations = bookTranslations.filterNot { it.bookId in removedBooks },
+        chapterTranslations = chapterTranslations.filterNot { it.chapterId in removedChapters },
+        hadithContents = hadithContents.filterNot { it.hadithId in removedHadiths },
+        hadithReferences = hadithReferences.filterNot { it.hadithId in removedHadiths },
+        hadithRelated = hadithRelated.filterNot {
+            it.hadithId in removedHadiths || it.relatedHadithId in removedHadiths
+        },
+        hadithGrades = hadithGrades.filterNot { it.hadithId in removedHadiths },
+        hadithNarrators = hadithNarrators.filterNot { it.hadithId in removedHadiths },
+    )
+}
+
 /**
  * Maps protobuf -> Room entities. Returns `null` if the bundle is skipped (wrong schema).
  *

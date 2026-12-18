@@ -19,6 +19,13 @@ import com.alhikma.android.db.entities.v2.HadithReferenceEntity
 import com.alhikma.android.db.entities.v2.HadithRelatedEntity
 
 
+private const val HADITHS_TO_DELETE =
+    "SELECT id FROM hadiths WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR book_id != :keepBookId)"
+private const val CHAPTERS_TO_DELETE =
+    "SELECT id FROM chapters WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR book_id != :keepBookId)"
+private const val BOOKS_TO_DELETE =
+    "SELECT id FROM books WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR id != :keepBookId)"
+
 @Dao
 interface HadithImportDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -69,68 +76,68 @@ interface HadithImportDao {
     @Query(
         """
         DELETE FROM hadith_related
-        WHERE hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
-            OR related_hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
+        WHERE hadith_id IN ($HADITHS_TO_DELETE)
+            OR related_hadith_id IN ($HADITHS_TO_DELETE)
         """
     )
-    suspend fun deleteHadithRelatedForCollection(collectionId: String)
+    suspend fun deleteHadithRelatedForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM hadith_contents
-        WHERE hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
+        WHERE hadith_id IN ($HADITHS_TO_DELETE)
         """
     )
-    suspend fun deleteHadithContentsForCollection(collectionId: String)
+    suspend fun deleteHadithContentsForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM hadith_references
-        WHERE hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
+        WHERE hadith_id IN ($HADITHS_TO_DELETE)
         """
     )
-    suspend fun deleteHadithReferencesForCollection(collectionId: String)
+    suspend fun deleteHadithReferencesForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM hadith_grades
-        WHERE hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
+        WHERE hadith_id IN ($HADITHS_TO_DELETE)
         """
     )
-    suspend fun deleteHadithGradesForCollection(collectionId: String)
+    suspend fun deleteHadithGradesForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM hadith_narrators
-        WHERE hadith_id IN (SELECT id FROM hadiths WHERE collection_id = :collectionId)
+        WHERE hadith_id IN ($HADITHS_TO_DELETE)
         """
     )
-    suspend fun deleteHadithNarratorsForCollection(collectionId: String)
+    suspend fun deleteHadithNarratorsForCollection(collectionId: String, keepBookId: String?)
 
-    @Query("DELETE FROM hadiths WHERE collection_id = :collectionId")
-    suspend fun deleteHadithsForCollection(collectionId: String)
+    @Query("DELETE FROM hadiths WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR book_id != :keepBookId)")
+    suspend fun deleteHadithsForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM chapter_translations
-        WHERE chapter_id IN (SELECT id FROM chapters WHERE collection_id = :collectionId)
+        WHERE chapter_id IN ($CHAPTERS_TO_DELETE)
         """
     )
-    suspend fun deleteChapterTranslationsForCollection(collectionId: String)
+    suspend fun deleteChapterTranslationsForCollection(collectionId: String, keepBookId: String?)
 
-    @Query("DELETE FROM chapters WHERE collection_id = :collectionId")
-    suspend fun deleteChaptersForCollection(collectionId: String)
+    @Query("DELETE FROM chapters WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR book_id != :keepBookId)")
+    suspend fun deleteChaptersForCollection(collectionId: String, keepBookId: String?)
 
     @Query(
         """
         DELETE FROM book_translations
-        WHERE book_id IN (SELECT id FROM books WHERE collection_id = :collectionId)
+        WHERE book_id IN ($BOOKS_TO_DELETE)
         """
     )
-    suspend fun deleteBookTranslationsForCollection(collectionId: String)
+    suspend fun deleteBookTranslationsForCollection(collectionId: String, keepBookId: String?)
 
-    @Query("DELETE FROM books WHERE collection_id = :collectionId")
-    suspend fun deleteBooksForCollection(collectionId: String)
+    @Query("DELETE FROM books WHERE collection_id = :collectionId AND (:keepBookId IS NULL OR id != :keepBookId)")
+    suspend fun deleteBooksForCollection(collectionId: String, keepBookId: String?)
 
     @Query("DELETE FROM collection_translations WHERE collection_id = :collectionId")
     suspend fun deleteCollectionTranslations(collectionId: String)
@@ -168,18 +175,20 @@ interface HadithImportDao {
     }
 
     @Transaction
-    suspend fun deleteCollectionData(collectionId: String) {
-        deleteHadithRelatedForCollection(collectionId)
-        deleteHadithContentsForCollection(collectionId)
-        deleteHadithReferencesForCollection(collectionId)
-        deleteHadithGradesForCollection(collectionId)
-        deleteHadithNarratorsForCollection(collectionId)
-        deleteHadithsForCollection(collectionId)
-        deleteChapterTranslationsForCollection(collectionId)
-        deleteChaptersForCollection(collectionId)
-        deleteBookTranslationsForCollection(collectionId)
-        deleteBooksForCollection(collectionId)
-        deleteCollectionTranslations(collectionId)
-        deleteCollection(collectionId)
+    suspend fun deleteCollectionData(collectionId: String, keepBookId: String? = null) {
+        deleteHadithRelatedForCollection(collectionId, keepBookId)
+        deleteHadithContentsForCollection(collectionId, keepBookId)
+        deleteHadithReferencesForCollection(collectionId, keepBookId)
+        deleteHadithGradesForCollection(collectionId, keepBookId)
+        deleteHadithNarratorsForCollection(collectionId, keepBookId)
+        deleteHadithsForCollection(collectionId, keepBookId)
+        deleteChapterTranslationsForCollection(collectionId, keepBookId)
+        deleteChaptersForCollection(collectionId, keepBookId)
+        deleteBookTranslationsForCollection(collectionId, keepBookId)
+        deleteBooksForCollection(collectionId, keepBookId)
+        if (keepBookId == null) {
+            deleteCollectionTranslations(collectionId)
+            deleteCollection(collectionId)
+        }
     }
 }

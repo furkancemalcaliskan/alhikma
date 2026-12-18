@@ -37,7 +37,25 @@ private fun parseCorpusAsset(bytes: ByteArray): CorpusBundle =
     }
 
 object DatabaseHelper {
-    const val TURKISH_CATALOG_VERSION = 1
+    const val TURKISH_CATALOG_VERSION = 2
+
+    suspend fun upgradeFortyHadithCollection(context: Context, database: HadithDatabase) =
+        withContext(Dispatchers.IO) {
+            val collectionId = HadithHelper.FORTY_COLLECTION_ID
+            val (_, rawBytes) = checkNotNull(
+                context.assets.readCorpusAssetBytes("prebuilt-hadiths/$collectionId/corpus")
+            ) { "Bundled Forty Hadith collection is missing" }
+            val payload = requireNotNull(parseCorpusAsset(rawBytes).toImportPayloadOrNull())
+
+            database.withWriteTransaction {
+                database.importDao.deleteCollectionData(
+                    collectionId,
+                    keepBookId = HadithHelper.NAWAWI_FORTY_BOOK_ID,
+                )
+                database.importDao.insertCollectionTranslations(payload.collectionTranslations)
+            }
+            AppPreferences.setAssetHadithsImportedVersion(HadithHelper.PREBUILT_HADITHS_VERSION)
+        }
 
     suspend fun populateTurkishCatalog(context: Context, database: HadithDatabase) =
         withContext(Dispatchers.IO) {
@@ -53,7 +71,11 @@ object DatabaseHelper {
             database.withWriteTransaction {
                 // Fill empty slots without replacing titles from a newer downloaded package.
                 val dao = database.importDao
-                dao.insertMissingCollectionTranslations(catalog.collectionTranslations)
+                val (fortyTitles, otherTitles) = catalog.collectionTranslations.partition {
+                    it.collectionId == HadithHelper.FORTY_COLLECTION_ID
+                }
+                dao.insertCollectionTranslations(fortyTitles)
+                dao.insertMissingCollectionTranslations(otherTitles)
                 dao.insertMissingBookTranslations(catalog.bookTranslations)
                 catalog.chapterTranslations.chunked(500).forEach { chapters ->
                     dao.insertMissingChapterTranslations(chapters)

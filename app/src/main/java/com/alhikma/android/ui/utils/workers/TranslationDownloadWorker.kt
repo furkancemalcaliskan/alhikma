@@ -19,6 +19,7 @@ import com.alhikma.android.db.databases.HadithDatabase
 import com.alhikma.android.deliverable.v1.CorpusBundle
 import com.alhikma.android.helpers.insertCorpusImportPayload
 import com.alhikma.android.helpers.toImportPayloadOrNull
+import com.alhikma.android.helpers.withNawawiOnly
 import com.alhikma.android.ui.activities.MainActivity
 import com.alhikma.android.ui.search.SearchIndexScheduler
 import com.alhikma.android.ui.utils.app.withAppLocale
@@ -93,12 +94,13 @@ class TranslationDownloadWorker @AssistedInject constructor(
                 imported
             }
 
+            val retainedPayload = payload.withNawawiOnly()
             database.withWriteTransaction {
                 database.importDao.deleteTranslationData(
                     translationId,
                     keepTitles = translationId == TranslationUtils.TURKISH_LANG,
                 )
-                database.insertCorpusImportPayload(payload)
+                database.insertCorpusImportPayload(retainedPayload)
             }
 
             TranslationManager.saveResourceVersion(

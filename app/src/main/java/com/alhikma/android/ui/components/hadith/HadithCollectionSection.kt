@@ -2,6 +2,7 @@ package com.alhikma.android.ui.components.hadith
 
 import androidx.annotation.StringRes
 import com.alhikma.android.R
+import com.alhikma.android.helpers.HadithHelper
 
 internal data class CollectionCardInfo(
     val id: String,
@@ -32,7 +33,7 @@ internal enum class HadithCollectionSection(
     SELECTIONS(
         label = R.string.hadith_tab_selections,
         collections = listOf(
-            CollectionCardInfo("forty", R.string.collection_compilers_forty),
+            CollectionCardInfo(HadithHelper.FORTY_COLLECTION_ID, R.string.collection_compiler_nawawi),
             CollectionCardInfo("riyadussalihin", R.string.collection_compiler_nawawi),
         ),
     ),
