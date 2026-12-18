@@ -68,11 +68,15 @@ class HadithSetupViewModel @Inject constructor(
 
                 try {
                     if (needsHadithImport) {
-                        DatabaseHelper.populateHadithDataFromAssets(
-                            context = context,
-                            database = database,
-                            onProgress = ::updateSetupProgress,
-                        )
+                        if (storedVersion == 1 && currentVersion == 2) {
+                            DatabaseHelper.upgradeFortyHadithCollection(context, database)
+                        } else {
+                            DatabaseHelper.populateHadithDataFromAssets(
+                                context = context,
+                                database = database,
+                                onProgress = ::updateSetupProgress,
+                            )
+                        }
                     }
 
                     if (needsTurkishCatalog) {

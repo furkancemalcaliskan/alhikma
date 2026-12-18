@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
+import com.alhikma.android.helpers.HadithHelper
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.common.ArtworkTopAppBar
 import com.alhikma.android.ui.components.common.rememberArtworkTopAppBarScrollBehavior
@@ -145,7 +146,12 @@ fun HomeScreen() {
                 HadithCollectionList(
                     section = sections[page],
                     onCollectionClick = { collectionId ->
-                        navController.safeNavigate(route = Routes.BOOKS_INDEX.arg(collectionId))
+                        val route = if (collectionId == HadithHelper.FORTY_COLLECTION_ID) {
+                            Routes.READER.args(HadithHelper.NAWAWI_FORTY_BOOK_ID)
+                        } else {
+                            Routes.BOOKS_INDEX.arg(collectionId)
+                        }
+                        navController.safeNavigate(route = route)
                     },
                 )
             }

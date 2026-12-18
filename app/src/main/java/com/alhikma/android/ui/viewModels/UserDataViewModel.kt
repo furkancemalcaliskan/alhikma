@@ -13,6 +13,7 @@ import com.alhikma.android.db.entities.userdata.v2.UserBookmark
 import com.alhikma.android.db.entities.userdata.v2.UserCollection
 import com.alhikma.android.db.entities.userdata.v2.UserCollectionItem
 import com.alhikma.android.db.entities.userdata.v2.UserCollectionWithCount
+import com.alhikma.android.helpers.HadithHelper
 import com.alhikma.android.repository.hadith.HadithRepository
 import com.alhikma.android.repository.userdata.UserRepository
 import com.alhikma.android.ui.models.userdata.ReadHistoryNormalized
@@ -262,8 +263,13 @@ class UserDataViewModel @Inject constructor(
         val trParagraphStyle = trTextStyle.toParagraphStyle();
         val trSpanStyle = trTextStyle.toSpanStyle();
 
-        return@withContext hadithIds.mapIndexed { index, hadithId ->
-            val hwc = hadithsMap[hadithId] ?: return@mapIndexed transform(
+        return@withContext hadithIds.mapIndexedNotNull { index, hadithId ->
+            val hwc = hadithsMap[hadithId]
+            // Keep saved data for retired compilations without displaying a dead reader entry.
+            if (hwc == null && hadithId.startsWith("${HadithHelper.FORTY_COLLECTION_ID}_")) {
+                return@mapIndexedNotNull null
+            }
+            if (hwc == null) return@mapIndexedNotNull transform(
                 index, UserDataUserItem(
                     hwc = null,
                     numbering = AnnotatedString("?"),

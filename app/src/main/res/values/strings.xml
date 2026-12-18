@@ -261,7 +261,6 @@
     <string name="collection_compiler_tirmidhi">Muhammad ibn Isa al-Tirmidhi</string>
     <string name="collection_compiler_ibnmajah">Muhammad ibn Yazid Ibn Majah</string>
     <string name="collection_compiler_malik">Malik ibn Anas</string>
-    <string name="collection_compilers_forty">Al-Nawawi • Ezzeddin Ibrahim and Denys Johnson-Davies • Shah Waliullah Dehlawi</string>
     <string name="collection_compiler_nawawi">Yahya ibn Sharaf al-Nawawi</string>
 
     <string name="noUrduTranslation">Urdu translation is not available for this item.</string>

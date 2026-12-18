@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
+import com.alhikma.android.helpers.HadithHelper
 import com.alhikma.android.ui.components.common.SearchTextField
 import com.alhikma.android.ui.components.reader.dialogs.BookItemCard
 import com.alhikma.android.ui.utils.extension.verticalFadingEdge
@@ -63,7 +64,9 @@ fun ReaderNavigator(
         selectedTabIndex = 0
     }
 
-    val selectedTab = tabs[selectedTabIndex]
+    val activeBookId by readerVm.activeBookId.collectAsStateWithLifecycle()
+    val showBookTab = activeBookId != HadithHelper.NAWAWI_FORTY_BOOK_ID
+    val selectedTab = if (showBookTab) tabs[selectedTabIndex] else NavTab.Hadiths
 
     fun navigateBook(bookId: String) {
         scope.launch {
@@ -91,23 +94,25 @@ fun ReaderNavigator(
             .fillMaxHeight(if (isInModal) 0.9f else 1f)
             .then(if (!isInModal) Modifier.background(colorScheme.surfaceContainer) else Modifier)
     ) {
-        SecondaryTabRow(
-            selectedTabIndex = selectedTabIndex,
-            containerColor = colorScheme.surface,
-        ) {
-            tabs.forEachIndexed { index, tab ->
-                Tab(
-                    selected = selectedTabIndex == index,
-                    onClick = { selectedTabIndex = index },
-                    text = {
-                        Text(
-                            when (tab) {
-                                NavTab.Books -> stringResource(R.string.books)
-                                NavTab.Hadiths -> stringResource(R.string.hadiths)
-                            }, style = typography.labelLarge
-                        )
-                    },
-                )
+        if (showBookTab) {
+            SecondaryTabRow(
+                selectedTabIndex = selectedTabIndex,
+                containerColor = colorScheme.surface,
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    Tab(
+                        selected = selectedTabIndex == index,
+                        onClick = { selectedTabIndex = index },
+                        text = {
+                            Text(
+                                when (tab) {
+                                    NavTab.Books -> stringResource(R.string.books)
+                                    NavTab.Hadiths -> stringResource(R.string.hadiths)
+                                }, style = typography.labelLarge
+                            )
+                        },
+                    )
+                }
             }
         }
 

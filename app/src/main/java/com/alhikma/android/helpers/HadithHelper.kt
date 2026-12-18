@@ -16,7 +16,9 @@ data class HadithGradeText(
 )
 
 object HadithHelper {
-    const val PREBUILT_HADITHS_VERSION = 1
+    const val PREBUILT_HADITHS_VERSION = 2
+    const val FORTY_COLLECTION_ID = "forty"
+    const val NAWAWI_FORTY_BOOK_ID = "forty_bnawawi40"
 
     val INCLUDED_COLLECTIONS: Set<String> = setOf(
         "bukhari",
@@ -27,7 +29,7 @@ object HadithHelper {
         "ibnmajah",
         "malik",
         "riyadussalihin",
-        "forty",
+        FORTY_COLLECTION_ID,
     )
 
     fun isIncludedCollection(id: String): Boolean {
