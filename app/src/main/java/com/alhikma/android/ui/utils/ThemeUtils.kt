@@ -4,6 +4,7 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import androidx.annotation.StyleRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -24,9 +25,11 @@ import com.alhikma.android.ui.theme.colors.ThemeYellowColors
 import com.alhikma.android.ui.utils.ThemeUtils.observeDarkTheme
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
 import com.alhikma.android.ui.utils.shared_preference.PrefKey
+import com.alhikma.android.ui.utils.shared_preference.dataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 
 object ThemeUtils {
     const val THEME_MODE_DEFAULT = "default"
@@ -46,17 +49,38 @@ object ThemeUtils {
     private const val THEME_COLOR_VIOLET = "violet"
     private const val THEME_COLOR_YELLOW = "yellow"
 
-    private val defaultTheme = ThemeItem(THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors())
+    private val defaultTheme = ThemeItem(
+        THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors(), R.style.Theme_AlHikma_Splash,
+    )
 
     val themeItems: List<ThemeItem> = listOf(
         defaultTheme,
-        ThemeItem(THEME_COLOR_GREEN, R.string.theme_green, ThemeGreenColors()),
-        ThemeItem(THEME_COLOR_RED, R.string.theme_red, ThemeRedColors()),
-        ThemeItem(THEME_COLOR_PURPLE, R.string.theme_purple, ThemePurpleColors()),
-        ThemeItem(THEME_COLOR_VIOLET, R.string.theme_violet, ThemeVioletColors()),
-        ThemeItem(THEME_COLOR_YELLOW, R.string.theme_yellow, ThemeYellowColors()),
-        ThemeItem(THEME_COLOR_MONO, R.string.theme_mono, ThemeMonoColors()),
+        ThemeItem(THEME_COLOR_GREEN, R.string.theme_green, ThemeGreenColors(), R.style.Theme_AlHikma_Splash_Green),
+        ThemeItem(THEME_COLOR_RED, R.string.theme_red, ThemeRedColors(), R.style.Theme_AlHikma_Splash_Red),
+        ThemeItem(THEME_COLOR_PURPLE, R.string.theme_purple, ThemePurpleColors(), R.style.Theme_AlHikma_Splash_Purple),
+        ThemeItem(THEME_COLOR_VIOLET, R.string.theme_violet, ThemeVioletColors(), R.style.Theme_AlHikma_Splash_Violet),
+        ThemeItem(THEME_COLOR_YELLOW, R.string.theme_yellow, ThemeYellowColors(), R.style.Theme_AlHikma_Splash_Yellow),
+        ThemeItem(THEME_COLOR_MONO, R.string.theme_mono, ThemeMonoColors(), R.style.Theme_AlHikma_Splash_Mono),
     )
+
+    @get:StyleRes
+    var legacySplashTheme: Int = defaultTheme.splashTheme
+        private set
+
+    suspend fun initializeTheme(context: Context) {
+        val preferences = context.applicationContext.dataStore.data.first()
+        legacySplashTheme = themeItemFor(
+            preferences[KEY_THEME_COLOR.key] ?: KEY_THEME_COLOR.default,
+        ).splashTheme
+        applyThemeMode(context, preferences[KEY_THEME_MODE.key] ?: KEY_THEME_MODE.default)
+    }
+
+    fun splashThemeFlow(): Flow<Int> = combine(
+        DataStoreManager.flow(KEY_THEME_COLOR),
+        DataStoreManager.flow(KEY_THEME_DYNAMIC_COLOR),
+    ) { color, dynamic ->
+        if (dynamic) R.style.Theme_AlHikma_Splash_Dynamic else themeItemFor(color).splashTheme
+    }.distinctUntilChanged()
 
     const val DEFAULT_DYNAMIC_COLOR = false
 
@@ -108,7 +132,9 @@ object ThemeUtils {
     }
 
     suspend fun setThemeColor(themeColor: String) {
-        DataStoreManager.write(KEY_THEME_COLOR, themeItemFor(themeColor).id)
+        val theme = themeItemFor(themeColor)
+        DataStoreManager.write(KEY_THEME_COLOR, theme.id)
+        legacySplashTheme = theme.splashTheme
     }
 
     @Composable
