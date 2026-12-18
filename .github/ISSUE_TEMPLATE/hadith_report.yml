@@ -1,0 +1,41 @@
+name: ⚠️ Hadith report
+description: Report an issue with hadith text, translations, or references in the app.
+title: "[Hadith Report]: "
+labels: ["bug"]
+assignees:
+  - furkancemalcaliskan
+body:
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      placeholder: |
+        Kindly provide a proper explanation...
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      placeholder: |
+        Attach screenshots or videos if available.
+
+  - type: input
+    id: hadith-reference
+    attributes:
+      label: Collection, book, and hadith number
+      description: |
+        Enter the reference as shown in the reader.
+    validations:
+      required: true
+
+  - type: input
+    id: alhikma-version
+    attributes:
+      label: Al-Hikma version
+      description: |
+        You can find your Al-Hikma version in **Settings > About Us**.
+    validations:
+      required: true

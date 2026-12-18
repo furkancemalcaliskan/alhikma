@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -11,18 +12,24 @@ plugins {
     alias(libs.plugins.androidx.room3)
 }
 
+val releaseKeystore = providers.environmentVariable("ALHIKMA_KEYSTORE_FILE")
+
+fun releaseSigningSecret(name: String): String =
+    providers.environmentVariable(name).orNull?.takeIf { it.isNotBlank() }
+        ?: error("Missing release signing variable: $name")
+
 android {
-    namespace = "com.alfaazplus.sunnah"
+    namespace = "com.alhikma.android"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.alfaazplus.sunnah"
+        applicationId = "com.alhikma.android"
         minSdk = 24
         targetSdk = 36
-        versionCode = 21
+        versionCode = 22
         versionName = "1.0.0"
 
-        resValue("string", "app_name_generated", "SunnahApp")
+        resValue("string", "app_name_generated", "Al-Hikma")
         resValue("string", "cleartextTrafficPermitted", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -30,6 +37,17 @@ android {
             useSupportLibrary = true
         }
 
+    }
+
+    signingConfigs {
+        releaseKeystore.orNull?.let { keystorePath ->
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = releaseSigningSecret("ALHIKMA_KEYSTORE_PASSWORD")
+                keyAlias = releaseSigningSecret("ALHIKMA_KEY_ALIAS")
+                keyPassword = releaseSigningSecret("ALHIKMA_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -40,11 +58,12 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
 
-            resValue("string", "app_name_generated", "SunnahApp Debug")
+            resValue("string", "app_name_generated", "Al-Hikma Debug")
             resValue("string", "cleartextTrafficPermitted", "true")
         }
 
         release {
+            signingConfig = signingConfigs.findByName("release")
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -76,12 +95,11 @@ android {
 
     buildToolsVersion = "36.0.0"
 
-    sourceSets.named("main") {
-        java.srcDir(
-            layout.buildDirectory
-                .dir("generated/java/generateDebugProto/java")
-                .get().asFile
-        )
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -128,6 +146,7 @@ dependencies {
 
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.core.ktx)
+    implementation(libs.core.splashscreen)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.navigation.fragment.ktx)
@@ -160,7 +179,6 @@ dependencies {
     implementation(libs.androidx.room3.paging)
     implementation(libs.androidx.sqlite.bundled)
 
-    implementation(libs.accompanist.permissions)
     implementation(libs.protobuf.java)
 }
 

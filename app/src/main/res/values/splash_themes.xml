@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AlHikma.Splash.Green" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteIconTint">@color/splash_green_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Red" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_red_background</item>
+        <item name="splashPaletteIconTint">@color/splash_red_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Purple" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_purple_background</item>
+        <item name="splashPaletteIconTint">@color/splash_purple_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Violet" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_violet_background</item>
+        <item name="splashPaletteIconTint">@color/splash_violet_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Yellow" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_yellow_background</item>
+        <item name="splashPaletteIconTint">@color/splash_yellow_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Mono" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_mono_background</item>
+        <item name="splashPaletteIconTint">@color/splash_mono_icon_tint</item>
+    </style>
+
+    <style name="Theme.AlHikma.Splash.Dynamic" parent="Theme.AlHikma.Splash">
+        <item name="splashPaletteBackground">@color/splash_dynamic_background</item>
+        <item name="splashPaletteIconTint">@color/splash_dynamic_icon_tint</item>
+    </style>
+</resources>

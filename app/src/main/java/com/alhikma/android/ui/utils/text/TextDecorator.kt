@@ -1,0 +1,198 @@
+package com.alhikma.android.ui.utils.text
+
+import android.content.Context
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
+import com.alhikma.android.ui.components.reader.HadithActions
+import com.alhikma.android.ui.theme.appFontFamily
+import com.alhikma.android.ui.theme.fontBengali
+import com.alhikma.android.ui.theme.fontUrdu
+import com.alhikma.android.ui.theme.fontUthmani
+import com.alhikma.android.ui.theme.translationFontFamily
+import com.alhikma.android.ui.utils.StringUtils
+import com.alhikma.android.ui.utils.app.isUrduLanguageCode
+import com.alhikma.android.ui.utils.preferences.HadithTextOption
+import com.alhikma.android.ui.utils.reader.TranslationUtils
+
+data class ComposeUiConfig(
+    val context: Context,
+    val colors: ColorScheme,
+)
+
+data class TextBuilderParams(
+    val translationId: String,
+    val uiConfig: ComposeUiConfig,
+    val hadithActions: HadithActions,
+    val hadithTextOption: HadithTextOption,
+    val isSanadEnabled: Boolean,
+    val arabicSizePercent: Int,
+    val translationSizePercent: Int,
+)
+
+data class TranslationTextStyleParams(
+    val translationId: String,
+    val sizePercent: Int,
+)
+
+data class ArabicTextStyleParams(
+    val sizePercent: Int,
+)
+
+private val TranslationBaselineFontSize = 16.sp
+private val ArabicBaselineFontSize = 20.sp
+
+fun getTranslationTextStyle(
+    params: TranslationTextStyleParams,
+): TextStyle {
+    val baselineFontSize = TranslationBaselineFontSize
+    val resolvedFontSize = baselineFontSize * params.sizePercent / 100
+    val langCode = TranslationUtils.langCodeFromId(params.translationId)
+    val isUrdu = langCode.isUrduLanguageCode()
+    val lineHeightMultiplier = if (isUrdu) 2.5f else 1.5f
+
+    val fontFamily = when (langCode) {
+        "ur" -> fontUrdu
+        "bn" -> fontBengali
+        else -> translationFontFamily
+    }
+
+    return TextStyle(
+        fontFamily = fontFamily,
+        textDirection = textDirectionForLang(langCode),
+        platformStyle = PlatformTextStyle(
+            includeFontPadding = true
+        ),
+        fontSize = resolvedFontSize,
+        lineHeight = resolvedFontSize * lineHeightMultiplier,
+    )
+}
+
+fun getArabicTextStyle(
+    params: ArabicTextStyleParams,
+): TextStyle {
+    val baselineFontSize = ArabicBaselineFontSize
+    val resolvedFontSize = baselineFontSize * params.sizePercent / 100
+
+    return TextStyle(
+        fontFamily = fontUthmani,
+        fontSize = resolvedFontSize,
+        textDirection = TextDirection.Rtl,
+        lineHeight = resolvedFontSize * 1.8f,
+        lineHeightStyle = LineHeightStyle(
+            alignment = LineHeightStyle.Alignment.Center,
+            trim = LineHeightStyle.Trim.Both,
+            mode = LineHeightStyle.Mode.Tight,
+        ),
+    )
+}
+
+fun textDirectionForLang(
+    langCode: String,
+): TextDirection {
+    return if (StringUtils.isRtlLanguage(langCode)) TextDirection.Rtl else TextDirection.Ltr
+}
+
+fun textStyleForLang(
+    langCode: String,
+    sizePercent: Int = 100,
+): TextStyle {
+    return if (langCode == "ar") {
+        getArabicTextStyle(
+            ArabicTextStyleParams(
+                sizePercent = sizePercent,
+            ),
+        )
+    } else {
+        getTranslationTextStyle(
+            TranslationTextStyleParams(
+                translationId = langCode,
+                sizePercent = sizePercent,
+            ),
+        )
+    }
+}
+
+fun textStyle(
+    langCode: String,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
+): TextStyle {
+    val languageStyle = textStyleForLang(langCode)
+    val base = if (languageStyle.fontFamily == translationFontFamily) {
+        languageStyle.copy(fontFamily = appFontFamily)
+    } else {
+        languageStyle
+    }
+
+    val sized = if (fontSize == TextUnit.Unspecified) {
+        base
+    } else {
+        val targetFontSize = if (langCode == TranslationUtils.ARABIC_LANG) {
+            (fontSize.value * ArabicBaselineFontSize.value / TranslationBaselineFontSize.value).sp
+        } else {
+            fontSize
+        }
+        scaleTextStyleFontSize(base, targetFontSize)
+    }
+
+    return if (fontWeight != null) {
+        sized.copy(fontWeight = fontWeight)
+    } else {
+        sized
+    }
+}
+
+private fun scaleTextStyleFontSize(
+    base: TextStyle,
+    fontSize: TextUnit,
+): TextStyle {
+    val baseFontSize = base.fontSize
+    val baseLineHeight = base.lineHeight
+
+    if (baseFontSize == TextUnit.Unspecified || baseLineHeight == TextUnit.Unspecified) {
+        return base.copy(fontSize = fontSize)
+    }
+
+    val lineHeightScale = fontSize.value / baseFontSize.value
+
+    return base.copy(
+        fontSize = fontSize,
+        lineHeight = (baseLineHeight.value * lineHeightScale).sp,
+    )
+}
+
+fun buildStyledHadithAnnotatedString(
+    text: String,
+    langCode: String,
+    colors: ColorScheme,
+    sizePercent: Int,
+    actions: HadithActions,
+): AnnotatedString {
+    val raw = buildHadithAnnotatedString(
+        text = text,
+        linkColor = colors.primary,
+        actions = actions,
+    )
+
+    val textStyle = textStyleForLang(
+        langCode = langCode,
+        sizePercent = sizePercent,
+    )
+
+    return buildAnnotatedString {
+        withStyle(textStyle.toParagraphStyle()) {
+            withStyle(textStyle.toSpanStyle()) {
+                append(raw)
+            }
+        }
+    }
+}

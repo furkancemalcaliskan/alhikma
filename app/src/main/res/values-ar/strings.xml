@@ -14,11 +14,6 @@
     <string name="goBack">رجوع</string>
     <string name="copy">نسخ</string>
     <string name="selectAll">تحديد الكل</string>
-    <string name="enable">تفعيل</string>
-    <string name="disable">إيقاف</string>
-    <string name="enabled">مفعّل</string>
-    <string name="disabled">معطّل</string>
-    <string name="allow">السماح</string>
     <string name="downloading">جارٍ التنزيل…</string>
     <string name="downloaded">تم التنزيل</string>
     <string name="viewAll">عرض الكل</string>
@@ -64,17 +59,18 @@
     <string name="searchIndexingInProgress">جارٍ تجهيز بحث الأحاديث. قد تكون النتائج غير مكتملة حتى ينتهي الفهرسة.</string>
 
     <string name="app_version">إصدار التطبيق</string>
-    <string name="menu">القائمة</string>
     <string name="settings">الإعدادات</string>
     <string name="app_settings">إعدادات التطبيق</string>
     <string name="reader_settings">إعدادات القارئ</string>
-    <string name="other_settings">أخرى</string>
+    <string name="other_settings">إعدادات أخرى</string>
+    <string name="advanced_settings">الإعدادات المتقدمة</string>
+    <string name="translation">الترجمة</string>
+    <string name="source_code">الشفرة المصدرية</string>
 
-    <string name="home">الرئيسية</string>
     <string name="history">السجل</string>
     <string name="library">المكتبة</string>
     <string name="theme_default">افتراضي</string>
-    <string name="theme_blue">أزرق</string>
+    <string name="theme_green">أخضر</string>
     <string name="theme_red">أحمر</string>
     <string name="theme_purple">بنفسجي</string>
     <string name="theme_violet">أرجواني</string>
@@ -95,17 +91,13 @@
     <string name="github_description">زيارة مستودع GitHub للتطبيق للإبلاغ عن مشكلات أو المساهمة</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="about_us">من نحن</string>
+    <string name="credits">الشكر والتقدير</string>
     <string name="rate_app">تقييم التطبيق</string>
     <string name="share_app">مشاركة التطبيق</string>
 
-    <string name="share_app_msg">SunnahApp تطبيق مجاني ومفتوح المصدر لقراءة سُنّة النبي ﷺ واستكشافها. واجهة جميلة وسهلة مع ميزات الترجمة والبحث المتقدّم والتذكير وغيرها.\n\nحمّله الآن:\n%s</string>
+    <string name="share_app_msg">Al-Hikma تطبيق مجاني ومفتوح المصدر لقراءة سُنّة النبي ﷺ واستكشافها. واجهة جميلة وسهلة مع ميزات الترجمة والبحث المتقدّم والتذكير وغيرها.\n\nحمّله الآن:\n%s</string>
 
-    <string name="install_quranapp">تثبيت QuranApp</string>
-    <string name="install_quranapp_description">اقرأ مرجع القرآن مع الترجمة ومعاني الكلمات والتلاوة والمزيد. QuranApp مجاني وآمن ومفتوح المصدر</string>
-    <string name="install_quranapp_description_short">مجاني وآمن ومفتوح المصدر</string>
 
-    <string name="install_from_google_play">التثبيت من Google Play</string>
-    <string name="install_from_github">التثبيت من GitHub</string>
     <string name="donate">تبرّع لنا</string>
 
     <string name="hadith_layout">طريقة عرض الأحاديث</string>
@@ -127,8 +119,7 @@
     <string name="change_to_horizontal_layout">التبديل إلى العرض الأفقي</string>
     <string name="change_to_vertical_layout">التبديل إلى العرض العمودي</string>
 
-    <string name="text_size_and_style">حجم الخط والنمط</string>
-    <string name="serif_font_style">خط Serif</string>
+    <string name="text_sizes">أحجام الخط</string>
     <string name="arabic_text_size">حجم النص العربي</string>
     <string name="translation_text_size">حجم نص الترجمة</string>
 
@@ -205,7 +196,6 @@
 
     <string name="paste_reference_github_issue">تم نسخ مرجع الحديث. يرجى لصقه في بلاغ GitHub.</string>
 
-    <string name="hadith_of_the_day">حديث اليوم</string>
 
     <string name="hadith_options">خيارات الحديث</string>
 
@@ -226,6 +216,7 @@
     <string name="quick_reference_not_found">تعذّر تحميل الحديث المشار إليه.</string>
 
     <string name="hadith_references">مراجع الحديث</string>
+    <string name="quran_references">مراجع القرآن</string>
 
     <string name="ref_type_sunnahcom">المرجع</string>
     <string name="ref_type_app">مرجع التطبيق</string>
@@ -264,21 +255,7 @@
 
     <string name="no_logs_found">لم يُعثر على سجلات</string>
 
-    <string name="resource_download_source">مصدر تنزيل الموارد</string>
-
-    <string name="resource_download_source_desc">استخدم مصدراً آخر لتنزيل موارد الأحاديث إذا لم يعمل المصدر الحالي.</string>
-
     <string name="open_github_issues">فتح بلاغات GitHub</string>
-
-    <string name="daily_reminder">تذكير يومي</string>
-
-    <string name="daily_reminder_desc">تلقّ تذكيراً يومياً بحديث.</string>
-
-    <string name="notification_permission">إذن الإشعارات</string>
-
-    <string name="notification_permission_desc">يرجى السماح بالإشعارات لتلقّي تذكير الحديث اليومي.</string>
-
-    <string name="download_collection_first">لاستخدام هذه الميزة، يرجى تنزيل مجموعة أحاديث واحدة على الأقل أولاً.</string>
 
     <string name="setting_up">جارٍ الإعداد… %1$d%%. سيستغرق بضع ثوانٍ.</string>
     <string name="downloadingTranslationProgress">جارٍ تنزيل الترجمة… %1$d%%</string>
@@ -312,8 +289,19 @@
     <string name="comingSoon">قريبًا</string>
     <string name="msgTranslationUpdateAvailable">يتوفر إصدار أحدث من ترجمتك.</string>
 
-    <string name="primaryCollections">المجموعات الأساسية</string>
-    <string name="selection">مجموعات مختارة</string>
+    <string name="sunnah_header_title">مجموعات الأحاديث التي نتعلّم منها سُنّة النبي محمد ﷺ</string>
+    <string name="hadith_tab_two_sahihs">الصحيحان</string>
+    <string name="hadith_tab_sunan_muwatta">السنن الأربعة والموطأ</string>
+    <string name="hadith_tab_selections">مختارات</string>
+    <string name="hadith_sahih_collection">مجموعة أحاديث صحيحة</string>
+    <string name="collection_compiler_bukhari">محمد بن إسماعيل البخاري</string>
+    <string name="collection_compiler_muslim">مسلم بن الحجاج</string>
+    <string name="collection_compiler_nasai">أحمد بن شعيب النسائي</string>
+    <string name="collection_compiler_abudawud">أبو داود سليمان بن الأشعث</string>
+    <string name="collection_compiler_tirmidhi">محمد بن عيسى الترمذي</string>
+    <string name="collection_compiler_ibnmajah">محمد بن يزيد ابن ماجه</string>
+    <string name="collection_compiler_malik">مالك بن أنس</string>
+    <string name="collection_compiler_nawawi">يحيى بن شرف النووي</string>
 
     <string name="noUrduTranslation">ترجمة الأردية غير متوفرة لهذا الحديث حالياً.</string>
     <string name="noBanglaTranslation">ترجمة البنغالية غير متوفرة لهذا الحديث حالياً.</string>

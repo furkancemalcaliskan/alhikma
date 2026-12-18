@@ -14,11 +14,6 @@
     <string name="goBack">Retour</string>
     <string name="copy">Copier</string>
     <string name="selectAll">Tout sélectionner</string>
-    <string name="enable">Activer</string>
-    <string name="disable">Désactiver</string>
-    <string name="enabled">Activé</string>
-    <string name="disabled">Désactivé</string>
-    <string name="allow">Autoriser</string>
     <string name="downloading">Téléchargement…</string>
     <string name="downloaded">Téléchargé</string>
     <string name="viewAll">Tout voir</string>
@@ -64,17 +59,18 @@
     <string name="searchIndexingInProgress">Préparation de la recherche de hadiths. Les résultats peuvent être incomplets jusqu\'à la fin de l\'indexation.</string>
 
     <string name="app_version">Version de l\'app</string>
-    <string name="menu">Menu</string>
     <string name="settings">Paramètres</string>
     <string name="app_settings">Paramètres de l\'app</string>
     <string name="reader_settings">Paramètres du lecteur</string>
-    <string name="other_settings">Autres</string>
+    <string name="other_settings">Autres paramètres</string>
+    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="translation">Traduction</string>
+    <string name="source_code">Code source</string>
 
-    <string name="home">Accueil</string>
     <string name="history">Historique</string>
     <string name="library">Bibliothèque</string>
     <string name="theme_default">Par défaut</string>
-    <string name="theme_blue">Bleu</string>
+    <string name="theme_green">Vert</string>
     <string name="theme_red">Rouge</string>
     <string name="theme_purple">Violet</string>
     <string name="theme_violet">Pourpre</string>
@@ -95,17 +91,13 @@
     <string name="github_description">Consultez le dépôt GitHub pour signaler un problème ou contribuer</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="about_us">À propos</string>
+    <string name="credits">Crédits</string>
     <string name="rate_app">Noter l\'app</string>
     <string name="share_app">Partager l\'app</string>
 
-    <string name="share_app_msg">SunnahApp est une application gratuite et open source pour lire et explorer la Sunnah du Prophète ﷺ. Interface claire avec traduction, recherche avancée, rappels quotidiens et bien plus.\n\nTÉLÉCHARGER :\n%s</string>
+    <string name="share_app_msg">Al-Hikma est une application gratuite et open source pour lire et explorer la Sunnah du Prophète ﷺ. Interface claire avec traduction, recherche avancée, rappels quotidiens et bien plus.\n\nTÉLÉCHARGER :\n%s</string>
 
-    <string name="install_quranapp">Installer QuranApp</string>
-    <string name="install_quranapp_description">Lisez cette référence coranique avec traduction, sens mot à mot, récitation et plus. QuranApp est gratuit, sûr et open source</string>
-    <string name="install_quranapp_description_short">Gratuit, sûr et open source</string>
 
-    <string name="install_from_google_play">Installer depuis Google Play</string>
-    <string name="install_from_github">Installer depuis GitHub</string>
     <string name="donate">Faire un don</string>
 
     <string name="hadith_layout">Affichage des hadiths</string>
@@ -127,8 +119,7 @@
     <string name="change_to_horizontal_layout">Passer en affichage horizontal</string>
     <string name="change_to_vertical_layout">Passer en affichage vertical</string>
 
-    <string name="text_size_and_style">Taille et style du texte</string>
-    <string name="serif_font_style">Police serif</string>
+    <string name="text_sizes">Tailles du texte</string>
     <string name="arabic_text_size">Taille du texte arabe</string>
     <string name="translation_text_size">Taille de la traduction</string>
 
@@ -205,7 +196,6 @@
 
     <string name="paste_reference_github_issue">Référence du hadith copiée. Collez-la dans l\'issue GitHub.</string>
 
-    <string name="hadith_of_the_day">Hadith du jour</string>
 
     <string name="hadith_options">Options du hadith</string>
 
@@ -226,6 +216,7 @@
     <string name="quick_reference_not_found">Impossible de charger le hadith indiqué.</string>
 
     <string name="hadith_references">Références du hadith</string>
+    <string name="quran_references">Références du Coran</string>
 
     <string name="ref_type_sunnahcom">Référence</string>
     <string name="ref_type_app">Référence dans l\'app</string>
@@ -264,21 +255,7 @@
 
     <string name="no_logs_found">Aucun journal trouvé</string>
 
-    <string name="resource_download_source">Source de téléchargement</string>
-
-    <string name="resource_download_source_desc">Si une source ne fonctionne pas, téléchargez les ressources hadith depuis une autre source.</string>
-
     <string name="open_github_issues">Ouvrir les issues GitHub</string>
-
-    <string name="daily_reminder">Rappel quotidien</string>
-
-    <string name="daily_reminder_desc">Recevez un rappel quotidien avec un hadith.</string>
-
-    <string name="notification_permission">Autorisation de notifications</string>
-
-    <string name="notification_permission_desc">Autorisez les notifications pour recevoir le rappel quotidien du hadith.</string>
-
-    <string name="download_collection_first">Pour utiliser cette fonction, téléchargez d\'abord au moins une collection de hadiths.</string>
 
     <string name="setting_up">Configuration… %1$d%%. Cela prend quelques secondes.</string>
     <string name="downloadingTranslationProgress">Téléchargement de la traduction… %1$d%%</string>
@@ -312,8 +289,19 @@
     <string name="comingSoon">Bientôt disponible</string>
     <string name="msgTranslationUpdateAvailable">Une version plus récente de votre traduction est disponible.</string>
 
-    <string name="primaryCollections">Collections principales</string>
-    <string name="selection">Sélection</string>
+    <string name="sunnah_header_title">Recueils de hadiths pour connaître la Sunna de Muhammad ﷺ</string>
+    <string name="hadith_tab_two_sahihs">Les deux Sahih</string>
+    <string name="hadith_tab_sunan_muwatta">Les quatre Sunan et le Muwatta</string>
+    <string name="hadith_tab_selections">Sélections</string>
+    <string name="hadith_sahih_collection">Recueil de hadiths authentiques</string>
+    <string name="collection_compiler_bukhari">Muhammad ibn Ismail al-Bukhari</string>
+    <string name="collection_compiler_muslim">Muslim ibn al-Hajjaj</string>
+    <string name="collection_compiler_nasai">Ahmad ibn Shu’ayb al-Nasa’i</string>
+    <string name="collection_compiler_abudawud">Abu Dawud Sulayman ibn al-Ash’ath</string>
+    <string name="collection_compiler_tirmidhi">Muhammad ibn Isa al-Tirmidhi</string>
+    <string name="collection_compiler_ibnmajah">Muhammad ibn Yazid Ibn Majah</string>
+    <string name="collection_compiler_malik">Malik ibn Anas</string>
+    <string name="collection_compiler_nawawi">Yahya ibn Sharaf al-Nawawi</string>
 
     <string name="noUrduTranslation">La traduction en ourdou n\'est pas disponible pour cet élément.</string>
     <string name="noBanglaTranslation">La traduction en bengali n\'est pas disponible pour cet élément.</string>

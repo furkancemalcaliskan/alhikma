@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <attr name="splashPaletteBackground" format="color" />
+    <attr name="splashPaletteIconTint" format="color" />
+
     <declare-styleable name="DrawableTextView">
         <attr name="drawableStartDimen" format="dimension" />
         <attr name="drawableTopDimen" format="dimension" />

@@ -14,11 +14,6 @@
     <string name="goBack">واپس جائیں</string>
     <string name="copy">کاپی کریں</string>
     <string name="selectAll">سبھی کو منتخب کریں</string>
-    <string name="enable">فعال کریں</string>
-    <string name="disable">غیرفعال کریں</string>
-    <string name="enabled">فعال</string>
-    <string name="disabled">غیرفعال</string>
-    <string name="allow">اجازت دیں</string>
     <string name="downloading">ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="downloaded">ڈاؤن لوڈ مکمل</string>
     <string name="viewAll">سب دیکھیں</string>
@@ -64,17 +59,18 @@
     <string name="searchIndexingInProgress">احادیث کی تلاش تیار کی جا رہی ہے۔ انڈیکسنگ مکمل ہونے تک نتائج نامکمل ہو سکتے ہیں۔</string>
 
     <string name="app_version">ایپ ورژن</string>
-    <string name="menu">مینو</string>
     <string name="settings">ترتیبات</string>
     <string name="app_settings">ایپ ترتیبات</string>
     <string name="reader_settings">ریڈر ترتیبات</string>
-    <string name="other_settings">دیگر</string>
+    <string name="other_settings">دیگر ترتیبات</string>
+    <string name="advanced_settings">اعلیٰ ترتیبات</string>
+    <string name="translation">ترجمہ</string>
+    <string name="source_code">سورس کوڈ</string>
 
-    <string name="home">ہوم</string>
     <string name="history">تاریخچہ</string>
     <string name="library">لائبریری</string>
     <string name="theme_default">ڈیفالٹ</string>
-    <string name="theme_blue">نیلا</string>
+    <string name="theme_green">سبز</string>
     <string name="theme_red">سرخ</string>
     <string name="theme_purple">جامنی</string>
     <string name="theme_violet">بنفشی</string>
@@ -96,20 +92,15 @@
     <string name="github_description">مسائل رپورٹ کرنے یا تعاون کے لیے ایپ کی GitHub ریپوزٹری دیکھیں</string>
     <string name="privacy_policy">پرائیویسی پالیسی</string>
     <string name="about_us">ہمارے بارے میں</string>
+    <string name="credits">اعترافات</string>
     <string name="rate_app">ایپ کو ریٹ کریں</string>
     <string name="share_app">ایپ شیئر کریں</string>
 
-    <string name="share_app_msg">SunnahApp ایک مفت اور اوپن سورس ایپ ہے جس کے ذریعے آپ نبی ﷺ کی سنت
+    <string name="share_app_msg">Al-Hikma ایک مفت اور اوپن سورس ایپ ہے جس کے ذریعے آپ نبی ﷺ کی سنت
         پڑھ اور دریافت کر سکتے ہیں۔ اس میں خوبصورت اور آسان انٹرفیس کے ساتھ ترجمہ، ایڈوانس سرچ، یاد
         دہانی اور بہت سے مفید فیچرز شامل ہیں۔ \n\nابھی ڈاؤن لوڈ کریں:\n%s</string>
 
-    <string name="install_quranapp">QuranApp انسٹال کریں</string>
-    <string name="install_quranapp_description">ترجمہ، لفظی معنی، تلاوت اور مزید خصوصیات کے ساتھ
-        قرآن پڑھیں۔ QuranApp مفت، محفوظ اور اوپن سورس ہے</string>
-    <string name="install_quranapp_description_short">مفت، محفوظ اور اوپن سورس</string>
 
-    <string name="install_from_google_play">Google Play سے انسٹال کریں</string>
-    <string name="install_from_github">GitHub سے انسٹال کریں</string>
     <string name="donate">ہمیں عطیہ دیں</string>
 
     <string name="hadith_layout">حدیث لے آؤٹ</string>
@@ -132,8 +123,7 @@
     <string name="change_to_horizontal_layout">افقی لے آؤٹ پر تبدیل کریں</string>
     <string name="change_to_vertical_layout">عمودی لے آؤٹ پر تبدیل کریں</string>
 
-    <string name="text_size_and_style">ٹیکسٹ سائز اور اسٹائل</string>
-    <string name="serif_font_style">سیرف فونٹ اسٹائل</string>
+    <string name="text_sizes">متن کے سائز</string>
     <string name="arabic_text_size">عربی متن کا سائز</string>
     <string name="translation_text_size">ترجمے کے متن کا سائز</string>
 
@@ -214,7 +204,6 @@
     <string name="paste_reference_github_issue">حدیث ریفرنس کلپ بورڈ میں کاپی ہو گیا ہے۔ براہِ کرم
         اسے GitHub issue میں پیسٹ کریں۔</string>
 
-    <string name="hadith_of_the_day">آج کی حدیث</string>
 
     <string name="hadith_options">حدیث آپشنز</string>
 
@@ -235,6 +224,7 @@
     <string name="quick_reference_not_found">دی گئی حدیث لوڈ نہیں ہو سکی۔</string>
 
     <string name="hadith_references">حدیث حوالہ جات</string>
+    <string name="quran_references">قرآن کے حوالہ جات</string>
 
     <string name="ref_type_sunnahcom">حوالہ</string>
     <string name="ref_type_app">ایپ حوالہ</string>
@@ -273,24 +263,7 @@
 
     <string name="no_logs_found">کوئی لاگ نہیں ملا</string>
 
-    <string name="resource_download_source">ریسورس ڈاؤن لوڈ سورس</string>
-
-    <string name="resource_download_source_desc">اگر ایک سورس کام نہ کرے تو حدیث ریسورس کسی دوسرے
-        سورس سے ڈاؤن لوڈ کریں۔</string>
-
     <string name="open_github_issues">GitHub issues کھولیں</string>
-
-    <string name="daily_reminder">روزانہ یاد دہانی</string>
-
-    <string name="daily_reminder_desc">روزانہ حدیث کی یاد دہانی حاصل کریں۔</string>
-
-    <string name="notification_permission">نوٹیفکیشن اجازت</string>
-
-    <string name="notification_permission_desc">روزانہ حدیث یاد دہانی حاصل کرنے کے لیے نوٹیفکیشن کی
-        اجازت دیں۔</string>
-
-    <string name="download_collection_first">اس فیچر کے استعمال کے لیے پہلے کم از کم ایک حدیث کلیکشن
-        ڈاؤن لوڈ کریں۔</string>
 
     <string name="setting_up">سیٹ اپ ہو رہا ہے… %1$d%%۔ اس میں چند سیکنڈ لگ سکتے ہیں۔</string>
     <string name="downloadingTranslationProgress">ترجمہ ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
@@ -324,8 +297,19 @@
     <string name="comingSoon">جلد آرہا ہے</string>
     <string name="msgTranslationUpdateAvailable">آپ کے ترجمے کا نیا ورژن دستیاب ہے۔</string>
 
-    <string name="primaryCollections">بنیادی مجموعے</string>
-    <string name="selection">منتخب مجموعے</string>
+    <string name="sunnah_header_title">محمد ﷺ کی سنت سیکھنے کے لیے احادیث کے مجموعے</string>
+    <string name="hadith_tab_two_sahihs">صحیحین</string>
+    <string name="hadith_tab_sunan_muwatta">سنن اربعہ اور موطأ</string>
+    <string name="hadith_tab_selections">منتخب مجموعے</string>
+    <string name="hadith_sahih_collection">صحیح احادیث کا مجموعہ</string>
+    <string name="collection_compiler_bukhari">محمد بن اسماعیل بخاری</string>
+    <string name="collection_compiler_muslim">مسلم بن حجاج</string>
+    <string name="collection_compiler_nasai">احمد بن شعیب نسائی</string>
+    <string name="collection_compiler_abudawud">ابو داؤد سلیمان بن اشعث</string>
+    <string name="collection_compiler_tirmidhi">محمد بن عیسیٰ ترمذی</string>
+    <string name="collection_compiler_ibnmajah">محمد بن یزید ابن ماجہ</string>
+    <string name="collection_compiler_malik">مالک بن انس</string>
+    <string name="collection_compiler_nawawi">یحییٰ بن شرف نووی</string>
 
     <string name="noUrduTranslation">اس حدیث کا اردو ترجمہ ابھی دستیاب نہیں ہے۔</string>
     <string name="noBanglaTranslation">اس حدیث کا بنگالی ترجمہ ابھی دستیاب نہیں ہے۔</string>

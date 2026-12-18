@@ -14,11 +14,6 @@
     <string name="goBack">ফিরে যান</string>
     <string name="copy">কপি</string>
     <string name="selectAll">সব নির্বাচন</string>
-    <string name="enable">চালু করুন</string>
-    <string name="disable">বন্ধ করুন</string>
-    <string name="enabled">চালু</string>
-    <string name="disabled">বন্ধ</string>
-    <string name="allow">অনুমতি দিন</string>
     <string name="downloading">ডাউনলোড হচ্ছে…</string>
     <string name="downloaded">ডাউনলোড হয়েছে</string>
     <string name="viewAll">সব দেখুন</string>
@@ -64,17 +59,18 @@
     <string name="searchIndexingInProgress">হাদীস অনুসন্ধান প্রস্তুত করা হচ্ছে। সূচীকরণ শেষ না হওয়া পর্যন্ত ফলাফল অসম্পূর্ণ থাকতে পারে।</string>
 
     <string name="app_version">অ্যাপ সংস্করণ</string>
-    <string name="menu">মেনু</string>
     <string name="settings">সেটিংস</string>
     <string name="app_settings">অ্যাপ সেটিংস</string>
     <string name="reader_settings">পাঠক সেটিংস</string>
-    <string name="other_settings">অন্যান্য</string>
+    <string name="other_settings">অন্যান্য সেটিংস</string>
+    <string name="advanced_settings">উন্নত সেটিংস</string>
+    <string name="translation">অনুবাদ</string>
+    <string name="source_code">সোর্স কোড</string>
 
-    <string name="home">হোম</string>
     <string name="history">ইতিহাস</string>
     <string name="library">লাইব্রেরি</string>
     <string name="theme_default">ডিফল্ট</string>
-    <string name="theme_blue">নীল</string>
+    <string name="theme_green">সবুজ</string>
     <string name="theme_red">লাল</string>
     <string name="theme_purple">বেগুনি</string>
     <string name="theme_violet">বেগুনি ঝাপসা</string>
@@ -95,17 +91,13 @@
     <string name="github_description">সমস্যা জানাতে বা অবদান রাখতে অ্যাপের GitHub রিপোজিটরি দেখুন</string>
     <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="about_us">আমাদের সম্পর্কে</string>
+    <string name="credits">কৃতজ্ঞতা</string>
     <string name="rate_app">অ্যাপ রেট করুন</string>
     <string name="share_app">অ্যাপ শেয়ার করুন</string>
 
-    <string name="share_app_msg">SunnahApp একটি বিনামূল্যে ওপেন সোর্স অ্যাপ—নবী ﷺ-এর সুন্নাহ পড়ুন ও অন্বেষণ করুন। সুন্দর ইন্টারফেসে অনুবাদ, উন্নত খোঁজ, দৈনিক স্মরণ ও আরও অনেক সুবিধা।\n\nএখনই ডাউনলোড করুন:\n%s</string>
+    <string name="share_app_msg">Al-Hikma একটি বিনামূল্যে ওপেন সোর্স অ্যাপ—নবী ﷺ-এর সুন্নাহ পড়ুন ও অন্বেষণ করুন। সুন্দর ইন্টারফেসে অনুবাদ, উন্নত খোঁজ, দৈনিক স্মরণ ও আরও অনেক সুবিধা।\n\nএখনই ডাউনলোড করুন:\n%s</string>
 
-    <string name="install_quranapp">QuranApp ইনস্টল করুন</string>
-    <string name="install_quranapp_description">অনুবাদ, শব্দার্থ, তিলাওয়াতসহ কুরআনের এই রেফারেন্স পড়ুন। QuranApp বিনামূল্যে, নিরাপদ ও ওপেন সোর্স</string>
-    <string name="install_quranapp_description_short">বিনামূল্যে, নিরাপদ ও ওপেন সোর্স</string>
 
-    <string name="install_from_google_play">Google Play থেকে ইনস্টল</string>
-    <string name="install_from_github">GitHub থেকে ইনস্টল</string>
     <string name="donate">আমাদের দান করুন</string>
 
     <string name="hadith_layout">হাদীস দেখার ধরন</string>
@@ -127,8 +119,7 @@
     <string name="change_to_horizontal_layout">আড়াআড়ি দেখায় বদলান</string>
     <string name="change_to_vertical_layout">উল্লম্ব দেখায় বদলান</string>
 
-    <string name="text_size_and_style">লেখার আকার ও ধরন</string>
-    <string name="serif_font_style">সেরিফ ফন্ট</string>
+    <string name="text_sizes">লেখার আকার</string>
     <string name="arabic_text_size">আরবি লেখার আকার</string>
     <string name="translation_text_size">অনুবাদের আকার</string>
 
@@ -205,7 +196,6 @@
 
     <string name="paste_reference_github_issue">হাদীস রেফারেন্স ক্লিপবোর্ডে কপি হয়েছে। GitHub issue-তে পেস্ট করুন।</string>
 
-    <string name="hadith_of_the_day">আজকের হাদীস</string>
 
     <string name="hadith_options">হাদীস অপশন</string>
 
@@ -226,6 +216,7 @@
     <string name="quick_reference_not_found">উল্লেখিত হাদীস লোড করা যায়নি।</string>
 
     <string name="hadith_references">হাদীস রেফারেন্স</string>
+    <string name="quran_references">কুরআনের রেফারেন্স</string>
 
     <string name="ref_type_sunnahcom">রেফারেন্স</string>
     <string name="ref_type_app">অ্যাপ রেফারেন্স</string>
@@ -264,21 +255,7 @@
 
     <string name="no_logs_found">কোনো লগ নেই</string>
 
-    <string name="resource_download_source">ডাউনলোডের উৎস</string>
-
-    <string name="resource_download_source_desc">একটি উৎস কাজ না করলে অন্য উৎস থেকে হাদীস ডাউনলোড করতে পারবেন।</string>
-
     <string name="open_github_issues">GitHub issues খুলুন</string>
-
-    <string name="daily_reminder">দৈনিক স্মরণ</string>
-
-    <string name="daily_reminder_desc">প্রতিদিন হাদীসের স্মরণ পাবেন।</string>
-
-    <string name="notification_permission">নোটিফিকেশন অনুমতি</string>
-
-    <string name="notification_permission_desc">দৈনিক হাদীস স্মরণ পেতে নোটিফিকেশন অনুমতি দিন।</string>
-
-    <string name="download_collection_first">এই সুবিধা ব্যবহার করতে আগে অন্তত একটি হাদীস সংগ্রহ ডাউনলোড করুন।</string>
 
     <string name="setting_up">সেটআপ হচ্ছে… %1$d%%। কয়েক সেকেন্ড লাগবে।</string>
     <string name="downloadingTranslationProgress">অনুবাদ ডাউনলোড হচ্ছে… %1$d%%</string>
@@ -312,8 +289,19 @@
     <string name="comingSoon">শীঘ্রই আসছে</string>
     <string name="msgTranslationUpdateAvailable">আপনার অনুবাদের নতুন সংস্করণ পাওয়া যাচ্ছে।</string>
 
-    <string name="primaryCollections">প্রধান সংগ্রহ</string>
-    <string name="selection">নির্বাচিত সংগ্রহ</string>
+    <string name="sunnah_header_title">মুহাম্মদ ﷺ-এর সুন্নাহ শেখার হাদীস সংকলন</string>
+    <string name="hadith_tab_two_sahihs">দুই সহীহ গ্রন্থ</string>
+    <string name="hadith_tab_sunan_muwatta">চার সুনান ও মুয়াত্তা</string>
+    <string name="hadith_tab_selections">নির্বাচিত সংকলন</string>
+    <string name="hadith_sahih_collection">সহীহ হাদীস সংকলন</string>
+    <string name="collection_compiler_bukhari">মুহাম্মদ ইবন ইসমাঈল আল-বুখারী</string>
+    <string name="collection_compiler_muslim">মুসলিম ইবন আল-হাজ্জাজ</string>
+    <string name="collection_compiler_nasai">আহমাদ ইবন শু‘আইব আন-নাসাঈ</string>
+    <string name="collection_compiler_abudawud">আবু দাউদ সুলাইমান ইবন আল-আশ‘আস</string>
+    <string name="collection_compiler_tirmidhi">মুহাম্মদ ইবন ঈসা আত-তিরমিযী</string>
+    <string name="collection_compiler_ibnmajah">মুহাম্মদ ইবন ইয়াযীদ ইবন মাজাহ</string>
+    <string name="collection_compiler_malik">মালিক ইবন আনাস</string>
+    <string name="collection_compiler_nawawi">ইয়াহইয়া ইবন শারাফ আন-নববী</string>
 
     <string name="noUrduTranslation">এই হাদীসের উর্দু অনুবাদ এখনো নেই।</string>
     <string name="noBanglaTranslation">এই হাদীসের বাংলা অনুবাদ এখনো নেই।</string>

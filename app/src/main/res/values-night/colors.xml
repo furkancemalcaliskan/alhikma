@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorBackground">#101010</color>
+    <!-- Green and Default share the original Green window color. -->
+    <color name="splash_background">#101010</color>
+    <color name="splash_icon_tint">#ADC6FF</color>
+    <bool name="splash_light_system_bars">false</bool>
+
+    <color name="splash_red_background">#140F0E</color>
+    <color name="splash_red_icon_tint">#FFB4A8</color>
+    <color name="splash_purple_background">#140D12</color>
+    <color name="splash_purple_icon_tint">#FFA7DF</color>
+    <color name="splash_violet_background">#140F1A</color>
+    <color name="splash_violet_icon_tint">#D7BAFF</color>
+    <color name="splash_yellow_background">#1E1712</color>
+    <color name="splash_yellow_icon_tint">#D8B58E</color>
+    <color name="splash_mono_background">#000000</color>
+    <color name="splash_mono_icon_tint">#BDBDBD</color>
 </resources>

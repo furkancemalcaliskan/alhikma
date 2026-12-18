@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name" translatable="false">SunnahApp</string>
-    <string name="app_name_generated" translatable="false">SunnahApp</string>
-    <string name="app_description" translatable="false">SunnahApp</string>
+    <string name="app_name" translatable="false">Al-Hikma</string>
+    <string name="app_name_generated" translatable="false">Al-Hikma</string>
+    <string name="app_description" translatable="false">Al-Hikma</string>
     <string name="app_version">App version</string>
     <string name="lorem_ipsum" translatable="false">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris volutpat, dolor id interdum
@@ -45,18 +45,13 @@
     <string name="goBack">Go back</string>
     <string name="copy">Copy</string>
     <string name="selectAll">Select all</string>
-    <string name="enable">Enable</string>
-    <string name="disable">Disable</string>
-    <string name="enabled">Enabled</string>
-    <string name="disabled">Disabled</string>
-    <string name="allow">Allow</string>
     <string name="downloading">Downloading…</string>
     <string name="downloaded">Downloaded</string>
     <string name="viewAll">View all</string>
 
     <string name="hadithNumber">Hadith %s</string>
     <string name="hadithNumberFull">Hadith number %s</string>
-    <string name="bookNumberTitle">Book %s: %s</string>
+    <string name="bookNumberTitle">Book %1$s: %2$s</string>
 
     <string name="books">Books</string>
     <string name="hadiths">Hadiths</string>
@@ -91,18 +86,19 @@
     <string name="search_result_menu">Search result menu</string>
     <string name="clear_search">Clear search</string>
 
-    <string name="menu">Menu</string>
     <string name="settings">Settings</string>
     <string name="app_settings">App Settings</string>
     <string name="reader_settings">Reader Settings</string>
-    <string name="other_settings">Other</string>
+    <string name="other_settings">Other Settings</string>
+    <string name="advanced_settings">Advanced Settings</string>
+    <string name="translation">Translation</string>
+    <string name="source_code">Source code</string>
 
 
-    <string name="home">Home</string>
     <string name="history">History</string>
     <string name="library">Library</string>
     <string name="theme_default">Default</string>
-    <string name="theme_blue">Blue</string>
+    <string name="theme_green">Green</string>
     <string name="theme_red">Red</string>
     <string name="theme_purple">Purple</string>
     <string name="theme_violet">Violet</string>
@@ -123,14 +119,10 @@
     <string name="github_description">Visit app\'s GitHub repository to report issues or contribute</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="about_us">About Us</string>
+    <string name="credits">Credits</string>
     <string name="rate_app">Rate App</string>
     <string name="share_app">Share App</string>
-    <string name="share_app_msg">SunnahApp is a free and open-source app to read and explore the Sunnah of the Prophet ﷺ. This app has a nice and clean interface with features like translation, advanced search, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
-    <string name="install_quranapp">Install QuranApp</string>
-    <string name="install_quranapp_description">Read this Quran reference with translations, word-by-word meaning, recitation, and more. QuranApp is Free, secure &amp; open source</string>
-    <string name="install_quranapp_description_short">Free, secure &amp; open source</string>
-    <string name="install_from_google_play">Install from Google Play</string>
-    <string name="install_from_github">Install from GitHub</string>
+    <string name="share_app_msg">Al-Hikma is a free and open-source app to read and explore the Sunnah of the Prophet ﷺ. This app has a nice and clean interface with features like translation, advanced search, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
     <string name="donate">Donate to Us</string>
     <string name="hadith_layout">Hadith Layout</string>
     <string name="hadith_layout_description">Horizontal — Hadiths are scrollable left and right.\nVertical — Hadiths are scrollable up and down.</string>
@@ -146,8 +138,7 @@
     <string name="select_color">Select Color</string>
     <string name="change_to_horizontal_layout">Change to horizontal layout</string>
     <string name="change_to_vertical_layout">Change to vertical layout</string>
-    <string name="text_size_and_style">Text Size &amp; Style</string>
-    <string name="serif_font_style">Serif Font Style</string>
+    <string name="text_sizes">Text Sizes</string>
     <string name="arabic_text_size">Arabic Text Size</string>
     <string name="translation_text_size">Translation Text Size</string>
     <string name="hadith_text_option">Hadith Text Option</string>
@@ -199,7 +190,6 @@
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="paste_log_github_issue">Log has been copied to clipboard. Please paste it in the GitHub issue.</string>
     <string name="paste_reference_github_issue">Hadith reference has been copied to clipboard. Please paste it in the GitHub issue.</string>
-    <string name="hadith_of_the_day">Hadith of the Day</string>
     <string name="hadith_options">Hadith Options</string>
     <string name="share_this_hadith">Share this Hadith</string>
     <string name="copy_hadith_text">Copy Hadith Text</string>
@@ -211,6 +201,7 @@
     <string name="quick_reference_n_hadiths">%1$d hadiths</string>
     <string name="quick_reference_not_found">Could not load the referenced hadith.</string>
     <string name="hadith_references">Hadith References</string>
+    <string name="quran_references">Quran References</string>
     <string name="ref_type_sunnahcom">Reference</string>
     <string name="ref_type_app">App reference</string>
     <string name="ref_type_in_book">In-book reference</string>
@@ -234,14 +225,7 @@
     <string name="log_removed">Log removed</string>
     <string name="create_issue">Create issue</string>
     <string name="no_logs_found">No logs found</string>
-    <string name="resource_download_source">Resource Download Source</string>
-    <string name="resource_download_source_desc">Use this option to download Hadith resources from a different source if one is not working.</string>
     <string name="open_github_issues">Open GitHub issues</string>
-    <string name="daily_reminder">Daily Reminder</string>
-    <string name="daily_reminder_desc">Get a daily reminder for Hadith.</string>
-    <string name="notification_permission">Notification Permission</string>
-    <string name="notification_permission_desc">Please allow notification permission to receive daily Hadith reminders.</string>
-    <string name="download_collection_first">To use this feature, please download at least one Hadith collection first.</string>
     <string name="setting_up">Setting up… %1$d%%. This will take a few seconds.</string>
     <string name="downloadingTranslationProgress">Downloading translation… %1$d%%</string>
     <string name="setupDontClose">Please don\'t close the app.</string>
@@ -265,13 +249,65 @@
     <string name="comingSoon">Coming soon</string>
     <string name="msgTranslationUpdateAvailable">A newer version of your translation is available.</string>
 
-    <string name="primaryCollections">Primary Collections</string>
-    <string name="selection">Selection</string>
+    <string name="sunnah_header_title">Hadith collections for learning the Sunnah of Muhammad ﷺ</string>
+    <string name="hadith_tab_two_sahihs">The Two Sahihs</string>
+    <string name="hadith_tab_sunan_muwatta">The Four Sunan &amp; Muwatta</string>
+    <string name="hadith_tab_selections">Selections</string>
+    <string name="hadith_sahih_collection">Sahih collection</string>
+    <string name="collection_compiler_bukhari">Muhammad ibn Ismail al-Bukhari</string>
+    <string name="collection_compiler_muslim">Muslim ibn al-Hajjaj</string>
+    <string name="collection_compiler_nasai">Ahmad ibn Shu’ayb al-Nasa’i</string>
+    <string name="collection_compiler_abudawud">Abu Dawud Sulayman ibn al-Ash’ath</string>
+    <string name="collection_compiler_tirmidhi">Muhammad ibn Isa al-Tirmidhi</string>
+    <string name="collection_compiler_ibnmajah">Muhammad ibn Yazid Ibn Majah</string>
+    <string name="collection_compiler_malik">Malik ibn Anas</string>
+    <string name="collection_compiler_nawawi">Yahya ibn Sharaf al-Nawawi</string>
 
     <string name="noUrduTranslation">Urdu translation is not available for this item.</string>
     <string name="noBanglaTranslation">Bengali translation is not available for this item.</string>
     <string name="noFrenchTranslation">French translation is not available for this item.</string>
     <string name="noIndonesianTranslation">Indonesian translation is not available for this item.</string>
+    <string name="noTurkishTranslation">A Turkish translation is unavailable for this hadith.</string>
+    <string name="translation_source_sunnetimiz">Translation source: Sünnetimiz.com</string>
+    <string name="translation_source_variant">Translation source: Sünnetimiz.com (%1$d)</string>
+    <string name="translation_draft">Al-Hikma translation draft</string>
+    <string name="scholar_biography">Biography</string>
+    <string name="scholar_full_name">Full name</string>
+    <string name="scholar_kunya">Kunya</string>
+    <string name="scholar_birth">Birth</string>
+    <string name="scholar_death">Death</string>
+    <string name="scholar_parents">Parents</string>
+    <string name="scholar_siblings">Siblings</string>
+    <string name="scholar_spouses">Spouses</string>
+    <string name="scholar_children">Children</string>
+    <string name="scholar_residence">Places of stay</string>
+    <string name="scholar_interests">Interests</string>
+    <string name="scholar_teachers">Teachers</string>
+    <string name="scholar_students">Students</string>
+    <string name="scholar_interest_tafsir">Tafsir and Quran</string>
+    <string name="scholar_interest_recitation">Quran recitation</string>
+    <string name="scholar_interest_hadith">Hadith</string>
+    <string name="scholar_interest_narrator">Narration</string>
+    <string name="scholar_interest_fiqh">Fiqh</string>
+    <string name="scholar_interest_aqeedah">Aqeedah</string>
+    <string name="scholar_interest_history">History</string>
+    <string name="scholar_interest_seerah">Seerah</string>
+    <string name="scholar_interest_theology">Theology</string>
+    <string name="scholar_interest_medicine">Medicine</string>
+    <string name="scholar_interest_science">Science</string>
+    <string name="scholar_interest_poetry">Art and poetry</string>
+    <string name="scholar_interest_commander">Military command</string>
+    <string name="scholar_interest_caliph">Caliphate</string>
+    <string name="scholar_interest_governor">Governorship</string>
+    <string name="scholar_interest_judge">Judiciary</string>
+    <string name="scholar_interest_reformer">Reform</string>
+    <string name="scholar_interest_thinker">Thought</string>
+    <string name="scholar_interest_linguistics">Linguistics</string>
+    <string name="notifications_default">General notifications</string>
+    <string name="notifications_default_description">Miscellaneous notifications</string>
+    <string name="notifications_downloads">Downloads</string>
+    <string name="notifications_downloads_description">Translation and resource downloads</string>
+    <string name="translation_download_failed">Download failed. Try again.</string>
 
     <string name="hadith_grade_label_format">Grade: %s</string>
 
