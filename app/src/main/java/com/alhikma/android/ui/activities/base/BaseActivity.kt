@@ -7,9 +7,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.app.normalizedLanguageTag
 import com.alhikma.android.ui.utils.app.refreshAppLocale
 import com.alhikma.android.ui.utils.shared_preference.SPAppConfigs
+import kotlinx.coroutines.launch
 
 abstract class BaseActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) {
@@ -31,5 +36,15 @@ abstract class BaseActivity : AppCompatActivity() {
 
         WindowCompat.enableEdgeToEdge(window)
         refreshAppLocale(this)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    ThemeUtils.splashThemeFlow().collect { theme ->
+                        splashScreen.setSplashScreenTheme(theme)
+                    }
+                }
+            }
+        }
     }
 }

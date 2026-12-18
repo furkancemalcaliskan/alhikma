@@ -50,7 +50,9 @@ class AlHikmaApp : Application(), Configuration.Provider {
         NotificationUtils.createNotificationChannels(this)
         removeLegacyDailyReminder()
 
-        ThemeUtils.applyThemeMode(this, ThemeUtils.getThemeMode())
+        runBlocking {
+            ThemeUtils.initializeTheme(this@AlHikmaApp)
+        }
 
         // Handler for uncaught exceptions
         Thread.setDefaultUncaughtExceptionHandler(ExceptionHandler(this))

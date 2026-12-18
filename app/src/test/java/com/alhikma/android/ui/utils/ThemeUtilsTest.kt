@@ -25,4 +25,44 @@ class ThemeUtilsTest {
         assertEquals(Color(0xFF223862), default.color.lightColors().primary)
         assertEquals(Color(0xFFADC6FF), default.color.darkColors().primary)
     }
+
+    @Test
+    fun defaultChangesOnlyAccentRolesOnTheOriginalGreenPalette() {
+        val greenColors = ThemeUtils.themeItemFor("green").color
+        val defaultColors = ThemeUtils.themeItemFor("default").color
+        val greenLight = greenColors.lightColors()
+        val greenDark = greenColors.darkColors()
+
+        assertEquals(Color(0xFFF2F2F2), greenLight.background)
+        assertEquals(Color(0xFFFFFFFF), greenLight.surface)
+        assertEquals(Color(0xFF101010), greenDark.background)
+        assertEquals(Color(0xFF1A1A1A), greenDark.surface)
+
+        for ((green, default) in listOf(
+            greenLight to defaultColors.lightColors(),
+            greenDark to defaultColors.darkColors(),
+        )) {
+            assertEquals(
+                green.copy(
+                    primary = default.primary,
+                    onPrimary = default.onPrimary,
+                    primaryContainer = default.primaryContainer,
+                    onPrimaryContainer = default.onPrimaryContainer,
+                    inversePrimary = default.inversePrimary,
+                    surfaceTint = default.surfaceTint,
+                ).toString(),
+                default.toString(),
+            )
+            assertEquals(default.primary, default.surfaceTint)
+        }
+    }
+
+    @Test
+    fun eachBuiltInPaletteHasItsOwnSplashStyle() {
+        val styles = ThemeUtils.themeItems.map { it.splashTheme }
+
+        assertEquals(styles.size, styles.distinct().size)
+        assertEquals(R.style.Theme_AlHikma_Splash_Green, ThemeUtils.themeItemFor("blue").splashTheme)
+        assertEquals(R.style.Theme_AlHikma_Splash, ThemeUtils.themeItemFor("unknown").splashTheme)
+    }
 }
