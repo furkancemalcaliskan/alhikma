@@ -26,7 +26,7 @@ android {
         applicationId = "com.alhikma.android"
         minSdk = 24
         targetSdk = 36
-        versionCode = 21
+        versionCode = 22
         versionName = "1.0.0"
 
         resValue("string", "app_name_generated", "Al-Hikma")
