@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Default palette window and accent colors, also available before app startup. -->
-    <color name="splash_background">#10131A</color>
+    <!-- Green and Default share the original Green window color. -->
+    <color name="splash_background">#101010</color>
     <color name="splash_icon_tint">#ADC6FF</color>
     <bool name="splash_light_system_bars">false</bool>
 

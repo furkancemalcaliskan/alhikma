@@ -27,26 +27,33 @@ class ThemeUtilsTest {
     }
 
     @Test
-    fun greenChangesOnlyAccentRolesInBothModes() {
-        val defaultColors = ThemeUtils.themeItemFor("default").color
+    fun defaultChangesOnlyAccentRolesOnTheOriginalGreenPalette() {
         val greenColors = ThemeUtils.themeItemFor("green").color
+        val defaultColors = ThemeUtils.themeItemFor("default").color
+        val greenLight = greenColors.lightColors()
+        val greenDark = greenColors.darkColors()
 
-        for ((default, green) in listOf(
-            defaultColors.lightColors() to greenColors.lightColors(),
-            defaultColors.darkColors() to greenColors.darkColors(),
+        assertEquals(Color(0xFFF2F2F2), greenLight.background)
+        assertEquals(Color(0xFFFFFFFF), greenLight.surface)
+        assertEquals(Color(0xFF101010), greenDark.background)
+        assertEquals(Color(0xFF1A1A1A), greenDark.surface)
+
+        for ((green, default) in listOf(
+            greenLight to defaultColors.lightColors(),
+            greenDark to defaultColors.darkColors(),
         )) {
             assertEquals(
-                default.copy(
-                    primary = green.primary,
-                    onPrimary = green.onPrimary,
-                    primaryContainer = green.primaryContainer,
-                    onPrimaryContainer = green.onPrimaryContainer,
-                    inversePrimary = green.inversePrimary,
-                    surfaceTint = green.surfaceTint,
+                green.copy(
+                    primary = default.primary,
+                    onPrimary = default.onPrimary,
+                    primaryContainer = default.primaryContainer,
+                    onPrimaryContainer = default.onPrimaryContainer,
+                    inversePrimary = default.inversePrimary,
+                    surfaceTint = default.surfaceTint,
                 ).toString(),
-                green.toString(),
+                default.toString(),
             )
-            assertEquals(green.primary, green.surfaceTint)
+            assertEquals(default.primary, default.surfaceTint)
         }
     }
 
