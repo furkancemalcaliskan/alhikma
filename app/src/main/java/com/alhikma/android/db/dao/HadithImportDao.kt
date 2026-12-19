@@ -46,15 +46,6 @@ interface HadithImportDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChapterTranslations(entities: List<ChapterTranslationEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertMissingCollectionTranslations(entities: List<CollectionTranslationEntity>)
-
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertMissingBookTranslations(entities: List<BookTranslationEntity>)
-
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertMissingChapterTranslations(entities: List<ChapterTranslationEntity>)
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertHadiths(entities: List<HadithEntity>)
 
@@ -164,14 +155,12 @@ interface HadithImportDao {
     suspend fun deleteCollectionTranslationsForLang(lang: String)
 
     @Transaction
-    suspend fun deleteTranslationData(lang: String, keepTitles: Boolean = false) {
+    suspend fun deleteTranslationData(lang: String) {
         deleteHadithContentsForLang(lang)
         deleteHadithGradesForLang(lang)
-        if (!keepTitles) {
-            deleteChapterTranslationsForLang(lang)
-            deleteBookTranslationsForLang(lang)
-            deleteCollectionTranslationsForLang(lang)
-        }
+        deleteChapterTranslationsForLang(lang)
+        deleteBookTranslationsForLang(lang)
+        deleteCollectionTranslationsForLang(lang)
     }
 
     @Transaction

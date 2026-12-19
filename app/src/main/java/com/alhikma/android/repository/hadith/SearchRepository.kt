@@ -396,7 +396,7 @@ private fun String.toPlainSearchText(): String = try {
         .decodeFromString<List<HadithBlock>>(this)
         .asSequence()
         .filter {
-            it.type == HadithBlockType.MATN || it.type == HadithBlockType.TRANSLATION || it.type == HadithBlockType.NARRATOR || it.type == HadithBlockType.SANAD
+            it.type == HadithBlockType.MATN || it.type == HadithBlockType.NARRATOR || it.type == HadithBlockType.SANAD
         }
         .mapNotNull { block ->
             block.text

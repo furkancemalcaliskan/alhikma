@@ -62,7 +62,7 @@ class HadithRepository(
             .flatMapLatest { langCode ->
                 combine(
                     dao.getCollectionsFlow(),
-                    dao.getCollectionTranslationsFlow(TranslationUtils.metadataLangCodes(langCode)),
+                    dao.getCollectionTranslationsFlow(TranslationUtils.contentLangCodes(langCode)),
                 ) { collections, translations ->
                     collections.withCollectionTranslations(translations.groupBy { it.collectionId })
                 }
@@ -191,7 +191,7 @@ class HadithRepository(
     }
 
     suspend fun deleteTranslationData(lang: String) {
-        importDao.deleteTranslationData(lang, keepTitles = lang == TranslationUtils.TURKISH_LANG)
+        importDao.deleteTranslationData(lang)
     }
 
     fun searchBooks(
@@ -317,7 +317,7 @@ class HadithRepository(
             .decodeFromString<List<HadithBlock>>(this)
             .asSequence()
             .filter {
-                it.type == HadithBlockType.MATN || it.type == HadithBlockType.TRANSLATION || it.type == HadithBlockType.NARRATOR
+                it.type == HadithBlockType.MATN || it.type == HadithBlockType.NARRATOR
             }
             .mapNotNull { block ->
                 block.text
@@ -344,7 +344,7 @@ class HadithRepository(
         val translations = dao
             .getCollectionTranslations(
                 collectionIds = map { it.id }.distinct(),
-                langCodes = TranslationUtils.metadataLangCodes(langCode),
+                langCodes = TranslationUtils.contentLangCodes(langCode),
             )
             .groupBy { it.collectionId }
 
@@ -374,7 +374,7 @@ class HadithRepository(
         val translations = dao
             .getBookTranslations(
                 bookIds = map { it.book.id }.distinct(),
-                langCodes = TranslationUtils.metadataLangCodes(langCode),
+                langCodes = TranslationUtils.contentLangCodes(langCode),
             )
             .groupBy { it.bookId }
 
@@ -426,7 +426,7 @@ class HadithRepository(
         val translations = dao
             .getChapterTranslations(
                 chapterIds = map { it.id }.distinct(),
-                langCodes = TranslationUtils.metadataLangCodes(langCode),
+                langCodes = TranslationUtils.contentLangCodes(langCode),
             )
             .groupBy { it.chapterId }
 

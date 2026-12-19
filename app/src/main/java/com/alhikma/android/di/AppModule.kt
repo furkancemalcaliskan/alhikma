@@ -5,6 +5,7 @@ import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.alhikma.android.db.databases.HadithDatabase
 import com.alhikma.android.db.databases.HadithDatabaseLegacy
+import com.alhikma.android.db.databases.MIGRATION_REMOVE_OBSOLETE_CONTENT_BLOCKS
 import com.alhikma.android.db.databases.ScholarsDatabase
 import com.alhikma.android.db.databases.SearchIndexDatabase
 import com.alhikma.android.db.databases.UserDatabase
@@ -75,6 +76,7 @@ object AppModule {
         }
         return Room
             .databaseBuilder(app, HadithDatabase::class.java, databaseName)
+            .addMigrations(MIGRATION_REMOVE_OBSOLETE_CONTENT_BLOCKS)
             .fallbackToDestructiveMigration(false)
             .build()
     }
