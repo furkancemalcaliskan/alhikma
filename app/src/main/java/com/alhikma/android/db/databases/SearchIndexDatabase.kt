@@ -9,7 +9,7 @@ import com.alhikma.android.db.entities.search.SearchContentEntity
 import com.alhikma.android.db.entities.search.SearchFtsEntity
 import com.alhikma.android.db.entities.search.SearchIndexMetaEntity
 
-const val SEARCH_INDEX_DB_VERSION = 1
+const val SEARCH_INDEX_DB_VERSION = 2
 
 @Database(
     entities = [

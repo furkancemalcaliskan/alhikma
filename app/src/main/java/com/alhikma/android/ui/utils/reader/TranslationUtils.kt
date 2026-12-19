@@ -8,7 +8,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.withStyle
 import com.alhikma.android.R
-import com.alhikma.android.ui.utils.app.appLocale
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences.observeHadithTranslation
 
 
@@ -30,7 +29,6 @@ enum class HadithTranslation(val langCode: String, val label: String, val isComi
 object TranslationUtils {
     const val ARABIC_LANG = "ar"
     const val ENGLISH_LANG = "en"
-    const val TURKISH_LANG = "tr"
 
     val DEFAULT_TRANSLATION = HadithTranslation.ENGLISH
 
@@ -77,20 +75,6 @@ object TranslationUtils {
 
     fun contentLangCodes(preferredId: String): List<String> {
         return listOf(ARABIC_LANG, langCodeFromId(preferredId)).distinct()
-    }
-
-    fun metadataDisplayLangCode(
-        preferredLangCode: String,
-        appLanguage: String = appLocale().platformLocale.language,
-    ): String {
-        if (preferredLangCode != ARABIC_LANG && appLanguage == TURKISH_LANG) {
-            return TURKISH_LANG
-        }
-        return preferredLangCode
-    }
-
-    fun metadataLangCodes(preferredLangCode: String): List<String> {
-        return listOf(ARABIC_LANG, metadataDisplayLangCode(preferredLangCode), preferredLangCode).distinct()
     }
 
     fun gradeLangCodes(preferredLangCode: String): List<String> {

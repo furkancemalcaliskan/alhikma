@@ -60,10 +60,6 @@ internal fun CorpusImportPayload.withNawawiOnly(): CorpusImportPayload {
         books = books.filterNot { it.id in removedBooks },
         chapters = chapters.filterNot { it.id in removedChapters },
         hadiths = hadiths.filterNot { it.id in removedHadiths },
-        // Older Turkish packages used a plural title for the collection.
-        collectionTranslations = collectionTranslations.filterNot {
-            it.collectionId == fortyId && it.lang == "tr"
-        },
         bookTranslations = bookTranslations.filterNot { it.bookId in removedBooks },
         chapterTranslations = chapterTranslations.filterNot { it.chapterId in removedChapters },
         hadithContents = hadithContents.filterNot { it.hadithId in removedHadiths },

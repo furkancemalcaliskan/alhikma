@@ -1,16 +1,11 @@
 package com.alhikma.android.ui.utils.reader
 
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import com.alhikma.android.R
 import com.alhikma.android.db.entities.v2.HadithBlockType
 import com.alhikma.android.db.relations.ChapterWithTranslation
 import com.alhikma.android.db.relations.HadithWithContents
@@ -21,7 +16,6 @@ import com.alhikma.android.ui.models.ReaderLayoutItem
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.theme.tightTextStyle
 import com.alhikma.android.ui.utils.StringUtils
-import com.alhikma.android.ui.utils.app.appLocale
 import com.alhikma.android.ui.utils.preferences.HadithTextOption
 import com.alhikma.android.ui.utils.text.ArabicTextStyleParams
 import com.alhikma.android.ui.utils.text.TextBuilderParams
@@ -260,28 +254,12 @@ object ReaderItemsBuilder {
         val colors = params.uiConfig.colors
         val styles = sessionStyle!!
 
-        val catalogLanguage = TranslationUtils.metadataDisplayLangCode(params.translationId)
-        val showTurkishHeadings = appLocale().platformLocale.language == TranslationUtils.TURKISH_LANG
-        val arabicStyle = Triple("ar", styles.arParagraphStyle, styles.arSpanStyle)
-        val translationStyle = Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle)
         val titleParts = buildList {
-            val needsArabicFallback = showTurkishHeadings && chapter.getTitle(catalogLanguage).isNullOrBlank()
-            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION || needsArabicFallback) {
-                add(arabicStyle)
+            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION) {
+                add(Triple("ar", styles.arParagraphStyle, styles.arSpanStyle))
             }
-
-            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC || showTurkishHeadings) {
-                if (catalogLanguage == params.translationId) {
-                    add(translationStyle)
-                } else {
-                    val headingStyle = getTranslationTextStyle(
-                        TranslationTextStyleParams(
-                            translationId = catalogLanguage,
-                            sizePercent = params.translationSizePercent,
-                        ),
-                    )
-                    add(Triple(catalogLanguage, headingStyle.toParagraphStyle(), headingStyle.toSpanStyle()))
-                }
+            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) {
+                add(Triple(params.translationId, styles.trParagraphStyle, styles.trSpanStyle))
             }
         }
 
@@ -306,11 +284,7 @@ object ReaderItemsBuilder {
                 }
         }
 
-        val introParts = buildList {
-            if (params.hadithTextOption != HadithTextOption.ONLY_TRANSLATION) add(arabicStyle)
-            if (params.hadithTextOption != HadithTextOption.ONLY_ARABIC) add(translationStyle)
-        }
-        val intros = introParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
+        val intros = titleParts.mapNotNull { (langCode, paragraphStyle, spanStyle) ->
             chapter
                 .getIntro(langCode)
                 ?.let {
@@ -426,56 +400,13 @@ object ReaderItemsBuilder {
         val lineBreakTypes = setOf(
             HadithBlockType.COMMENTARY,
             HadithBlockType.NOTE,
-            HadithBlockType.TRANSLATION,
-            HadithBlockType.TRANSLATION_SOURCE,
-            HadithBlockType.TRANSLATION_DRAFT,
             HadithBlockType.UNKNOWN,
         )
-        val context = params.uiConfig.context
-        val hasMultipleSources = blocks.count { it.type == HadithBlockType.TRANSLATION_SOURCE } > 1
-
         return buildAnnotatedString {
             var index = 0
-            var sourceNumber = 0
-
             while (index < blocks.size) {
-                val block = blocks[index]
-                index++
-
-                if (block.type == HadithBlockType.TRANSLATION_DRAFT) {
-                    paragraph(styles.trParagraphStyle) {
-                        span(mutedSpanStyle) { append(context.getString(R.string.translation_draft)) }
-                        appendLine()
-                    }
-                    continue
-                }
-
+                val block = blocks[index++]
                 if (block.text.isNullOrEmpty()) continue
-                if (block.type == HadithBlockType.TRANSLATION_SOURCE) {
-                    sourceNumber++
-                    val label = if (hasMultipleSources) {
-                        context.getString(R.string.translation_source_variant, sourceNumber)
-                    } else {
-                        context.getString(R.string.translation_source_sunnetimiz)
-                    }
-                    paragraph(styles.trParagraphStyle) {
-                        span(styles.trSpanStyle) {
-                            withLink(
-                                LinkAnnotation.Url(
-                                    url = block.text,
-                                    styles = TextLinkStyles(
-                                        style = SpanStyle(
-                                            color = colors.primary,
-                                            textDecoration = TextDecoration.Underline,
-                                        ),
-                                    ),
-                                ),
-                            ) { append(label) }
-                        }
-                        appendLine()
-                    }
-                    continue
-                }
                 if (!params.isSanadEnabled && block.type == HadithBlockType.SANAD) continue
 
                 val text = buildHadithAnnotatedString(
