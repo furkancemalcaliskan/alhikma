@@ -86,21 +86,11 @@ class TranslationDownloadWorker @AssistedInject constructor(
             }
 
             val bundle = CorpusBundle.parseFrom(decodePayload(tmpFile))
-            val imported = bundle.toImportPayloadOrNull() ?: error("Unsupported translation package schema")
-            val payload = if (translationId == TranslationUtils.TURKISH_LANG) {
-                check(bundle.corpusId == translationId) { "Unexpected Turkish translation package" }
-                imported.withTurkishAttribution(tmpFile, bundle.contentVersion)
-            } else {
-                imported
-            }
-
-            val retainedPayload = payload.withNawawiOnly()
+            val payload = bundle.toImportPayloadOrNull()?.withNawawiOnly()
+                ?: error("Unsupported translation package schema")
             database.withWriteTransaction {
-                database.importDao.deleteTranslationData(
-                    translationId,
-                    keepTitles = translationId == TranslationUtils.TURKISH_LANG,
-                )
-                database.insertCorpusImportPayload(retainedPayload)
+                database.importDao.deleteTranslationData(translationId)
+                database.insertCorpusImportPayload(payload)
             }
 
             TranslationManager.saveResourceVersion(

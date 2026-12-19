@@ -37,7 +37,7 @@ import com.alhikma.android.db.entities.v2.HadithRelatedEntity
         HadithGradeEntity::class,
         HadithNarratorEntity::class,
     ],
-    version = 1,
+    version = 2,
 )
 @TypeConverters(HadithDbConverters::class)
 @DaoReturnTypeConverters(PagingSourceDaoReturnTypeConverter::class)

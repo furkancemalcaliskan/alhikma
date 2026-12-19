@@ -287,9 +287,6 @@
     <string name="searchTips">Hadis, kitap veya âlim arayın</string>
     <string name="searchIndexingInProgress">Hadis araması hazırlanıyor. Hazırlık tamamlanana kadar bazı sonuçlar görünmeyebilir.</string>
     <string name="noTurkishTranslation">Bu hadis için Türkçe çeviri bulunmuyor.</string>
-    <string name="translation_source_sunnetimiz">Çeviri kaynağı: Sünnetimiz.com</string>
-    <string name="translation_source_variant">Çeviri kaynağı: Sünnetimiz.com (%1$d)</string>
-    <string name="translation_draft">Al-Hikma çeviri taslağı</string>
     <string name="scholar_biography">Biyografi</string>
     <string name="scholar_full_name">Tam adı</string>
     <string name="scholar_kunya">Künyesi</string>

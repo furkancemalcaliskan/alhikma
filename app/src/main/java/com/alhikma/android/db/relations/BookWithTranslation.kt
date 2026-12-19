@@ -5,7 +5,6 @@ import androidx.room3.Embedded
 import androidx.room3.Relation
 import com.alhikma.android.db.entities.v2.BookEntity
 import com.alhikma.android.db.entities.v2.BookTranslationEntity
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataDisplayLangCode
 
 data class BookWithTranslation(
     @Embedded
@@ -24,9 +23,7 @@ data class BookWithTranslation(
     }
 
     fun getTitle(langCode: String): String? {
-        val displayLang = metadataDisplayLangCode(langCode)
-        return getTranslation(displayLang)?.title?.takeIf { it.isNotBlank() }
-            ?: getTranslation(langCode)?.title?.takeIf { it.isNotBlank() }
+        return getTranslation(langCode)?.title?.takeIf { it.isNotBlank() }
     }
 
     fun getTitlePair(langCode: String): String {

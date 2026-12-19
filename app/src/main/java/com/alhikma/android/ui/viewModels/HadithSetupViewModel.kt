@@ -59,10 +59,7 @@ class HadithSetupViewModel @Inject constructor(
 
             val needsHadithImport = storedVersion != currentVersion
             val needsUserDataMigration = !userDataMigrated
-            val needsTurkishCatalog = needsHadithImport ||
-                AppPreferences.getTurkishCatalogVersion() != DatabaseHelper.TURKISH_CATALOG_VERSION
-
-            if (needsHadithImport || needsUserDataMigration || needsTurkishCatalog) {
+            if (needsHadithImport || needsUserDataMigration) {
                 updateSetupProgress(0)
                 _isSettingUp.value = true
 
@@ -77,10 +74,6 @@ class HadithSetupViewModel @Inject constructor(
                                 onProgress = ::updateSetupProgress,
                             )
                         }
-                    }
-
-                    if (needsTurkishCatalog) {
-                        DatabaseHelper.populateTurkishCatalog(context, database)
                     }
 
                     if (needsUserDataMigration) {

@@ -16,9 +16,7 @@ import com.alhikma.android.ui.search.HadithSearchResult
 import com.alhikma.android.ui.search.SearchFilters
 import com.alhikma.android.ui.search.SearchFiltersStore
 import com.alhikma.android.ui.search.SearchIndexMonitor
-import com.alhikma.android.ui.utils.app.appLocaleFlow
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataDisplayLangCode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -105,16 +103,12 @@ open class SearchViewModel @Inject constructor(
         )
 
 
-    private val bookTitleLanguage = combine(ReaderPreferences.hadithTranslationFlow(), appLocaleFlow) { lang, locale ->
-        metadataDisplayLangCode(lang, locale.platformLocale.language)
-    }.distinctUntilChanged()
-
     val booksSearchResults: Flow<PagingData<BooksSearchResult>> = combine(
         _currentFilters,
         _searchQuery
             .debounce(300)
             .distinctUntilChanged(),
-        bookTitleLanguage,
+        ReaderPreferences.hadithTranslationFlow(),
     ) { filters, query, langCode ->
         Triple(filters, query, langCode)
     }
@@ -164,7 +158,7 @@ open class SearchViewModel @Inject constructor(
         _searchQuery
             .debounce(300)
             .distinctUntilChanged(),
-        bookTitleLanguage,
+        ReaderPreferences.hadithTranslationFlow(),
     ) { query, langCode -> query to langCode }
         .mapLatest { (query, langCode) ->
             repo.getQuickBookSearchResults(query, langCode)

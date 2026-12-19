@@ -37,8 +37,6 @@ private fun parseCorpusAsset(bytes: ByteArray): CorpusBundle =
     }
 
 object DatabaseHelper {
-    const val TURKISH_CATALOG_VERSION = 2
-
     suspend fun upgradeFortyHadithCollection(context: Context, database: HadithDatabase) =
         withContext(Dispatchers.IO) {
             val collectionId = HadithHelper.FORTY_COLLECTION_ID
@@ -57,34 +55,6 @@ object DatabaseHelper {
             AppPreferences.setAssetHadithsImportedVersion(HadithHelper.PREBUILT_HADITHS_VERSION)
         }
 
-    suspend fun populateTurkishCatalog(context: Context, database: HadithDatabase) =
-        withContext(Dispatchers.IO) {
-            val (_, rawBytes) = checkNotNull(context.assets.readCorpusAssetBytes("catalog/tr")) {
-                "Bundled Turkish catalog is missing"
-            }
-            val bundle = parseCorpusAsset(rawBytes)
-            check(bundle.corpusId == "tr" && bundle.contentVersion == TURKISH_CATALOG_VERSION) {
-                "Unexpected bundled Turkish catalog version"
-            }
-            val catalog = requireNotNull(bundle.toImportPayloadOrNull())
-
-            database.withWriteTransaction {
-                // Fill empty slots without replacing titles from a newer downloaded package.
-                val dao = database.importDao
-                val (fortyTitles, otherTitles) = catalog.collectionTranslations.partition {
-                    it.collectionId == HadithHelper.FORTY_COLLECTION_ID
-                }
-                dao.insertCollectionTranslations(fortyTitles)
-                dao.insertMissingCollectionTranslations(otherTitles)
-                dao.insertMissingBookTranslations(catalog.bookTranslations)
-                catalog.chapterTranslations.chunked(500).forEach { chapters ->
-                    dao.insertMissingChapterTranslations(chapters)
-                }
-            }
-
-            AppPreferences.setTurkishCatalogVersion(TURKISH_CATALOG_VERSION)
-        }
-
     suspend fun populateHadithDataFromAssets(
         context: Context,
         database: HadithDatabase,
@@ -99,7 +69,6 @@ object DatabaseHelper {
         val totalCollections = collections.size.coerceAtLeast(1)
 
         onProgress?.invoke(0)
-        AppPreferences.setTurkishCatalogVersion(0)
 
         // Collections are processed sequentially so only one corpus lives in memory at a time,
         // preventing OOM on low-RAM devices. All DB writes are committed in a single write

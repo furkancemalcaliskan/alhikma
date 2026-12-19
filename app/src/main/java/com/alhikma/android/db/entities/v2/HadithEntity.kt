@@ -67,13 +67,11 @@ enum class HadithBlockType(val type: String) {
     MATN("matn"),
     COMMENTARY("commentary"),
     NOTE("note"),
-    TRANSLATION("translation"),
-    TRANSLATION_SOURCE("translation_source"),
-    TRANSLATION_DRAFT("translation_draft"),
     UNKNOWN("unknown");
 
     companion object {
-        fun fromValue(value: String): HadithBlockType = entries.find { it.type == value } ?: UNKNOWN
+        fun fromValue(value: String): HadithBlockType =
+            if (value == "translation") MATN else entries.find { it.type == value } ?: UNKNOWN
     }
 }
 

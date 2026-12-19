@@ -4,7 +4,6 @@ import androidx.room3.Embedded
 import androidx.room3.Relation
 import com.alhikma.android.db.entities.v2.ChapterEntity
 import com.alhikma.android.db.entities.v2.ChapterTranslationEntity
-import com.alhikma.android.ui.utils.reader.TranslationUtils.metadataDisplayLangCode
 
 data class ChapterWithTranslation(
     @Embedded
@@ -20,9 +19,7 @@ data class ChapterWithTranslation(
     }
 
     fun getTitle(langCode: String): String? {
-        val displayLang = metadataDisplayLangCode(langCode)
-        return getTranslation(displayLang)?.title?.takeIf { it.isNotBlank() }
-            ?: getTranslation(langCode)?.title?.takeIf { it.isNotBlank() }
+        return getTranslation(langCode)?.title?.takeIf { it.isNotBlank() }
     }
 
     fun getIntro(langCode: String): String? {
