@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Each item is a scholar ID followed by its display name. Coverage varies by locale. -->
+    <string-array name="localized_narrator_names" tools:ignore="InconsistentArrays">
+        <item>2|Ebû Bekir es-Sıddîk</item>
+        <item>3|Ömer b. Hattâb</item>
+        <item>4|Osman b. Affân</item>
+        <item>5|Ali b. Ebû Tâlib</item>
+        <item>6|Talha b. Ubeydullah</item>
+        <item>7|Zübeyr b. Avvâm</item>
+        <item>8|Abdurrahman b. Avf</item>
+        <item>9|Sa‘d b. Ebû Vakkās</item>
+        <item>10|Ebû Ubeyde b. Cerrâh</item>
+        <item>11|Saîd b. Zeyd</item>
+        <item>13|Ebû Hüreyre</item>
+        <item>14|Selmân-ı Fârisî</item>
+        <item>15|Zeyd b. Hârise</item>
+        <item>16|İbn Mes‘ûd</item>
+        <item>17|İbn Abbas</item>
+        <item>18|İbn Ömer</item>
+        <item>19|Enes b. Mâlik</item>
+        <item>21|Ca‘fer b. Ebû Tâlib</item>
+        <item>22|Hâlid b. Velîd</item>
+        <item>23|Ebû Zer el-Gıfârî</item>
+        <item>24|Bilâl-i Habeşî</item>
+        <item>25|Ammâr b. Yâsir</item>
+        <item>27|Muâviye b. Ebû Süfyân</item>
+        <item>28|Amr b. Âs</item>
+        <item>29|Abdullah b. Amr b. Âs</item>
+        <item>30|Hasan b. Ali</item>
+        <item>31|Hüseyin b. Ali</item>
+        <item>32|Muâz b. Cebel</item>
+        <item>33|Ebû Eyyûb el-Ensârî</item>
+        <item>34|Câbir b. Abdullah</item>
+        <item>35|Sa‘d b. Ubâde</item>
+        <item>37|Ebü’d-Derdâ</item>
+        <item>38|Ebû Saîd el-Hudrî</item>
+        <item>39|Übey b. Kâ‘b</item>
+        <item>40|Ubâde b. Sâmit</item>
+        <item>41|Ebû Mûsâ el-Eş‘arî</item>
+        <item>43|Nevfel b. Muâviye ed-Dîlî</item>
+        <item>45|Üseyd b. Hudayr</item>
+        <item>47|Abdullah b. Zeyd</item>
+        <item>49|Zeyd b. Sâbit</item>
+        <item>50|Üsâme b. Zeyd</item>
+        <item>52|Sevde bint Zem‘a</item>
+        <item>53|Âişe bint Ebû Bekir</item>
+        <item>54|Hafsa bint Ömer</item>
+        <item>56|Ümmü Seleme</item>
+        <item>57|Zeyneb bint Cahş</item>
+        <item>58|Cüveyriye bint Hâris</item>
+        <item>59|Ümmü Habîbe</item>
+        <item>61|Meymûne bint Hâris</item>
+        <item>63|Fâtıma ez-Zehrâ</item>
+        <item>69|Esmâ bint Umeys</item>
+        <item>70|Esmâ bint Ebû Bekir</item>
+        <item>84|Esmâ bint Yezîd</item>
+        <item>123|İmrân b. Husayn</item>
+        <item>145|Huzeyfe b. Yemân</item>
+        <item>166|Mugīre b. Şu‘be</item>
+        <item>189|Ukbe b. Âmir el-Cühenî</item>
+        <item>224|Fâtıma bint Kays</item>
+        <item>237|Seleme b. Ekva‘</item>
+        <item>274|Nu‘mân b. Beşîr</item>
+        <item>391|Ebû Katâde el-Ensârî</item>
+        <item>393|Câbir b. Semüre</item>
+        <item>394|Semüre b. Cündeb</item>
+        <item>399|Sehl b. Sa‘d es-Sâidî</item>
+        <item>400|Berâ b. Âzib</item>
+        <item>405|Ebû Ümâme b. Sehl</item>
+        <item>414|Fâtıma bint Ebû Hubeyş</item>
+        <item>1986|Râfi‘ b. Hadîc</item>
+        <item>3131|Büreyde b. Husayb</item>
+        <item>3229|Ebû Bekre es-Sekafî</item>
+        <item>4057|Cerîr b. Abdullah el-Becelî</item>
+        <item>10511|Urve b. Zübeyr</item>
+        <item>10526|Fâtıma bint Münzir</item>
+        <item>10530|Abdurrahman b. Kāsım b. Muhammed</item>
+        <item>10535|Kāsım b. Muhammed</item>
+        <item>10561|Humeyd b. Abdurrahman b. Avf</item>
+        <item>10567|Ebû Seleme b. Abdurrahman</item>
+        <item>10581|Amr b. Osman b. Affân</item>
+        <item>10606|Alâ b. Abdurrahman</item>
+        <item>10616|Muhammed b. Aclân</item>
+        <item>10721|Ebû Nadre Münzir b. Mâlik</item>
+        <item>10770|Simâk b. Harb</item>
+        <item>11002|Saîd b. Müseyyeb</item>
+        <item>11004|Ubeydullah b. Abdullah b. Utbe</item>
+        <item>11005|Süleyman b. Yesâr</item>
+        <item>11011|Sâlim b. Abdullah b. Ömer</item>
+        <item>11013|İbn Şihâb ez-Zührî</item>
+        <item>11014|Nâfi‘</item>
+        <item>11015|Eyyûb es-Sahtiyânî</item>
+        <item>11016|Hasan-ı Basrî</item>
+        <item>11017|Alkame b. Kays</item>
+        <item>11018|Mesrûk b. Ecda‘</item>
+        <item>11019|Katâde</item>
+        <item>11020|Atâ b. Yesâr</item>
+        <item>11023|İkrime</item>
+        <item>11028|Mücâhid b. Cebr</item>
+        <item>11029|Atâ b. Ebû Rebâh</item>
+        <item>11035|İbn Sîrîn</item>
+        <item>11039|Hafsa bint Sîrîn</item>
+        <item>11042|Alkame b. Vakkās</item>
+        <item>11045|Ali Zeynelâbidîn</item>
+        <item>11046|Kays b. Ebû Hâzim</item>
+        <item>11047|Ebû Kılâbe Abdullah b. Zeyd</item>
+        <item>11048|Muhammed b. Münkedir</item>
+        <item>11049|Ebû İshak es-Sebîî</item>
+        <item>11050|Saîd b. Cübeyr</item>
+        <item>11051|İbrâhim en-Nehaî</item>
+        <item>11052|Âmir eş-Şa‘bî</item>
+        <item>11053|Tâvûs b. Keysân</item>
+        <item>11054|Esved b. Yezîd</item>
+        <item>11060|Süleyman el-A‘meş</item>
+        <item>11061|Ebü’z-Zinâd</item>
+        <item>11062|Yahyâ b. Saîd el-Ensârî</item>
+        <item>11063|Sa‘d b. İbrâhim</item>
+        <item>11065|Hişâm b. Urve</item>
+        <item>11067|Mansûr b. Mu‘temir</item>
+        <item>11069|Hakem b. Uteybe</item>
+        <item>11070|İbn Cüreyc</item>
+        <item>11071|Abdullah b. Avn</item>
+        <item>11073|Saîd b. Ebû Arûbe</item>
+        <item>11080|Âsım el-Ahvel</item>
+        <item>11081|Amr b. Dînâr</item>
+        <item>11090|İbn Ebû Müleyke</item>
+        <item>11106|Mûsâ b. Ukbe</item>
+        <item>11107|İbn İshak</item>
+        <item>11113|Ebû Osman en-Nehdî</item>
+        <item>11151|İshak b. Abdullah b. Ebû Talha</item>
+        <item>11154|Bükeyr b. Abdullah b. Eşec</item>
+        <item>11161|Ebû Sâlih Zekvân es-Semmân</item>
+        <item>11163|Zeyd b. Eslem</item>
+        <item>11168|Saîd b. Ebû Saîd el-Makburî</item>
+        <item>11172|Ebû Hâzim Seleme b. Dînâr</item>
+        <item>11173|Süheyl b. Ebû Sâlih</item>
+        <item>11176|Sâlih b. Keysân</item>
+        <item>11183|Abdullah b. Dînâr</item>
+        <item>11196|Abdurrahman b. Ebû Leylâ</item>
+        <item>11197|Abdurrahman b. Hürmüz el-A‘rec</item>
+        <item>11201|Ubeydullah b. Ömer</item>
+        <item>11207|Ukayl b. Hâlid</item>
+        <item>11210|Amr b. Yahyâ b. Umâre</item>
+        <item>11211|Küreyb b. Ebû Müslim</item>
+        <item>11213|Muhammed b. İbrâhim et-Teymî</item>
+        <item>11220|Muhammed b. Amr b. Alkame</item>
+        <item>11222|Muhammed b. Yahyâ b. Hibbân</item>
+        <item>11263|Ebü’z-Zübeyr Muhammed b. Müslim</item>
+        <item>11269|Sâbit b. Eslem el-Bünânî</item>
+        <item>11272|Cerîr b. Hâzim</item>
+        <item>11278|Hüseyin b. Zekvân el-Muallim</item>
+        <item>11279|Humeyd b. Ebû Humeyd et-Tavîl</item>
+        <item>11282|Hâlid b. Mihrân el-Hazzâ</item>
+        <item>11286|Saîd b. İyâs el-Cerîrî</item>
+        <item>11289|Süleyman b. Tarhân et-Teymî</item>
+        <item>11295|Abdülazîz b. Suheyb</item>
+        <item>11324|Eş‘as b. Ebû Şa‘sâ</item>
+        <item>11325|Büreyd b. Abdullah</item>
+        <item>11331|Habîb b. Ebû Sâbit</item>
+        <item>11338|Zekeriyyâ b. Ebû Zâide</item>
+        <item>11352|Süleyman b. Ebû Süleyman</item>
+        <item>11353|Şakîk b. Seleme</item>
+        <item>11368|Abdülmelik b. Umeyr</item>
+        <item>11372|Adî b. Sâbit</item>
+        <item>11381|Amr b. Mürre</item>
+        <item>11406|Ebû Zür‘a b. Amr b. Cerîr</item>
+        <item>11411|Yezîd b. Ebû Habîb</item>
+        <item>11418|İsmâil b. Ebû Hâlid</item>
+        <item>11419|Ca‘fer b. İyâs</item>
+        <item>11432|Abdullah b. Büreyde</item>
+        <item>11433|Abdullah b. Tâvûs</item>
+        <item>11442|Muhammed el-Bâkır</item>
+        <item>11447|Hemmâm b. Münebbih</item>
+        <item>11449|Yahyâ b. Ebû Kesîr</item>
+        <item>11455|Amre bint Abdurrahman</item>
+        <item>11884|Abdurrahman b. Ya‘kūb el-Cühenî</item>
+        <item>11901|Ebû Bürde b. Ebû Mûsâ</item>
+        <item>15097|Husayn b. Abdurrahman es-Sülemî</item>
+        <item>19911|Şuayb b. Muhammed</item>
+        <item>19934|Amr b. Şuayb</item>
+        <item>20001|Mâlik b. Enes</item>
+        <item>20005|Süfyân b. Uyeyne</item>
+        <item>20012|Süfyân es-Sevrî</item>
+        <item>20020|Şu‘be b. Haccâc</item>
+        <item>20021|Hammâd b. Seleme</item>
+        <item>20022|Hammâd b. Zeyd</item>
+        <item>20023|Leys b. Sa‘d</item>
+        <item>20024|Abdurrahman el-Evzâî</item>
+        <item>20025|Abdullah b. Mübârek</item>
+        <item>20028|Cerîr b. Abdülhamîd</item>
+        <item>20029|Abdullah b. Vehb</item>
+        <item>20031|Yahyâ b. Saîd el-Kattân</item>
+        <item>20032|Vekî‘ b. Cerrâh</item>
+        <item>20033|Abdurrahman b. Mehdî</item>
+        <item>20040|Mûsâ b. İsmâil et-Tebûzekî</item>
+        <item>20102|Abdullah b. İdrîs</item>
+        <item>20115|Ma‘mer b. Râşid</item>
+        <item>20121|Abdürrezzâk b. Hemmâm</item>
+        <item>20150|İbrâhim b. Sa‘d</item>
+        <item>20155|İsmâil b. Ca‘fer b. Ebû Kesîr</item>
+        <item>20159|Hâtim b. İsmâil</item>
+        <item>20160|Süleyman b. Bilâl</item>
+        <item>20164|Abdullah b. Mesleme el-Ka‘nebî</item>
+        <item>20167|Abdülazîz b. Muhammed ed-Derâverdî</item>
+        <item>20173|Muhammed b. Ca‘fer b. Ebû Kesîr</item>
+        <item>20177|İbn Ebû Zi’b</item>
+        <item>20184|Ya‘kūb b. İbrâhim b. Sa‘d</item>
+        <item>20193|Süleyman b. Harb</item>
+        <item>20201|Mervân b. Muâviye el-Fezârî</item>
+        <item>20208|İsmâil b. İbrâhim İbn Uleyye</item>
+        <item>20212|Bişr b. Mufaddal</item>
+        <item>20219|Haccâc b. Minhâl</item>
+        <item>20226|Hâlid b. Hâris</item>
+        <item>20229|Ravh b. Ubâde</item>
+        <item>20240|Şeybân b. Abdurrahman</item>
+        <item>20241|Ebû Âsım Dahhâk b. Mahled</item>
+        <item>20246|Abdüla‘lâ b. Abdüla‘lâ</item>
+        <item>20250|Abdüssamed b. Abdülvâris</item>
+        <item>20256|Abdülvâhid b. Ziyâd</item>
+        <item>20258|Abdülvâris b. Saîd</item>
+        <item>20259|Abdülvehhâb b. Abdülmecîd es-Sekafî</item>
+        <item>20276|Muhammed b. Ebû Adî</item>
+        <item>20278|Muhammed b. Ca‘fer Gunder</item>
+        <item>20283|Ebü’n-Nu‘mân Muhammed b. Fazl</item>
+        <item>20285|Müslim b. İbrâhim</item>
+        <item>20286|Muâz b. Muâz</item>
+        <item>20287|Muâz b. Hişâm</item>
+        <item>20288|Mu‘temir b. Süleyman</item>
+        <item>20291|Nadr b. Şümeyl</item>
+        <item>20295|Hişâm b. Ebû Abdullah ed-Destüvâî</item>
+        <item>20296|Hişâm b. Abdülmelik et-Tayâlisî</item>
+        <item>20297|Hemmâm b. Yahyâ</item>
+        <item>20298|Vehb b. Cerîr</item>
+        <item>20299|Vüheyb b. Hâlid</item>
+        <item>20304|Yezîd b. Zürey‘</item>
+        <item>20311|İsrâil b. Yûnus</item>
+        <item>20317|Hafs b. Gıyâs</item>
+        <item>20318|Ebû Üsâme Hammâd b. Üsâme</item>
+        <item>20320|Zâide b. Kudâme</item>
+        <item>20321|Züheyr b. Muâviye</item>
+        <item>20327|Ebü’l-Ahvas Selâm b. Süleym</item>
+        <item>20331|Abdullah b. Nümeyr</item>
+        <item>20337|Abde b. Süleyman</item>
+        <item>20340|Ubeydullah b. Mûsâ</item>
+        <item>20345|Ali b. Müshir</item>
+        <item>20347|Îsâ b. Yûnus</item>
+        <item>20348|Ebû Nuaym Fazl b. Dükeyn</item>
+        <item>20352|Muhammed b. Bişr el-Abdî</item>
+        <item>20354|Ebû Muâviye Muhammed b. Hâzim</item>
+        <item>20355|Ebû Ahmed Muhammed b. Abdullah ez-Zübeyrî</item>
+        <item>20356|Muhammed b. Fudayl</item>
+        <item>20359|Mis‘ar b. Kidâm</item>
+        <item>20364|Yahyâ b. Âdem</item>
+        <item>20377|Amr b. Hâris</item>
+        <item>20379|Yahyâ b. Eyyûb el-Gāfikī</item>
+        <item>20381|Haccâc b. Muhammed el-Massîsî</item>
+        <item>20387|Ali b. Hucr</item>
+        <item>20404|Âdem b. Ebû İyâs</item>
+        <item>20423|Hâlid b. Abdullah et-Tahhân</item>
+        <item>20428|Şuayb b. Ebû Hamza</item>
+        <item>20436|Ebû Bekir b. Ebû Üveys</item>
+        <item>20443|Ebû Âmir Abdülmelik b. Amr el-Akadî</item>
+        <item>20468|Hüşeym b. Beşîr</item>
+        <item>20469|Ebû Avâne Vaddâh b. Abdullah</item>
+        <item>20472|Yezîd b. Hârûn</item>
+        <item>20475|Yûnus b. Yezîd</item>
+        <item>20547|Ebû Dâvûd et-Tayâlisî</item>
+        <item>20587|Şerîk b. Abdullah en-Nehaî</item>
+        <item>20624|Abdullah b. Lehîa</item>
+        <item>20644|Bakıyye b. Velîd</item>
+        <item>20650|Zeyd b. Hubâb</item>
+        <item>20672|Muhammed b. Seleme el-Bâhilî</item>
+        <item>20733|Velîd b. Müslim</item>
+        <item>26010|Hayve b. Şüreyh</item>
+        <item>28531|Muhammed b. Kesîr es-Sekafî</item>
+        <item>30002|Ebû Dâvûd es-Sicistânî</item>
+        <item>30007|Ahmed b. Hanbel</item>
+        <item>30021|İshak b. Râhûye</item>
+        <item>30022|Züheyr b. Harb</item>
+        <item>30025|Abdullah b. Abdurrahman ed-Dârimî</item>
+        <item>30026|Ali b. Medînî</item>
+        <item>30103|İsmâil b. Ebû Üveys</item>
+        <item>30106|Affân b. Müslim</item>
+        <item>30112|Ma‘n b. Îsâ</item>
+        <item>30115|Hasan b. Ali el-Hulvânî</item>
+        <item>30116|Saîd b. Mansûr</item>
+        <item>30123|İshak b. İbrâhim b. Muhammed</item>
+        <item>30137|Ebü’r-Rebî‘ Süleyman b. Dâvûd ez-Zehrânî</item>
+        <item>30150|Ubeydullah b. Muâz</item>
+        <item>30153|Amr b. Ali el-Bâhilî</item>
+        <item>30160|Muhammed b. Beşşâr Bündâr</item>
+        <item>30170|Muhammed b. Müsennâ</item>
+        <item>30175|Müsedded b. Müserhed</item>
+        <item>30184|Ahmed b. Abdullah b. Yûnus</item>
+        <item>30200|Abdullah b. Saîd el-Eşec</item>
+        <item>30201|Ebû Bekir b. Ebû Şeybe</item>
+        <item>30203|Osmân b. Muhammed İbn Ebû Şeybe</item>
+        <item>30204|Ömer b. Hafs b. Gıyâs</item>
+        <item>30212|Muhammed b. Abdullah b. Nümeyr</item>
+        <item>30213|Muhammed b. Ubeyd et-Tanâfisî</item>
+        <item>30216|Ebû Küreyb Muhammed b. Alâ</item>
+        <item>30226|Ahmed b. Sâlih el-Mısrî</item>
+        <item>30232|Saîd b. Ebû Meryem</item>
+        <item>30234|Abdurrahman b. Kāsım el-Utakī</item>
+        <item>30242|Ahmed b. Menî‘</item>
+        <item>30263|Amr b. Muhammed en-Nâkıd</item>
+        <item>30269|Muhammed b. Sabbâh ed-Dûlâbî</item>
+        <item>30277|Mahmûd b. Gaylân</item>
+        <item>30288|Hişâm b. Ammâr</item>
+        <item>30304|Ahmed b. Muhammed es-Simsâr</item>
+        <item>30309|İbrâhim b. Mûsâ er-Râzî</item>
+        <item>30312|İshak b. Şâhîn el-Vâsıtî</item>
+        <item>30313|İshak b. Mansûr el-Kevsec</item>
+        <item>30329|Hafs b. Ömer b. Hâris</item>
+        <item>30330|Ebü’l-Yemân Hakem b. Nâfi‘</item>
+        <item>30349|Abdullah b. Osman Abdân</item>
+        <item>30351|Abdullah b. Muhammed el-Müsnedî</item>
+        <item>30352|Ebû Ca‘fer en-Nüfeylî</item>
+        <item>30355|Abdullah b. Yûsuf et-Tinnîsî</item>
+        <item>30359|Ubeydullah b. Saîd es-Serahsî</item>
+        <item>30367|Kuteybe b. Saîd</item>
+        <item>30375|Muhammed b. Râfi‘</item>
+        <item>30388|Muhammed b. Yûsuf el-Beykendî</item>
+        <item>30395|Nasr b. Ali el-Cehdamî</item>
+        <item>30399|Yahyâ b. Yahyâ b. Bükeyr</item>
+        <item>30418|Abdullah b. Zübeyr el-Humeydî</item>
+        <item>30421|Muhammed b. Yahyâ b. Ebû Ömer</item>
+        <item>30423|Ahmed b. Abde</item>
+        <item>30430|Humeyd b. Mes‘ade</item>
+        <item>30449|Muhammed b. Abdüla‘lâ</item>
+        <item>30480|Hennâd b. Serî</item>
+        <item>30485|Ahmed b. Amr b. Serh</item>
+        <item>30487|Harmele b. Yahyâ</item>
+        <item>30490|Muhammed b. Rumh</item>
+        <item>30524|Hârûn b. Abdullah el-Hammâl</item>
+        <item>30547|Süveyd b. Saîd</item>
+        <item>30553|Abd b. Humeyd</item>
+        <item>30584|Süleyman b. Dâvûd b. Dâvûd</item>
+        <item>34033|İsmâil b. Mes‘ûd el-Cahderî</item>
+        <item>34188|Muhammed b. İsmâil b. İbrâhim</item>
+        <item>36017|Hâris b. Miskîn</item>
+        <item>36658|Muhammed b. Mansûr et-Tûsî</item>
+        <item>38265|Süveyd b. Nasr</item>
+        <item>38409|Ali b. Muhammed et-Tanâfisî</item>
+        <item>38487|Muhammed b. Hâtim b. Süleyman</item>
+    </string-array>
+</resources>

@@ -17,10 +17,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +36,7 @@ import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.dialogs.BottomSheet
 import com.alhikma.android.ui.safeNavigate
 import com.alhikma.android.ui.theme.alpha
+import com.alhikma.android.ui.utils.app.LocalAppLocale
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.viewModels.NarratorsViewModel
 
@@ -88,6 +91,14 @@ private fun Content(
 
 @Composable
 private fun NarratorsList(narrators: List<Scholar>) {
+    val resources = LocalResources.current
+    val appLocale = LocalAppLocale.current
+    val localizedNames = remember(resources, appLocale) {
+        resources.getStringArray(R.array.localized_narrator_names).associateBy(
+            keySelector = { it.substringBefore('|').toInt() },
+            valueTransform = { it.substringAfter('|') },
+        )
+    }
     val totalNarrators = narrators.size
 
     LazyColumn(
@@ -104,7 +115,8 @@ private fun NarratorsList(narrators: List<Scholar>) {
             count = narrators.size,
             key = { "${narrators[it].id}_idx_$it" },
         ) { i ->
-            NarratorCard(narrators[i])
+            val narrator = narrators[i]
+            NarratorCard(narrator, localizedNames[narrator.id])
 
             if (i < totalNarrators - 1) {
                 Icon(
@@ -122,7 +134,11 @@ private fun NarratorsList(narrators: List<Scholar>) {
 @Composable
 private fun NarratorCard(
     narrator: Scholar,
+    localizedName: String?,
 ) {
+    val shortName = localizedName ?: narrator.shortName?.takeUnless { it.isBlank() }
+    val arabicName = narrator.arabic?.takeUnless { it.isBlank() }
+    val displayName = listOfNotNull(shortName, arabicName).joinToString("\n")
     val navController = LocalNavHostController.current
     val rankColor = ScholarsHelper.getScholarRankColor(narrator.rank)
 
@@ -144,7 +160,7 @@ private fun NarratorCard(
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
-                text = "${narrator.shortName}\n${narrator.arabic}",
+                text = displayName,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
