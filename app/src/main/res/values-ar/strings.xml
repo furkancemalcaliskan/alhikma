@@ -120,6 +120,7 @@
     <string name="change_to_vertical_layout">التبديل إلى العرض العمودي</string>
 
     <string name="text_sizes">أحجام الخط</string>
+    <string name="text_size_summary">العربية: %1$s، الترجمة: %2$s</string>
     <string name="arabic_text_size">حجم النص العربي</string>
     <string name="translation_text_size">حجم نص الترجمة</string>
 

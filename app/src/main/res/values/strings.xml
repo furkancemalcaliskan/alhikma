@@ -139,6 +139,7 @@
     <string name="change_to_horizontal_layout">Change to horizontal layout</string>
     <string name="change_to_vertical_layout">Change to vertical layout</string>
     <string name="text_sizes">Text Sizes</string>
+    <string name="text_size_summary">Arabic: %1$s, Translation: %2$s</string>
     <string name="arabic_text_size">Arabic Text Size</string>
     <string name="translation_text_size">Translation Text Size</string>
     <string name="hadith_text_option">Hadith Text Option</string>

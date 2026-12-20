@@ -120,6 +120,7 @@
     <string name="change_to_vertical_layout">উল্লম্ব দেখায় বদলান</string>
 
     <string name="text_sizes">লেখার আকার</string>
+    <string name="text_size_summary">আরবি: %1$s, অনুবাদ: %2$s</string>
     <string name="arabic_text_size">আরবি লেখার আকার</string>
     <string name="translation_text_size">অনুবাদের আকার</string>
 

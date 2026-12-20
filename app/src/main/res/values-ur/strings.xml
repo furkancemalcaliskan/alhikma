@@ -124,6 +124,7 @@
     <string name="change_to_vertical_layout">عمودی لے آؤٹ پر تبدیل کریں</string>
 
     <string name="text_sizes">متن کے سائز</string>
+    <string name="text_size_summary">عربی: %1$s، ترجمہ: %2$s</string>
     <string name="arabic_text_size">عربی متن کا سائز</string>
     <string name="translation_text_size">ترجمے کے متن کا سائز</string>
 

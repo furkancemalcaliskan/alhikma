@@ -36,6 +36,7 @@ import com.alhikma.android.ui.utils.reader.TranslationUtils
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
 import com.alhikma.android.ui.utils.app.LocalAppLocale
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 
 
 @Composable
@@ -52,8 +53,13 @@ fun SettingsScreen(
     var showLayoutOptionSheet by remember { mutableStateOf(false) }
     var showHadithTextOptionsSheet by remember { mutableStateOf(false) }
 
-    val languageTag = LocalAppLocale.current.rawLanguageTag
+    val appLocale = LocalAppLocale.current
+    val languageTag = appLocale.rawLanguageTag
     val selectedLanguage = availableAppLocales().firstOrNull { it.first == languageTag }?.second.orEmpty()
+
+    val arabicSize = ReaderPreferences.observeTextSizePercentArabic()
+    val translationSize = ReaderPreferences.observeTextSizePercentTranslation()
+    val percentage = remember(appLocale) { NumberFormat.getPercentInstance(appLocale.platformLocale) }
 
     Scaffold(
         contentWindowInsets = if (isMainTab) {
@@ -103,6 +109,11 @@ fun SettingsScreen(
             SettingsItem(
                 title = R.string.text_sizes,
                 icon = R.drawable.icon_font_size,
+                subtitleStr = stringResource(
+                    R.string.text_size_summary,
+                    percentage.format(arabicSize / 100.0),
+                    percentage.format(translationSize / 100.0),
+                ),
             ) { navController.navigate(Routes.SETTINGS_TEXT_SIZES) }
 
             SettingsItem(
