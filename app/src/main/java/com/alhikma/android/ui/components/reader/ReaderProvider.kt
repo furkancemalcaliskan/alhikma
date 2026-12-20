@@ -28,9 +28,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
 import com.alhikma.android.ui.components.common.Loader
 import com.alhikma.android.ui.theme.ReaderContentTheme
+import com.alhikma.android.ui.theme.ReaderPalette
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.app.LocalAppLocale
-import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 import com.alhikma.android.ui.viewModels.SetupOverlayState
 
@@ -45,12 +45,11 @@ val LocalReader = staticCompositionLocalOf<ReaderData> {
 }
 
 @Composable
-fun ReaderProvider(
+internal fun ReaderSetup(
     setupVm: HadithSetupViewModel = hiltViewModel(),
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val palette = ReaderPreferences.observeReaderPalette()
     val isSettingUp by setupVm.isSettingUp.collectAsStateWithLifecycle()
     val setupOverlay by setupVm.setupOverlay.collectAsStateWithLifecycle()
 
@@ -63,6 +62,11 @@ fun ReaderProvider(
         return
     }
 
+    content()
+}
+
+@Composable
+internal fun ReaderProvider(palette: ReaderPalette, content: @Composable () -> Unit) {
     ReaderContentTheme(palette) {
         CompositionLocalProvider(LocalReader provides readerSurfaceColors()) {
             ActionsProvider(content = content)

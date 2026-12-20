@@ -1,6 +1,5 @@
 package com.alhikma.android.ui.screens
 
-import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,14 +23,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -44,9 +42,11 @@ import com.alhikma.android.ui.components.reader.ReaderAppBar
 import com.alhikma.android.ui.components.reader.ReaderLayout
 import com.alhikma.android.ui.components.reader.ReaderNavigator
 import com.alhikma.android.ui.components.reader.ReaderProvider
+import com.alhikma.android.ui.components.reader.ReaderSetup
+import com.alhikma.android.ui.components.reader.readerSurfaceColors
 import com.alhikma.android.ui.components.reader.rememberAppBarDimensions
-import com.alhikma.android.ui.theme.LocalReaderPalette
 import com.alhikma.android.ui.theme.alpha
+import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.text.ComposeUiConfig
 import com.alhikma.android.ui.viewModels.ReaderViewModel
 
@@ -91,74 +91,60 @@ fun ReaderScreen(
         }
     }
 
-    ReaderProvider {
-        ReaderSystemBars()
-        CompositionLocalProvider(
-            LocalReaderScaffoldController provides ReaderScaffoldController()
-        ) {
-            val colors = colorScheme
-            val reader = LocalReader.current
-            val hadithActions = LocalHadithActions.current
+    ReaderSetup {
+        val appColors = readerSurfaceColors()
+        val palette = ReaderPreferences.observeReaderPalette()
+        val appBarDims = rememberAppBarDimensions(showTwoPane)
+        val density = LocalDensity.current
+        val scaffoldController = remember { ReaderScaffoldController() }
 
-            LaunchedEffect(lifecycleOwner, colors) {
-                lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    readerVm.observeChanges(
-                        uiConfig = ComposeUiConfig(
-                            context = context,
-                            colors = colors,
-                        ),
-                        hadithActions,
+        val readerTopBarState = rememberTopAppBarState(
+            initialHeightOffsetLimit = with(density) { -appBarDims.expandedHeight.toPx() },
+        )
+        val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(readerTopBarState)
+
+        CompositionLocalProvider(LocalReaderScaffoldController provides scaffoldController) {
+            Scaffold(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .nestedScroll(scrollBehavior.nestedScrollConnection),
+                containerColor = appColors.containerColor,
+                contentColor = appColors.contentColor,
+                topBar = {
+                    ReaderAppBar(
+                        readerVm = readerVm,
+                        isWideScreen = showTwoPane,
+                        scrollBehavior = scrollBehavior,
                     )
-                }
-            }
-
-            val appBarDims = rememberAppBarDimensions(showTwoPane)
-            val density = LocalDensity.current
-
-            val readerTopBarState = rememberTopAppBarState(
-                initialHeightOffsetLimit = with(density) { -appBarDims.expandedHeight.toPx() },
-            )
-            val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(readerTopBarState)
-
-            val scaffoldController = LocalReaderScaffoldController.current
-
-            Box(modifier = Modifier.fillMaxSize()) {
-                Scaffold(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .nestedScroll(scrollBehavior.nestedScrollConnection),
-                    containerColor = reader.containerColor,
-                    contentColor = reader.contentColor,
-                    topBar = {
-                        ReaderAppBar(
-                            readerVm = readerVm,
-                            isWideScreen = showTwoPane,
-                            scrollBehavior = scrollBehavior,
-                        )
-                    },
-                    bottomBar = {
-                        scaffoldController.bottomBar?.invoke()
-                    },
-                ) { padding ->
-                    val contentModifier = Modifier.padding(padding)
-
+                },
+                bottomBar = { scaffoldController.bottomBar?.invoke() },
+            ) { padding ->
+                Row(Modifier.fillMaxSize().padding(padding)) {
                     if (showTwoPane) {
-                        Row(
-                            modifier = contentModifier.fillMaxSize(),
-                        ) {
-                            ReaderWideSidebar(
-                                readerVm = readerVm,
-                            )
+                        ReaderWideSidebar(readerVm)
+                        VerticalDivider(color = colorScheme.outlineVariant.alpha(0.6f))
+                    }
 
-                            VerticalDivider(color = colors.outlineVariant.alpha(0.6f))
+                    ReaderProvider(palette) {
+                        val colors = colorScheme
+                        val reader = LocalReader.current
+                        val hadithActions = LocalHadithActions.current
 
-                            ReaderLayout(
-                                readerVm = readerVm,
-                                nestedScrollConnection = scrollBehavior.nestedScrollConnection,
-                            )
+                        LaunchedEffect(lifecycleOwner, colors) {
+                            lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                                readerVm.observeChanges(
+                                    uiConfig = ComposeUiConfig(context = context, colors = colors),
+                                    hadithActions = hadithActions,
+                                )
+                            }
                         }
-                    } else {
-                        Box(contentModifier) {
+
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(reader.containerColor),
+                        ) {
                             ReaderLayout(
                                 readerVm = readerVm,
                                 nestedScrollConnection = scrollBehavior.nestedScrollConnection,
@@ -167,26 +153,6 @@ fun ReaderScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun ReaderSystemBars() {
-    val isDark = LocalReaderPalette.current.isDark ?: return
-    val view = LocalView.current
-    val activity = view.context as? Activity ?: return
-
-    DisposableEffect(view, isDark) {
-        val controller = WindowCompat.getInsetsController(activity.window, view)
-        val previousStatusAppearance = controller.isAppearanceLightStatusBars
-        val previousNavigationAppearance = controller.isAppearanceLightNavigationBars
-        controller.isAppearanceLightStatusBars = !isDark
-        controller.isAppearanceLightNavigationBars = !isDark
-
-        onDispose {
-            controller.isAppearanceLightStatusBars = previousStatusAppearance
-            controller.isAppearanceLightNavigationBars = previousNavigationAppearance
         }
     }
 }

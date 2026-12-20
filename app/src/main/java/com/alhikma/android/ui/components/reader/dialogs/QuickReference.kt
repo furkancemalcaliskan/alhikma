@@ -47,10 +47,12 @@ import com.alhikma.android.ui.components.reader.HadithItemView
 import com.alhikma.android.ui.components.reader.LocalHadithActions
 import com.alhikma.android.ui.components.reader.LocalReader
 import com.alhikma.android.ui.components.reader.ReaderProvider
+import com.alhikma.android.ui.components.reader.ReaderSetup
 import com.alhikma.android.ui.models.ReaderLayoutItem
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.utils.extension.bottomBorder
 import com.alhikma.android.ui.utils.keys.Routes
+import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.reader.ReaderChangeManager
 import com.alhikma.android.ui.utils.reader.ReaderItemsBuilder
 import com.alhikma.android.ui.utils.text.ComposeUiConfig
@@ -75,22 +77,24 @@ fun QuickReference(
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ReaderProvider {
-        val reader = LocalReader.current
+    ReaderSetup {
+        ReaderProvider(ReaderPreferences.observeReaderPalette()) {
+            val reader = LocalReader.current
 
-        ModalBottomSheet(
-            onDismissRequest = onClose,
-            sheetState = sheetState,
-            scrimColor = colorScheme.scrim.alpha(0.5f),
-            containerColor = reader.containerColor,
-            contentColor = reader.contentColor,
-            dragHandle = null,
-            contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
-        ) {
-            QuickReferenceContent(
-                data = data,
-                onClose = onClose,
-            )
+            ModalBottomSheet(
+                onDismissRequest = onClose,
+                sheetState = sheetState,
+                scrimColor = colorScheme.scrim.alpha(0.5f),
+                containerColor = reader.containerColor,
+                contentColor = reader.contentColor,
+                dragHandle = null,
+                contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
+            ) {
+                QuickReferenceContent(
+                    data = data,
+                    onClose = onClose,
+                )
+            }
         }
     }
 }
