@@ -17,12 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -30,13 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
-import com.alhikma.android.db.entities.scholars.Scholar
+import com.alhikma.android.db.relations.NarratorDisplay
 import com.alhikma.android.helpers.ScholarsHelper
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.dialogs.BottomSheet
 import com.alhikma.android.ui.safeNavigate
 import com.alhikma.android.ui.theme.alpha
-import com.alhikma.android.ui.utils.app.LocalAppLocale
 import com.alhikma.android.ui.utils.keys.Routes
 import com.alhikma.android.ui.viewModels.NarratorsViewModel
 
@@ -90,15 +87,7 @@ private fun Content(
 
 
 @Composable
-private fun NarratorsList(narrators: List<Scholar>) {
-    val resources = LocalResources.current
-    val appLocale = LocalAppLocale.current
-    val localizedNames = remember(resources, appLocale) {
-        resources.getStringArray(R.array.localized_narrator_names).associateBy(
-            keySelector = { it.substringBefore('|').toInt() },
-            valueTransform = { it.substringAfter('|') },
-        )
-    }
+private fun NarratorsList(narrators: List<NarratorDisplay>) {
     val totalNarrators = narrators.size
 
     LazyColumn(
@@ -115,8 +104,7 @@ private fun NarratorsList(narrators: List<Scholar>) {
             count = narrators.size,
             key = { "${narrators[it].id}_idx_$it" },
         ) { i ->
-            val narrator = narrators[i]
-            NarratorCard(narrator, localizedNames[narrator.id])
+            NarratorCard(narrators[i])
 
             if (i < totalNarrators - 1) {
                 Icon(
@@ -133,10 +121,9 @@ private fun NarratorsList(narrators: List<Scholar>) {
 
 @Composable
 private fun NarratorCard(
-    narrator: Scholar,
-    localizedName: String?,
+    narrator: NarratorDisplay,
 ) {
-    val shortName = localizedName ?: narrator.shortName?.takeUnless { it.isBlank() }
+    val shortName = narrator.displayName?.takeUnless { it.isBlank() }
     val arabicName = narrator.arabic?.takeUnless { it.isBlank() }
     val displayName = listOfNotNull(shortName, arabicName).joinToString("\n")
     val navController = LocalNavHostController.current

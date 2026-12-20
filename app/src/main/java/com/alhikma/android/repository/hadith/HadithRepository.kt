@@ -26,6 +26,7 @@ import com.alhikma.android.db.relations.BookWithTranslation
 import com.alhikma.android.db.relations.ChapterWithTranslation
 import com.alhikma.android.db.relations.CollectionWithTranslation
 import com.alhikma.android.db.relations.HadithWithContents
+import com.alhikma.android.db.relations.NarratorDisplay
 import com.alhikma.android.ui.misc.EmptyPagingSource
 import com.alhikma.android.ui.search.BookSearchQuickResult
 import com.alhikma.android.ui.search.BooksSearchResult
@@ -152,13 +153,16 @@ class HadithRepository(
             .withChapterTranslations(langCode)
     }
 
-    suspend fun getNarratorsOfHadith(hadithId: String): List<Scholar> {
+    suspend fun getNarratorsOfHadith(hadithId: String, languageTag: String): List<NarratorDisplay> {
         val ids = dao.getNarratorIdsForHadith(hadithId)
 
         if (ids.isEmpty()) return emptyList()
 
+        val languageTags = generateSequence(languageTag) { tag ->
+            tag.substringBeforeLast('-', missingDelimiterValue = "").ifEmpty { null }
+        }.toList()
         val byId = scholarsDao
-            .getScholars(ids)
+            .getNarratorDisplays(ids, languageTags)
             .associateBy { it.id }
 
         return ids.mapNotNull { byId[it] }

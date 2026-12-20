@@ -4,11 +4,30 @@ import androidx.paging.PagingSource
 import androidx.room3.Dao
 import androidx.room3.Query
 import com.alhikma.android.db.entities.scholars.Scholar
+import com.alhikma.android.db.relations.NarratorDisplay
 
 @Dao
 interface ScholarsDao {
-    @Query("SELECT * from scholars WHERE id IN (:ids) ORDER BY rank ASC")
-    suspend fun getScholars(ids: List<Int>): List<Scholar>
+    @Query(
+        """
+        SELECT scholar.id, COALESCE(
+            (
+                SELECT name.display_name
+                FROM scholar_names AS name
+                WHERE name.scholar_id = scholar.id AND name.language_tag IN (:languageTags)
+                ORDER BY LENGTH(name.language_tag) DESC
+                LIMIT 1
+            ),
+            scholar.short_name
+        ) AS displayName, scholar.arabic, scholar.rank
+        FROM scholars AS scholar
+        WHERE scholar.id IN (:ids)
+        """,
+    )
+    suspend fun getNarratorDisplays(
+        ids: List<Int>,
+        languageTags: List<String>,
+    ): List<NarratorDisplay>
 
     @Query("SELECT * from scholars WHERE id = :id")
     suspend fun getScholarById(id: Int): Scholar?
