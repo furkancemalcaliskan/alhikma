@@ -21,6 +21,8 @@ class ChapterWithTranslationTest {
         listOf("ar", "en", "bn", "fr", "tr", "ur").forEach { lang ->
             assertNull(chapter.getTitle(lang))
         }
+        assertNull(chapterWithTitles("ar" to "باب ‏)‏ ‏)‏").getTitle("ar"))
+        assertNull(chapterWithTitles("ur" to "یہ ترجمۃ ال سے خالی ہے۔").getTitle("ur"))
         assertNull(chapterWithTitles("en" to "  ").getTitle("en"))
         assertNull(chapterWithTitles().getTitle("en"))
     }

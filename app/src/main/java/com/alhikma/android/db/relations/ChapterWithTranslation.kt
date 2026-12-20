@@ -32,6 +32,7 @@ data class ChapterWithTranslation(
 private val titleMarkup = Regex("<[^>]*>")
 private val titleFormatting = Regex("[\\p{Cf}\\u0640\\u064B-\\u065F\\u0670]")
 private val chapterPlaceholder = Regex(
-    "(?:chapter|chaper|chapitre|bâb|bab|bölüm|باب|الباب|বাব|অধ্যায়)\\s*[:.：-]*",
+    "(?:chapter|chaper|chapitre|bâb|bab|bölüm|باب|الباب|বাব|অধ্যায়|" +
+        "یہ\\s+ترجمۃ\\s+ال(?:باب)?\\s+سے\\s+خالی\\s+ہے)[\\s\\p{P}]*",
     RegexOption.IGNORE_CASE,
 )

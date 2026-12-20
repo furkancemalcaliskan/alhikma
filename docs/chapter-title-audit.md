@@ -54,4 +54,20 @@ The five Bukhari continuation records listed above use editorial untitled-chapte
 | Turkish | 16 | 3831 |
 | Urdu | 10 | 5344 |
 
-The updated packages cover 16 additional chapters across all six languages. Of 13,901 chapters, 7,688 still have a gap in at least one language under the baseline rule and 46 have a gap in all six languages. Package generation verifies that chapter IDs, hadith rows, references, and chapter introductions are preserved. The bundle version is independent of the app's reader language. The app upgrades its bundled Arabic and English titles in place. Downloadable pack versions are Bengali 2, French 2, Turkish 7, and Urdu 2.
+The first update covers 16 additional chapters across all six languages. Of 13,901 chapters, 7,688 had a gap in at least one language under the baseline rule after that update, and 46 had a gap in all six languages. Package generation verifies that chapter IDs, hadith rows, references, and chapter introductions are preserved. The app upgrades its bundled Arabic and English titles in place.
+
+## Second reviewed batch
+
+This batch adds or corrects 122 rows. It includes 26 English translations of existing substantive Arabic titles, 19 Turkish and Urdu translations of existing Arabic titles, 35 verified matches to titles already in the packages, and six labels each for seven sections without a distinct Bukhari heading. An existing localized title is reused across collections only when both the Arabic and English titles match and the available rendered title is unambiguous. Within one book, an identical non-contextual Arabic title is sufficient. Existing titles with hadith or Quran links are excluded from reuse.
+
+| Chapter ID | Al-Bukhari hadith range | Sultaniyya heading evidence |
+| --- | --- | --- |
+| `bukhari_b2_c11` | 18 | [Edition page](https://shamela.ws/book/1681/37) |
+| `bukhari_b2_c39` | 51 | [Edition page](https://shamela.ws/book/1681/97) |
+| `bukhari_b8_c55` | 435–437 | [Edition page](https://shamela.ws/book/1681/733) |
+| `bukhari_b30_c35` | 1945 | [Edition page](https://shamela.ws/book/1681/3101) |
+| `bukhari_b58_c18` | 3181–3183 | [Edition page](https://shamela.ws/book/1681/5019) |
+| `bukhari_b64_c5` | 3954 | [Edition page](https://shamela.ws/book/1681/5957) |
+| `bukhari_b64_c82` | 4421–4423 | [Edition page](https://shamela.ws/book/1681/6461) |
+
+The reader filters the bare Tirmidhi headings containing only the word “chapter” and punctuation. It also filters legacy Urdu rows whose text says the heading is missing. Under the baseline rule, 7,639 chapters still have a gap in at least one language and 39 have a gap in all six languages. The remaining 88 English gaps have no independently verified Arabic heading, including the two Tirmidhi punctuation labels. Downloadable pack versions after this update are Bengali 3, French 3, Turkish 8, and Urdu 3.
