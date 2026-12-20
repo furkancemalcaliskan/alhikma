@@ -48,7 +48,6 @@ fun SearchTextField(
     singleLine: Boolean = true,
     shape: Shape = RoundedCornerShape(12.dp),
     minHeight: Dp = 48.dp,
-    leadingIcon: @Composable (() -> Unit)? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
     onClearClick: (() -> Unit)? = null,
 ) {
@@ -83,11 +82,8 @@ fun SearchTextField(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-
-                if (leadingIcon != null) {
-                    leadingIcon()
-                    Spacer(Modifier.width(8.dp))
-                }
+                SearchFieldIcon()
+                Spacer(Modifier.width(8.dp))
 
                 Box(
                     modifier = Modifier.weight(1f),
@@ -124,5 +120,15 @@ fun SearchTextField(
                 }
             }
         },
+    )
+}
+
+@Composable
+internal fun SearchFieldIcon() {
+    Icon(
+        painter = painterResource(R.drawable.dr_icon_search),
+        contentDescription = null,
+        modifier = Modifier.size(20.dp),
+        tint = colorScheme.onSurface.copy(alpha = 0.5f),
     )
 }

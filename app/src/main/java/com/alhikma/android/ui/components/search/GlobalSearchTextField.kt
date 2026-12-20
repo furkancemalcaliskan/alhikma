@@ -28,6 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
+import com.alhikma.android.ui.components.common.SearchFieldIcon
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.viewModels.SearchViewModel
 
@@ -62,6 +63,7 @@ fun GlobalSearchTextField(vm: SearchViewModel) {
             focusedBorderColor = colorScheme.primary,
             unfocusedBorderColor = colorScheme.outline.alpha(0.3f),
         ),
+        leadingIcon = { SearchFieldIcon() },
         trailingIcon = {
             if (searchQuery.isNotEmpty()) {
                 IconButton(
