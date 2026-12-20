@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">পড়া চালিয়ে যান</string>
+    <string name="my_collections">আমার সংগ্রহ</string>
+    <string name="new_collection">নতুন সংগ্রহ</string>
+    <string name="select_icon">আইকন নির্বাচন করুন</string>
+    <string name="hadith_pins">পিন</string>
+    <string name="new_hadith_pin">নতুন পিন</string>
+    <string name="hadith_pin_title">পিনের নাম</string>
+    <string name="no_hadith_pins">এখনও কোনো পিন নেই।</string>
+    <string name="hadith_pin_unlinked">কোনো হাদিস যুক্ত নেই</string>
+    <string name="hadith_pin_unavailable">হাদিসটি পাওয়া যাচ্ছে না</string>
+    <string name="hadith_pin_save_error">পিনের পরিবর্তন সংরক্ষণ করা যায়নি।</string>
+    <string name="back_to_top">শুরুতে ফিরে যান</string>
+    <plurals name="library_hadith_count">
+        <item quantity="one">%dটি হাদিস</item>
+        <item quantity="other">%dটি হাদিস</item>
+    </plurals>
+</resources>

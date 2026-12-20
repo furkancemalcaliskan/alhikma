@@ -339,6 +339,8 @@ private fun HadithActionBar(
             }
         }
 
+        HadithPinButton(hadithUi.hadithId, tint = txtColor)
+
         if (hadithUi.hasNarratorsChain) {
             SimpleTooltip(
                 text = stringResource(R.string.desc_narrators_chain)

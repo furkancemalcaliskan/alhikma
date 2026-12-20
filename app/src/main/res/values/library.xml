@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">Continue reading</string>
+    <string name="my_collections">My collections</string>
+    <string name="new_collection">New collection</string>
+    <string name="select_icon">Select icon</string>
+    <string name="hadith_pins">Pins</string>
+    <string name="new_hadith_pin">New pin</string>
+    <string name="hadith_pin_title">Pin name</string>
+    <string name="no_hadith_pins">No pins yet.</string>
+    <string name="hadith_pin_unlinked">No hadith assigned</string>
+    <string name="hadith_pin_unavailable">Hadith unavailable</string>
+    <string name="hadith_pin_save_error">Couldn’t save the pin change.</string>
+    <string name="back_to_top">Back to top</string>
+    <plurals name="library_hadith_count">
+        <item quantity="one">%d hadith</item>
+        <item quantity="other">%d hadiths</item>
+    </plurals>
+</resources>

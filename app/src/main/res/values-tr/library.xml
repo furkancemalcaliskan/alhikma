@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">Okumaya devam et</string>
+    <string name="my_collections">Koleksiyonlarım</string>
+    <string name="new_collection">Yeni koleksiyon</string>
+    <string name="select_icon">Simge seç</string>
+    <string name="hadith_pins">Sabitler</string>
+    <string name="new_hadith_pin">Yeni sabit</string>
+    <string name="hadith_pin_title">Sabit adı</string>
+    <string name="no_hadith_pins">Henüz sabit yok.</string>
+    <string name="hadith_pin_unlinked">Hadis bağlanmadı</string>
+    <string name="hadith_pin_unavailable">Hadis bulunamadı</string>
+    <string name="hadith_pin_save_error">Sabit değişikliği kaydedilemedi.</string>
+    <string name="back_to_top">Başa dön</string>
+    <plurals name="library_hadith_count">
+        <item quantity="one">%d hadis</item>
+        <item quantity="other">%d hadis</item>
+    </plurals>
+</resources>

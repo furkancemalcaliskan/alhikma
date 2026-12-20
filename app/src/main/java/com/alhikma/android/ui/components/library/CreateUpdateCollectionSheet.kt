@@ -1,42 +1,29 @@
 package com.alhikma.android.ui.components.library
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.toColorInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.alhikma.android.R
 import com.alhikma.android.db.entities.userdata.v2.UserCollection
@@ -74,9 +61,10 @@ private fun ColumnScope.Content(
     onClose: () -> Unit,
     viewModel: UserDataViewModel = hiltViewModel(),
 ) {
-    var value by remember(collectionToUpdate) { mutableStateOf(collectionToUpdate?.name ?: "") }
-    var description by remember(collectionToUpdate) { mutableStateOf(collectionToUpdate?.description ?: "") }
-    var color by remember { mutableStateOf(collectionToUpdate?.color) }
+    var value by rememberSaveable(collectionToUpdate?.id) { mutableStateOf(collectionToUpdate?.name ?: "") }
+    var description by rememberSaveable(collectionToUpdate?.id) { mutableStateOf(collectionToUpdate?.description ?: "") }
+    var color by rememberSaveable(collectionToUpdate?.id) { mutableStateOf(collectionToUpdate?.color) }
+    var icon by rememberSaveable(collectionToUpdate?.id) { mutableStateOf(collectionToUpdate?.icon) }
 
     val scope = rememberCoroutineScope()
 
@@ -111,15 +99,7 @@ private fun ColumnScope.Content(
             placeholder = stringResource(R.string.collection_description_hint),
         )
 
-        ColorSelector(
-            selectedColor = color,
-            onColorSelected = { selectedColor ->
-                color = selectedColor
-            },
-            onReset = {
-                color = null
-            },
-        )
+        CollectionStylePickers(color, icon, onColorChange = { color = it }, onIconChange = { icon = it })
     }
 
     Row(
@@ -148,18 +128,20 @@ private fun ColumnScope.Content(
                     if (collectionToUpdate != null) {
                         viewModel.repo.updateUserCollection(
                             collectionToUpdate.copy(
-                                name = value,
+                                name = value.trim(),
                                 description = if (description.isBlank()) null else description.trim(),
                                 color = color,
+                                icon = icon,
                                 updatedAt = Date(),
                             )
                         )
                     } else {
                         viewModel.repo.addUserCollection(
                             UserCollection(
-                                name = value,
+                                name = value.trim(),
                                 description = if (description.isBlank()) null else description.trim(),
                                 color = color,
+                                icon = icon,
                             )
                         )
                     }
@@ -170,93 +152,6 @@ private fun ColumnScope.Content(
             enabled = value.isNotBlank(),
         ) {
             Text(stringResource(if (collectionToUpdate != null) R.string.update else R.string.create))
-        }
-    }
-}
-
-val COLOR_PRESETS = listOf(
-    "#000000",
-    "#2D2F3A",
-    "#2F3B3B",
-    "#003F2F",
-    "#3B1C32",
-    "#3D1E6D",
-    "#0f4d8f",
-    "#7a422c",
-    "#5e2e5e",
-    "#75692e",
-    "#6e2b2b",
-)
-
-@Composable
-private fun ColorSelector(
-    selectedColor: String?,
-    onColorSelected: (String) -> Unit,
-    onReset: () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(
-            stringResource(R.string.select_color),
-            style = MaterialTheme.typography.titleMedium,
-            color = colorScheme.primary,
-        )
-
-        LazyVerticalGrid(
-            modifier = Modifier.heightIn(max = 1000.dp),
-            columns = GridCells.Fixed(6),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .padding(4.dp)
-                        .border(1.dp, if (selectedColor == null) colorScheme.primary else Color.Transparent, MaterialTheme.shapes.medium)
-                        .clip(MaterialTheme.shapes.medium)
-                        .clickable {
-                            onReset()
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.circle_minus),
-                        contentDescription = null,
-                    )
-                }
-            }
-
-            items(COLOR_PRESETS.size) { index ->
-                val colorHex = COLOR_PRESETS[index]
-                val color = Color(colorHex.toColorInt())
-
-                Box(
-                    modifier = Modifier
-                        .padding(4.dp)
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .clip(MaterialTheme.shapes.medium)
-                        .clickable {
-                            onColorSelected(colorHex)
-                        }
-                        .background(color),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (selectedColor == colorHex) {
-                        Icon(
-                            painter = painterResource(R.drawable.check),
-                            contentDescription = null,
-                            tint = Color.White,
-                        )
-                    }
-                }
-            }
         }
     }
 }

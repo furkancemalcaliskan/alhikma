@@ -21,6 +21,8 @@ import com.alhikma.android.ui.models.userdata.UserBookmarkNormalized
 import com.alhikma.android.ui.models.userdata.UserCollectionItemNormalized
 import com.alhikma.android.ui.models.userdata.UserDataUserItem
 import com.alhikma.android.ui.utils.StringUtils
+import com.alhikma.android.ui.utils.preferences.HadithPin
+import com.alhikma.android.ui.utils.preferences.HadithPinPreferences
 import com.alhikma.android.ui.utils.preferences.HadithTextOption
 import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.utils.reader.ReaderItemsBuilder
@@ -41,10 +43,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+internal data class LibraryPin(val pin: HadithPin, val hadith: UserDataUserItem?)
+
 internal data class LibraryPreview(
     val readHistory: List<ReadHistoryNormalized>,
     val bookmarks: List<UserBookmarkNormalized>,
     val collections: List<UserCollectionWithCount>,
+    val pins: List<LibraryPin>,
 )
 
 @HiltViewModel
@@ -113,8 +118,14 @@ class UserDataViewModel @Inject constructor(
             }
         }
 
-        combine(recentEntries, repo.dao.observeUserCollectionsWithCounts()) { (history, bookmarks), collections ->
-            LibraryPreview(history, bookmarks, collections)
+        val pins = combine(HadithPinPreferences.pins, language) { pins, langCode ->
+            val ids = pins.mapNotNull { it.hadithId }.distinct()
+            val hadiths = normalizeItems(ids, false, langCode) { index, ui -> ids[index] to ui }.toMap()
+            pins.map { LibraryPin(it, hadiths[it.hadithId]) }
+        }
+
+        combine(recentEntries, repo.dao.observeUserCollectionsWithCounts(), pins) { (history, bookmarks), collections, libraryPins ->
+            LibraryPreview(history, bookmarks, collections, libraryPins)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     }
 
