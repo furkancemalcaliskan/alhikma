@@ -49,6 +49,7 @@ object AppModule {
     @Provides
     @Singleton
     fun provideScholarsDatabase(app: Application): ScholarsDatabase {
+        // This read-only reference database is refreshed from the matching version of the bundled asset.
         return Room
             .databaseBuilder(app, ScholarsDatabase::class.java, "scholars_db")
             .createFromAsset("scholars_info.db")
