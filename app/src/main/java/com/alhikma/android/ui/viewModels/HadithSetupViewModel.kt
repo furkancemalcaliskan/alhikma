@@ -69,8 +69,8 @@ class HadithSetupViewModel @Inject constructor(
 
                 try {
                     if (needsHadithImport) {
-                        if (storedVersion == 1 && currentVersion == 2) {
-                            DatabaseHelper.upgradeFortyHadithCollection(context, database)
+                        if (storedVersion in 1..2 && currentVersion == 3) {
+                            DatabaseHelper.upgradeBundledHadithData(context, database, storedVersion)
                         } else {
                             DatabaseHelper.populateHadithDataFromAssets(
                                 context = context,

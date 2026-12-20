@@ -25,4 +25,33 @@ The Sultaniyya edition groups Al-Bukhari 1–7 under one named chapter in the Bo
 | `bukhari_b1_c5` | 6 | [Sultaniyya, volume 1, p. 8](https://shamela.ws/book/1681/15) |
 | `bukhari_b1_c6` | 7 | [Sultaniyya, volume 1, p. 8 onward](https://shamela.ws/book/1681/16) |
 
-The in-app label for unavailable titles covers missing rows and legacy placeholders. It makes no claim about an edition. The remaining corpus work is to check candidate Arabic headings by chapter and hadith range, document sections without a separate source heading, and add the reviewed localized titles through the existing chapter translation rows.
+## Reviewed additions
+
+Chapter IDs and the first and last hadith texts were matched to the Arabic edition before restoring these headings. The Bukhari reference is the Sultaniyya edition. The Nasa’i reference is Dar al-Risala al-‘Alamiyya, first edition, 1439 AH / 2018 CE. The new translations render the edition heading and retain the existing title in languages that already have one.
+
+| Chapter ID | Hadith range | Languages added | Edition evidence |
+| --- | --- | --- | --- |
+| `bukhari_b7_c1` | 334–335 | ar, en, bn, fr, tr, ur | [Sultaniyya, heading](https://shamela.ws/book/1681/573) |
+| `bukhari_b51_c1` | 2566–2567 | ar, tr, ur | [Sultaniyya, heading](https://shamela.ws/book/1681/4074) |
+| `bukhari_b64_c69` | 4366–4367 | ar, en, bn, fr, tr, ur | [Sultaniyya, heading](https://shamela.ws/book/1681/6395) |
+| `bukhari_b65_c257` | 4781 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7062) |
+| `bukhari_b65_c322` | 4882–4883 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7225) |
+| `bukhari_b65_c356` | 4921 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7297) |
+| `bukhari_b65_c390` | 4959 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7380) |
+| `bukhari_b65_c392` | 4961 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7383) |
+| `bukhari_b65_c400` | 4971 | ar, en, bn, fr, tr | [Sultaniyya, heading](https://shamela.ws/book/1681/7408) |
+| `nasai_b6_c1` | 494 | ar, tr, ur | [Dar al-Risala al-‘Alamiyya, heading](https://shamela.ws/book/1339/440) |
+| `nasai_b19_c1` | 1556 | ar, en, bn, fr, tr, ur | [Dar al-Risala al-‘Alamiyya, heading](https://shamela.ws/book/1339/1239) |
+
+The five Bukhari continuation records listed above use editorial untitled-chapter labels in Arabic, English, Bengali, French, Turkish, and Urdu. The labels preserve the existing sections and identify the absence of a separate source heading. For unverified records the reader displays an unavailable-title label when the selected reading mode has no substantive heading.
+
+| Language | Rows added or corrected | Remaining gaps under the baseline rule |
+| --- | ---: | ---: |
+| Arabic | 16 | 276 |
+| English | 14 | 121 |
+| Bengali | 14 | 2397 |
+| French | 14 | 194 |
+| Turkish | 16 | 3831 |
+| Urdu | 10 | 5344 |
+
+The updated packages cover 16 additional chapters across all six languages. Of 13,901 chapters, 7,688 still have a gap in at least one language under the baseline rule and 46 have a gap in all six languages. Package generation verifies that chapter IDs, hadith rows, references, and chapter introductions are preserved. The bundle version is independent of the app's reader language. The app upgrades its bundled Arabic and English titles in place. Downloadable pack versions are Bengali 2, French 2, Turkish 7, and Urdu 2.

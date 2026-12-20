@@ -27,6 +27,18 @@ private const val BATCH_CONTENT = 50
 
 private fun String?.nullIfBlank(): String? = this?.takeIf { it.isNotBlank() }
 
+internal fun CorpusBundle.toChapterTranslationEntities(): List<ChapterTranslationEntity> {
+    check(schemaVersion == EXPECTED_CORPUS_SCHEMA_VERSION) { "Unsupported bundled corpus schema: $schemaVersion" }
+    return chapterTranslationsList.map { row ->
+        ChapterTranslationEntity(
+            chapterId = row.chapterId,
+            lang = row.lang,
+            title = row.title.ifBlank { " " },
+            intro = row.intro.nullIfBlank(),
+        )
+    }
+}
+
 /**
  * Pre-mapped Room rows for one [CorpusBundle]. Built **outside** a DB transaction so the write
  * transaction only runs inserts.
@@ -175,17 +187,7 @@ fun CorpusBundle.toImportPayloadOrNull(): CorpusImportPayload? {
         )
     }
 
-    val chapterTranslations = ArrayList<ChapterTranslationEntity>(chapterTranslationsList.size)
-    for (row in chapterTranslationsList) {
-        chapterTranslations.add(
-            ChapterTranslationEntity(
-                chapterId = row.chapterId,
-                lang = row.lang,
-                title = row.title.ifBlank { " " },
-                intro = row.intro.nullIfBlank(),
-            )
-        )
-    }
+    val chapterTranslations = toChapterTranslationEntities()
 
     val hadithContents = ArrayList<HadithContentEntity>(hadithContentsList.size)
     for (row in hadithContentsList) {

@@ -37,23 +37,34 @@ private fun parseCorpusAsset(bytes: ByteArray): CorpusBundle =
     }
 
 object DatabaseHelper {
-    suspend fun upgradeFortyHadithCollection(context: Context, database: HadithDatabase) =
-        withContext(Dispatchers.IO) {
-            val collectionId = HadithHelper.FORTY_COLLECTION_ID
-            val (_, rawBytes) = checkNotNull(
-                context.assets.readCorpusAssetBytes("prebuilt-hadiths/$collectionId/corpus")
-            ) { "Bundled Forty Hadith collection is missing" }
-            val payload = requireNotNull(parseCorpusAsset(rawBytes).toImportPayloadOrNull())
-
-            database.withWriteTransaction {
-                database.importDao.deleteCollectionData(
-                    collectionId,
-                    keepBookId = HadithHelper.NAWAWI_FORTY_BOOK_ID,
-                )
+    suspend fun upgradeBundledHadithData(
+        context: Context,
+        database: HadithDatabase,
+        previousVersion: Int,
+    ) = withContext(Dispatchers.IO) {
+        val assets = context.applicationContext.assets
+        database.withWriteTransaction {
+            if (previousVersion == 1) {
+                val collectionId = HadithHelper.FORTY_COLLECTION_ID
+                val payload = requireNotNull(assets.readBundledCorpus(collectionId).toImportPayloadOrNull())
+                database.importDao.deleteCollectionData(collectionId, keepBookId = HadithHelper.NAWAWI_FORTY_BOOK_ID)
                 database.importDao.insertCollectionTranslations(payload.collectionTranslations)
             }
-            AppPreferences.setAssetHadithsImportedVersion(HadithHelper.PREBUILT_HADITHS_VERSION)
+
+            for (collectionId in HadithHelper.INCLUDED_COLLECTIONS) {
+                val titles = assets.readBundledCorpus(collectionId).toChapterTranslationEntities()
+                database.importDao.insertChapterTranslations(titles.filter { it.lang == "ar" || it.lang == "en" })
+            }
         }
+        AppPreferences.setAssetHadithsImportedVersion(HadithHelper.PREBUILT_HADITHS_VERSION)
+    }
+
+    private fun AssetManager.readBundledCorpus(collectionId: String): CorpusBundle {
+        val (_, rawBytes) = checkNotNull(readCorpusAssetBytes("prebuilt-hadiths/$collectionId/corpus")) {
+            "Bundled hadith collection is missing: $collectionId"
+        }
+        return parseCorpusAsset(rawBytes)
+    }
 
     suspend fun populateHadithDataFromAssets(
         context: Context,
