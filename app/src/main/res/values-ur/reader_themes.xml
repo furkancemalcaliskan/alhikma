@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_theme">مطالعے کی تھیم</string>
+    <string name="reader_palette_default">پہلے سے طے شدہ تھیم</string>
+    <string name="reader_palette_soft_light">نرم روشنی</string>
+    <string name="reader_palette_pure_light">خالص سفید</string>
+    <string name="reader_palette_sepia">سیپیا</string>
+    <string name="reader_palette_sage_green">سیج سبز</string>
+    <string name="reader_palette_dark">گہرا</string>
+    <string name="reader_palette_galaxy">کہکشاں</string>
+    <string name="reader_palette_sunset">غروب آفتاب</string>
+    <string name="reader_palette_amber_night">کہربائی رات</string>
+    <string name="reader_palette_reverse_sepia">الٹا سیپیا</string>
+    <string name="reader_palette_amoled_black">AMOLED سیاہ</string>
+</resources>

@@ -1,12 +1,13 @@
 package com.alhikma.android.ui.screens.settings
 
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,21 +19,24 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alhikma.android.R
 import com.alhikma.android.ui.components.common.AppBar
+import com.alhikma.android.ui.components.common.SearchTextField
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.utils.app.LocalAppLocale
 import com.alhikma.android.ui.utils.app.NumeralSystem
@@ -63,12 +67,12 @@ fun availableAppLocales(): Set<Pair<String, String>> {
 }
 
 @Composable
-fun SettingsLanguageScreen() {
+fun SettingsLanguageScreen(embedded: Boolean = false) {
     val context = LocalContext.current
     val platformLocale = LocalAppLocale.current.platformLocale
     val availableLocales = availableAppLocales()
 
-    val languages = remember(platformLocale) {
+    val languages = remember(platformLocale, availableLocales) {
         availableLocales.map { (rawLanguageTag, nativeName) ->
             val locale = if (rawLanguageTag == SPAppConfigs.LOCALE_DEFAULT) {
                 null
@@ -92,26 +96,13 @@ fun SettingsLanguageScreen() {
 
     val selectedTag = LocalAppLocale.current.rawLanguageTag
 
-    var searchQuery by remember { mutableStateOf("") }
-
-    val filteredLanguages by remember(searchQuery, languages) {
-        derivedStateOf {
-            if (searchQuery.isBlank()) {
-                languages
-            } else {
-                val query = searchQuery
-                    .trim()
-                    .lowercase()
-                languages.filter {
-                    it.localizedName
-                        .lowercase()
-                        .contains(query) || it.nativeName
-                        .lowercase()
-                        .contains(query) || it.rawLanguageTag
-                        .lowercase()
-                        .contains(query)
-                }
-            }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    val filteredLanguages = remember(searchQuery, languages) {
+        val query = searchQuery.trim()
+        languages.filter {
+            it.localizedName.contains(query, ignoreCase = true) ||
+                it.nativeName.contains(query, ignoreCase = true) ||
+                it.rawLanguageTag.contains(query, ignoreCase = true)
         }
     }
 
@@ -120,41 +111,28 @@ fun SettingsLanguageScreen() {
     }
 
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colorScheme.background),
-        topBar = {
-            AppBar(
-                stringResource(R.string.app_langauge),
-                searchQuery = searchQuery,
-                onSearchQueryChange = { searchQuery = it },
-            )
-        },
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
+        topBar = { if (!embedded) AppBar(title = stringResource(R.string.app_langauge)) },
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            contentPadding = PaddingValues(
-                top = 16.dp, bottom = 96.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+        Column(
+            modifier = Modifier.fillMaxSize().padding(paddingValues),
         ) {
-            if (filteredLanguages.isNotEmpty()) {
-                items(
-                    filteredLanguages,
-                    key = { it.rawLanguageTag },
-                ) { model ->
-                    val isSelected = model.rawLanguageTag == selectedTag
-                    Column(Modifier.fillMaxWidth()) {
-                        LanguageItem(
-                            language = model,
-                            isSelected = isSelected,
-                            onSelect = {
-                                save(model.rawLanguageTag)
-                            },
-                        )
-                    }
+            SearchTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            LazyColumn(
+                modifier = Modifier.weight(1f).selectableGroup(),
+                contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                items(filteredLanguages, key = { it.rawLanguageTag }) { model ->
+                    LanguageItem(
+                        language = model,
+                        isSelected = model.rawLanguageTag == selectedTag,
+                        onSelect = { save(model.rawLanguageTag) },
+                    )
                 }
             }
         }
@@ -170,15 +148,13 @@ private fun LanguageItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
-                onClick = onSelect
-            )
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .padding(horizontal = 24.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         RadioButton(
-            selected = isSelected, onClick = onSelect, colors = RadioButtonDefaults.colors(
+            selected = isSelected, onClick = null, colors = RadioButtonDefaults.colors(
                 selectedColor = colorScheme.primary, unselectedColor = colorScheme.onSurfaceVariant.alpha(0.4f)
             ), modifier = Modifier.size(20.dp)
         )
@@ -201,4 +177,3 @@ private fun LanguageItem(
         }
     }
 }
-

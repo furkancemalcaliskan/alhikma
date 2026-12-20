@@ -1,11 +1,13 @@
 package com.alhikma.android.ui.components.reader
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -28,6 +30,8 @@ import com.alhikma.android.R
 import com.alhikma.android.ui.components.dialogs.SimpleTooltip
 import com.alhikma.android.ui.components.library.CollectionStyleBadge
 import com.alhikma.android.ui.components.library.HadithPinEditor
+import com.alhikma.android.ui.components.library.collectionColor
+import com.alhikma.android.ui.components.library.collectionIcon
 import com.alhikma.android.ui.components.library.persistHadithPinChange
 import com.alhikma.android.ui.utils.preferences.HadithPin
 import com.alhikma.android.ui.utils.preferences.HadithPinPreferences
@@ -36,7 +40,7 @@ import kotlinx.coroutines.launch
 internal val LocalHadithPins = compositionLocalOf { emptyList<HadithPin>() }
 
 @Composable
-internal fun HadithPinButton(hadithId: String, tint: Color) {
+internal fun HadithPinButton(hadithId: String, containerColor: Color, contentColor: Color) {
     val pins = LocalHadithPins.current
     val currentPin = pins.firstOrNull { it.hadithId == hadithId }
     val label = currentPin?.title ?: stringResource(R.string.hadith_pins)
@@ -50,19 +54,16 @@ internal fun HadithPinButton(hadithId: String, tint: Color) {
             IconButton(
                 onClick = { menuOpen = true },
                 modifier = Modifier.size(32.dp).semantics { contentDescription = label },
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = currentPin?.let { collectionColor(it.color) } ?: containerColor,
+                    contentColor = if (currentPin == null) contentColor else Color.White,
+                ),
             ) {
-                if (currentPin == null) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_hadith_pin),
-                        contentDescription = null,
-                        tint = tint,
-                        modifier = Modifier.size(20.dp),
-                    )
-                } else {
-                    CollectionStyleBadge(
-                        currentPin.color, currentPin.icon, R.drawable.ic_hadith_pin, size = 24.dp,
-                    )
-                }
+                Icon(
+                    painter = painterResource(currentPin?.icon?.let(::collectionIcon) ?: R.drawable.ic_hadith_pin),
+                    contentDescription = null,
+                    modifier = Modifier.padding(6.dp),
+                )
             }
         }
 

@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -16,6 +19,7 @@ import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +54,7 @@ import com.alhikma.android.ui.components.common.IconButton as AppIconButton
 @Composable
 fun SettingsTranslationsScreen(
     downloadVm: TranslationDownloadViewModel = hiltViewModel(),
+    embedded: Boolean = false,
 ) {
     val uiState by downloadVm.uiState.collectAsStateWithLifecycle()
     var deleteDialogData by remember { mutableStateOf<TranslationUiModel?>(null) }
@@ -60,16 +65,14 @@ fun SettingsTranslationsScreen(
     }
 
     Scaffold(
-        topBar = {
-            AppBar(
-                title = stringResource(R.string.selectTranslation)
-            )
-        },
-    ) {
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
+        topBar = { if (!embedded) AppBar(title = stringResource(R.string.selectTranslation)) },
+    ) { padding ->
         Column(
             modifier = Modifier
-                .padding(it)
-                .padding(top = 16.dp, bottom = 64.dp),
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(top = 16.dp, bottom = 24.dp),
         ) {
             uiState.rows.forEach { row ->
                 val status = downloadStates[row.id] ?: ResourceDownloadStatus.Idle

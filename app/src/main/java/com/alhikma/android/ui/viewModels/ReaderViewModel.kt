@@ -159,7 +159,9 @@ class ReaderViewModel @Inject constructor(
             if (bookId == null) return@collectLatest
 
             val currentData = _preparedData.value
-            if (currentData != null && currentData.bookId == bookId && lastBuiltChangeConfig == config) {
+            if (currentData?.bookId == bookId && lastBuiltChangeConfig == config &&
+                activeBuildParams?.uiConfig == uiConfig
+            ) {
                 return@collectLatest
             }
 

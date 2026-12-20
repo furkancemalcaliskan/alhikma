@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alhikma.android.R
+import com.alhikma.android.ui.theme.ReaderPalette
 import com.alhikma.android.ui.utils.reader.TranslationUtils.DEFAULT_TRANSLATION
 import com.alhikma.android.ui.utils.shared_preference.DataStoreManager
 import com.alhikma.android.ui.utils.shared_preference.PrefKey
@@ -36,6 +37,15 @@ enum class HadithTextOption(val value: String) {
 
 
 object ReaderPreferences {
+    private val readerPaletteKey = PrefKey(stringPreferencesKey("reader_palette"), ReaderPalette.AppDefault.id)
+
+    @Composable
+    fun observeReaderPalette(): ReaderPalette = ReaderPalette.fromId(DataStoreManager.observe(readerPaletteKey))
+
+    suspend fun setReaderPalette(palette: ReaderPalette) {
+        DataStoreManager.write(readerPaletteKey, palette.id)
+    }
+
     val KEY_HADITH_LAYOUT = PrefKey(stringPreferencesKey("hadith_layout"), HadithLayout.VERTICAL.value)
     val KEY_HADITH_TEXT_OPTION = PrefKey(stringPreferencesKey("hadith_text_option"), HadithTextOption.BOTH.value)
     val KEY_TEXT_SIZE_PER_ARABIC = PrefKey(intPreferencesKey("text_size_arabic"), 100)

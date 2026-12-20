@@ -22,9 +22,8 @@ class OnboardingActivity : BaseActivity() {
         }
     }
 
-    private fun complete(pendingTranslation: String?) {
+    private fun complete() {
         SPAppActions.setRequireOnboarding(this, false)
-        SPAppActions.setPendingHadithTranslation(this, pendingTranslation)
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
