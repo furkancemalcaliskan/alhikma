@@ -199,6 +199,7 @@
     <string name="noInternetConnection">İnternet bağlantısı yok.</string>
     <string name="selectABook">Önce bir kitap seçin.</string>
     <string name="chapter">Bâb</string>
+    <string name="chapter_title_unavailable">Bâb başlığı mevcut değil</string>
     <string name="workInProgress">Çalışma sürüyor</string>
     <string name="selectTranslation">Çeviri seç</string>
     <string name="info">Bilgi</string>

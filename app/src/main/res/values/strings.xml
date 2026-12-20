@@ -237,6 +237,7 @@
     <string name="noInternetConnection">No internet connection</string>
     <string name="selectABook">Select a book first.</string>
     <string name="chapter">Chapter</string>
+    <string name="chapter_title_unavailable">Chapter title unavailable</string>
     <string name="workInProgress">Work in progress</string>
     <string name="selectTranslation">Select translation</string>
     <string name="info">Info</string>

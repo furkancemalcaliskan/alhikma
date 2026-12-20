@@ -270,6 +270,7 @@
     <string name="selectABook">আগে একটি কিতাব বেছে নিন।</string>
 
     <string name="chapter">বাব</string>
+    <string name="chapter_title_unavailable">বাবের শিরোনাম পাওয়া যায়নি</string>
 
     <string name="workInProgress">কাজ চলছে</string>
 

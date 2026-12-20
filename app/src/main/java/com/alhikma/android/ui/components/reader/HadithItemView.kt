@@ -206,6 +206,8 @@ private fun ChapterInfo(chapterUi: HadithChapterUi) {
     var expanded by remember { mutableStateOf(false) }
 
     val hasIntro = chapterUi.intros.isNotEmpty()
+    val hasTitle = chapterUi.titles.isNotEmpty()
+    val hasDetails = hasIntro || hasTitle
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         label = "chapter_chevron",
@@ -220,7 +222,7 @@ private fun ChapterInfo(chapterUi: HadithChapterUi) {
             .padding(horizontal = 8.dp)
             .clip(MaterialTheme.shapes.medium)
             .background(containerColor)
-            .clickable { expanded = !expanded },
+            .then(if (hasDetails) Modifier.clickable { expanded = !expanded } else Modifier),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(
@@ -231,23 +233,25 @@ private fun ChapterInfo(chapterUi: HadithChapterUi) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = stringResource(R.string.chapter),
+                text = stringResource(if (hasTitle) R.string.chapter else R.string.chapter_title_unavailable),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = contentColor,
             )
 
-            Spacer(Modifier.weight(1f))
+            if (hasDetails) {
+                Spacer(Modifier.weight(1f))
 
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_down),
-                contentDescription = stringResource(R.string.show_chapter),
-                modifier = Modifier
-                    .size(18.dp)
-                    .rotate(chevronRotation)
-                    .alpha(0.7f),
-                tint = contentColor,
-            )
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_down),
+                    contentDescription = stringResource(R.string.show_chapter),
+                    modifier = Modifier
+                        .size(18.dp)
+                        .rotate(chevronRotation)
+                        .alpha(0.7f),
+                    tint = contentColor,
+                )
+            }
         }
 
 
@@ -262,22 +266,26 @@ private fun ChapterInfo(chapterUi: HadithChapterUi) {
                         color = colorScheme.outline.alpha(0.3f),
                     )
 
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        chapterUi.titles.forEach { text ->
-                            Text(
-                                modifier = Modifier.fillMaxWidth(),
-                                text = text,
-                                textAlign = TextAlign.Center,
-                                color = contentColor,
-                            )
+                    if (hasTitle) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            chapterUi.titles.forEach { text ->
+                                Text(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    text = text,
+                                    textAlign = TextAlign.Center,
+                                    color = contentColor,
+                                )
+                            }
                         }
                     }
 
                     if (hasIntro) {
-                        HorizontalDivider(color = colorScheme.outline.alpha(0.3f))
+                        if (hasTitle) {
+                            HorizontalDivider(color = colorScheme.outline.alpha(0.3f))
+                        }
 
                         Column(
                             modifier = Modifier.padding(16.dp),
