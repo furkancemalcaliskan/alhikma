@@ -114,6 +114,12 @@ interface HadithDao {
         langCodes: List<String>,
     ): List<HadithContentEntity>
 
+    @Query("SELECT * FROM hadith_contents WHERE hadith_id = :hadithId AND lang IN (:langCodes)")
+    fun observeHadithContents(
+        hadithId: String,
+        langCodes: List<String>,
+    ): Flow<List<HadithContentEntity>>
+
     @Query("SELECT * FROM hadith_grades WHERE hadith_id IN (:hadithIds) AND lang IN (:langCodes)")
     suspend fun getHadithGrades(
         hadithIds: List<String>,

@@ -120,6 +120,7 @@
     <string name="change_to_vertical_layout">Passer en affichage vertical</string>
 
     <string name="text_sizes">Tailles du texte</string>
+    <string name="text_size_summary">Arabe : %1$s, traduction : %2$s</string>
     <string name="arabic_text_size">Taille du texte arabe</string>
     <string name="translation_text_size">Taille de la traduction</string>
 
