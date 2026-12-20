@@ -52,9 +52,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
 import com.alhikma.android.db.relations.BookWithTranslation
+import com.alhikma.android.helpers.HadithHelper
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.dialogs.SimpleTooltip
 import com.alhikma.android.ui.components.hadith.CollectionIcon
+import com.alhikma.android.ui.components.reader.dialogs.AboutCollectionSheet
 import com.alhikma.android.ui.components.reader.dialogs.BookInfoSheet
 import com.alhikma.android.ui.models.ReaderLayoutItem
 import com.alhikma.android.ui.theme.alpha
@@ -211,6 +213,10 @@ fun ReaderAppBar(
                     }
                 },
                 actions = {
+                    if (currentBook?.book?.collectionId == HadithHelper.FORTY_COLLECTION_ID) {
+                        AboutCollectionSheet(HadithHelper.FORTY_COLLECTION_ID, iconOnly = true)
+                    }
+
                     LayoutChangerButton()
 
                     SimpleTooltip(text = stringResource(R.string.settings)) {

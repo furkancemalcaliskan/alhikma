@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.alhikma.android.R
 import com.alhikma.android.db.relations.BookWithTranslation
-import com.alhikma.android.db.relations.CollectionWithTranslation
 import com.alhikma.android.ui.LocalNavHostController
 import com.alhikma.android.ui.components.common.ArtworkTopAppBar
 import com.alhikma.android.ui.components.common.SearchTextField
@@ -111,7 +110,7 @@ fun BooksIndexScreen(collectionId: String) {
             modifier = Modifier
                 .padding(paddingValues)
                 .consumeWindowInsets(paddingValues),
-            collection = collection,
+            collectionId = collectionId,
             books = vm.books,
             translationLangCode = translationLangCode,
             searchQuery = searchQuery,
@@ -124,7 +123,7 @@ fun BooksIndexScreen(collectionId: String) {
 @Composable
 private fun BooksGrid(
     modifier: Modifier,
-    collection: CollectionWithTranslation?,
+    collectionId: String,
     books: List<BookWithTranslation>,
     translationLangCode: String,
     searchQuery: String,
@@ -179,9 +178,7 @@ private fun BooksGrid(
                         textAlign = TextAlign.Center,
                     )
 
-                    if (collection != null) {
-                        AboutCollectionSheet(collection)
-                    }
+                    AboutCollectionSheet(collectionId)
                 }
             }
 
