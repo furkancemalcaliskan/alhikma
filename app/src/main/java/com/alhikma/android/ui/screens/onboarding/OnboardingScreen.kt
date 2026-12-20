@@ -41,7 +41,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -55,9 +54,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
 import com.alhikma.android.ui.theme.alpha
-import com.alhikma.android.ui.utils.reader.TranslationUtils
+import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -70,7 +71,8 @@ private val onboardingIcons = listOf(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingScreen(
-    onComplete: (pendingTranslation: String?) -> Unit,
+    onComplete: () -> Unit,
+    setupVm: HadithSetupViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
@@ -90,8 +92,11 @@ fun OnboardingScreen(
         pageCount = { pageCount },
     )
 
-    var selectedTranslation by rememberSaveable {
-        mutableStateOf(TranslationUtils.DEFAULT_TRANSLATION.langCode)
+    val isCorpusReady by setupVm.isReady.collectAsStateWithLifecycle()
+    val setupOverlay by setupVm.setupOverlay.collectAsStateWithLifecycle()
+
+    LaunchedEffect(setupVm) {
+        setupVm.initializeHadiths(context)
     }
 
     LaunchedEffect(pagerState) {
@@ -131,7 +136,7 @@ fun OnboardingScreen(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(
-                        onClick = { onComplete(null) },
+                        onClick = onComplete,
                         shape = RoundedCornerShape(12.dp),
                     ) {
                         Text(
@@ -208,10 +213,7 @@ fun OnboardingScreen(
                     when (pageIndex) {
                         0 -> OnboardingLanguagePage()
                         1 -> OnboardingThemePage()
-                        2 -> OnboardingTranslationsPage(
-                            selectedId = selectedTranslation,
-                            onSelected = { selectedTranslation = it },
-                        )
+                        2 -> OnboardingTranslationsPage(isCorpusReady, setupOverlay)
                     }
                 }
             }
@@ -282,7 +284,7 @@ fun OnboardingScreen(
                     Button(
                         onClick = {
                             if (pagerState.currentPage == lastPage) {
-                                onComplete(selectedTranslation)
+                                onComplete()
                             } else {
                                 scope.launch {
                                     pagerState.animateScrollToPage(pagerState.currentPage + 1)

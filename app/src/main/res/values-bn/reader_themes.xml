@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_theme">পাঠকের থিম</string>
+    <string name="reader_palette_default">ডিফল্ট থিম</string>
+    <string name="reader_palette_soft_light">কোমল আলো</string>
+    <string name="reader_palette_pure_light">বিশুদ্ধ সাদা</string>
+    <string name="reader_palette_sepia">সেপিয়া</string>
+    <string name="reader_palette_sage_green">সেজ সবুজ</string>
+    <string name="reader_palette_dark">গাঢ়</string>
+    <string name="reader_palette_galaxy">ছায়াপথ</string>
+    <string name="reader_palette_sunset">সূর্যাস্ত</string>
+    <string name="reader_palette_amber_night">অ্যাম্বার রাত</string>
+    <string name="reader_palette_reverse_sepia">বিপরীত সেপিয়া</string>
+    <string name="reader_palette_amoled_black">AMOLED কালো</string>
+</resources>

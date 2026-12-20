@@ -1,5 +1,6 @@
 package com.alhikma.android.ui.screens
 
+import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,13 +24,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -43,6 +45,7 @@ import com.alhikma.android.ui.components.reader.ReaderLayout
 import com.alhikma.android.ui.components.reader.ReaderNavigator
 import com.alhikma.android.ui.components.reader.ReaderProvider
 import com.alhikma.android.ui.components.reader.rememberAppBarDimensions
+import com.alhikma.android.ui.theme.LocalReaderPalette
 import com.alhikma.android.ui.theme.alpha
 import com.alhikma.android.ui.utils.text.ComposeUiConfig
 import com.alhikma.android.ui.viewModels.ReaderViewModel
@@ -64,7 +67,6 @@ fun ReaderScreen(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val colors by rememberUpdatedState(colorScheme)
 
     val showTwoPane = currentWindowAdaptiveInfo().windowSizeClass.isAtLeastBreakpoint(
         WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND,
@@ -90,9 +92,11 @@ fun ReaderScreen(
     }
 
     ReaderProvider {
+        ReaderSystemBars()
         CompositionLocalProvider(
             LocalReaderScaffoldController provides ReaderScaffoldController()
         ) {
+            val colors = colorScheme
             val reader = LocalReader.current
             val hadithActions = LocalHadithActions.current
 
@@ -163,6 +167,26 @@ fun ReaderScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ReaderSystemBars() {
+    val isDark = LocalReaderPalette.current.isDark ?: return
+    val view = LocalView.current
+    val activity = view.context as? Activity ?: return
+
+    DisposableEffect(view, isDark) {
+        val controller = WindowCompat.getInsetsController(activity.window, view)
+        val previousStatusAppearance = controller.isAppearanceLightStatusBars
+        val previousNavigationAppearance = controller.isAppearanceLightNavigationBars
+        controller.isAppearanceLightStatusBars = !isDark
+        controller.isAppearanceLightNavigationBars = !isDark
+
+        onDispose {
+            controller.isAppearanceLightStatusBars = previousStatusAppearance
+            controller.isAppearanceLightNavigationBars = previousNavigationAppearance
         }
     }
 }

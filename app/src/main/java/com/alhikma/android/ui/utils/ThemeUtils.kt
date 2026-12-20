@@ -15,6 +15,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alhikma.android.R
 import com.alhikma.android.ui.models.theme.ThemeItem
+import com.alhikma.android.ui.theme.LocalReaderPalette
 import com.alhikma.android.ui.theme.colors.ThemeDefaultColors
 import com.alhikma.android.ui.theme.colors.ThemeGreenColors
 import com.alhikma.android.ui.theme.colors.ThemeMonoColors
@@ -103,6 +104,7 @@ object ThemeUtils {
 
     @Composable
     fun observeDarkTheme(): Boolean {
+        LocalReaderPalette.current.isDark?.let { return it }
         val themeMode = observeThemeMode()
 
         return when (themeMode) {

@@ -35,14 +35,18 @@ class HadithSetupViewModel @Inject constructor(
     private val legacyUserDatabase: UserDatabaseLegacy,
     private val userDatabaseV2: UserDatabase,
 ) : ViewModel() {
+    private companion object {
+        val initMutex = Mutex()
+    }
+
     private val _isSetUp = MutableStateFlow(false)
+    val isReady = _isSetUp.asStateFlow()
     private val _isSettingUp = MutableStateFlow(false)
     val isSettingUp = _isSettingUp.asStateFlow()
 
     private val _setupOverlay = MutableStateFlow<SetupOverlayState?>(null)
     val setupOverlay = _setupOverlay.asStateFlow()
 
-    private val initMutex = Mutex()
     private var pendingTranslationApplied = false
 
     suspend fun initializeHadiths(context: Context) {

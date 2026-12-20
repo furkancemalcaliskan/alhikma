@@ -27,8 +27,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
 import com.alhikma.android.ui.components.common.Loader
+import com.alhikma.android.ui.theme.ReaderContentTheme
 import com.alhikma.android.ui.utils.ThemeUtils
 import com.alhikma.android.ui.utils.app.LocalAppLocale
+import com.alhikma.android.ui.utils.preferences.ReaderPreferences
 import com.alhikma.android.ui.viewModels.HadithSetupViewModel
 import com.alhikma.android.ui.viewModels.SetupOverlayState
 
@@ -48,7 +50,7 @@ fun ReaderProvider(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val isDark = ThemeUtils.observeDarkTheme()
+    val palette = ReaderPreferences.observeReaderPalette()
     val isSettingUp by setupVm.isSettingUp.collectAsStateWithLifecycle()
     val setupOverlay by setupVm.setupOverlay.collectAsStateWithLifecycle()
 
@@ -61,19 +63,17 @@ fun ReaderProvider(
         return
     }
 
-    CompositionLocalProvider(
-        LocalReader provides ReaderData(
-            containerColor = if (isDark) colorScheme.background
-            else colorScheme.surface,
-            contentColor = if (isDark) colorScheme.onBackground
-            else colorScheme.onSurface,
-        )
-    ) {
-        ActionsProvider {
-            content()
+    ReaderContentTheme(palette) {
+        CompositionLocalProvider(LocalReader provides readerSurfaceColors()) {
+            ActionsProvider(content = content)
         }
     }
 }
+
+@Composable
+internal fun readerSurfaceColors(): ReaderData =
+    if (ThemeUtils.observeDarkTheme()) ReaderData(colorScheme.background, colorScheme.onBackground)
+    else ReaderData(colorScheme.surface, colorScheme.onSurface)
 
 @Composable
 fun SettingUpOverlay(state: SetupOverlayState? = null) {

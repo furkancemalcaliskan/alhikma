@@ -21,8 +21,10 @@ object TranslationDownloadManager {
     private const val ITEM_TAG_PREFIX = "DownloadTranslation:"
 
     private val downloadStates = MutableLiveData<Map<String, WorkInfo>>(emptyMap())
+    private var initialized = false
 
     fun initialize(context: Context) {
+        if (initialized) return
         WorkManager
             .getInstance(context)
             .getWorkInfosByTagLiveData(TAG)
@@ -36,6 +38,7 @@ object TranslationDownloadManager {
                 }
                 downloadStates.postValue(map)
             }
+        initialized = true
     }
 
     fun startDownload(context: Context, translationId: String): UUID {
