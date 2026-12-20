@@ -22,6 +22,8 @@ data class UserCollection(
     val description: String? = null,
     @ColumnInfo(name = "color")
     val color: String? = null,
+    @ColumnInfo(name = "icon")
+    val icon: String? = null,
     @ColumnInfo(name = "created_at")
     val createdAt: Date = Date(),
     @ColumnInfo(name = "updated_at")

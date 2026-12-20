@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">متابعة القراءة</string>
+    <string name="my_collections">مجموعاتي</string>
+    <string name="new_collection">مجموعة جديدة</string>
+    <string name="select_icon">اختر رمزًا</string>
+    <string name="hadith_pins">المثبّتات</string>
+    <string name="new_hadith_pin">مثبّت جديد</string>
+    <string name="hadith_pin_title">اسم المثبّت</string>
+    <string name="no_hadith_pins">لا توجد مثبّتات بعد.</string>
+    <string name="hadith_pin_unlinked">لم يُربط بحديث</string>
+    <string name="hadith_pin_unavailable">الحديث غير متاح</string>
+    <string name="hadith_pin_save_error">تعذّر حفظ التغيير على المثبّت.</string>
+    <string name="back_to_top">العودة إلى الأعلى</string>
+    <plurals name="library_hadith_count">
+        <item quantity="zero">لا أحاديث</item>
+        <item quantity="one">حديث واحد</item>
+        <item quantity="two">حديثان</item>
+        <item quantity="few">%d أحاديث</item>
+        <item quantity="many">%d حديثًا</item>
+        <item quantity="other">%d حديث</item>
+    </plurals>
+</resources>

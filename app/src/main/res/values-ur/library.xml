@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">پڑھنا جاری رکھیں</string>
+    <string name="my_collections">میرے مجموعے</string>
+    <string name="new_collection">نیا مجموعہ</string>
+    <string name="select_icon">آئیکن منتخب کریں</string>
+    <string name="hadith_pins">پن</string>
+    <string name="new_hadith_pin">نیا پن</string>
+    <string name="hadith_pin_title">پن کا نام</string>
+    <string name="no_hadith_pins">ابھی کوئی پن نہیں۔</string>
+    <string name="hadith_pin_unlinked">کوئی حدیث منسلک نہیں</string>
+    <string name="hadith_pin_unavailable">حدیث دستیاب نہیں</string>
+    <string name="hadith_pin_save_error">پن کی تبدیلی محفوظ نہیں ہو سکی۔</string>
+    <string name="back_to_top">شروع پر واپس جائیں</string>
+    <plurals name="library_hadith_count">
+        <item quantity="one">%d حدیث</item>
+        <item quantity="other">%d احادیث</item>
+    </plurals>
+</resources>

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alhikma.android.R
 import com.alhikma.android.helpers.HadithGradeText
 import com.alhikma.android.ui.components.dialogs.BottomSheet
@@ -30,6 +31,7 @@ import com.alhikma.android.ui.components.reader.dialogs.QuickReference
 import com.alhikma.android.ui.components.reader.dialogs.QuickReferenceData
 import com.alhikma.android.ui.helpers.NavigationHelper
 import com.alhikma.android.ui.models.QuranReference
+import com.alhikma.android.ui.utils.preferences.HadithPinPreferences
 
 data class HadithActions(
     val onHadithOption: (hadithId: String) -> Unit,
@@ -61,7 +63,9 @@ fun ActionsProvider(
     var addToCollectionRequest by remember { mutableStateOf<String?>(null) }
     var bookmarkViewerData by remember { mutableStateOf<BookmarkViewerData?>(null) }
 
+    val pins by HadithPinPreferences.pins.collectAsStateWithLifecycle(initialValue = emptyList())
     CompositionLocalProvider(
+        LocalHadithPins provides pins,
         LocalHadithActions provides HadithActions(
             onHadithOption = {
                 activeHadithMenuId = it

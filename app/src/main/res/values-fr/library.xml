@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_reading">Reprendre la lecture</string>
+    <string name="my_collections">Mes collections</string>
+    <string name="new_collection">Nouvelle collection</string>
+    <string name="select_icon">Choisir une icône</string>
+    <string name="hadith_pins">Épingles</string>
+    <string name="new_hadith_pin">Nouvelle épingle</string>
+    <string name="hadith_pin_title">Nom de l’épingle</string>
+    <string name="no_hadith_pins">Aucune épingle pour le moment.</string>
+    <string name="hadith_pin_unlinked">Aucun hadith associé</string>
+    <string name="hadith_pin_unavailable">Hadith indisponible</string>
+    <string name="hadith_pin_save_error">Impossible d’enregistrer la modification de l’épingle.</string>
+    <string name="back_to_top">Retour en haut</string>
+    <plurals name="library_hadith_count">
+        <item quantity="one">%d hadith</item>
+        <item quantity="other">%d hadiths</item>
+    </plurals>
+</resources>

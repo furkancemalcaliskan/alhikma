@@ -4,6 +4,7 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
 import androidx.room3.Update
 import androidx.room3.Upsert
 import com.alhikma.android.db.entities.userdata.v2.ReadHistory
@@ -111,6 +112,32 @@ interface UserDataDao {
         userCollectionIds: List<Long>,
         hadithId: String,
     )
+
+    @Transaction
+    suspend fun updateHadithCollectionMembership(hadithId: String, add: Set<Long>, remove: Set<Long>) {
+        val changed = mutableListOf<Long>()
+        val updatedAt = Date()
+
+        if (remove.isNotEmpty()) {
+            removeItemFromUserCollections(remove.toList(), hadithId)
+            changed.addAll(remove)
+        }
+        for (collectionId in add) {
+            if (getUserCollectionItem(collectionId, hadithId) == null) {
+                createUserCollectionItem(
+                    UserCollectionItem(
+                        userCollectionId = collectionId,
+                        hadithId = hadithId,
+                        remark = "",
+                        createdAt = updatedAt,
+                        updatedAt = updatedAt,
+                    ),
+                )
+                changed.add(collectionId)
+            }
+        }
+        if (changed.isNotEmpty()) updateUserCollectionsTimestamp(changed, updatedAt)
+    }
 
     @Query("DELETE FROM user_collection_items WHERE collection_id = :collectionId")
     suspend fun clearUserCollectionItems(collectionId: Long)

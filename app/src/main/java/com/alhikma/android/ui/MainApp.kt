@@ -21,6 +21,7 @@ import com.alhikma.android.ui.screens.ReaderScreen
 import com.alhikma.android.ui.screens.ReadingHistoryScreen
 import com.alhikma.android.ui.screens.ScholarInfoScreen
 import com.alhikma.android.ui.screens.SingleUserCollectionScreen
+import com.alhikma.android.ui.screens.main.CollectionsScreen
 import com.alhikma.android.ui.screens.main.MainScreen
 import com.alhikma.android.ui.screens.main.SearchScreen
 import com.alhikma.android.ui.screens.settings.AdvancedSettingsScreen
@@ -91,6 +92,7 @@ internal fun MainApp(activity: ComponentActivity, startDestination: String = Rou
                 }
                 composable(Routes.READING_HISTORY) { ReadingHistoryScreen() }
                 composable(Routes.BOOKMARKS) { BookmarksScreen() }
+                composable(Routes.COLLECTIONS) { CollectionsScreen() }
                 composable(
                     Routes.SINGLE_COLLECTION(),
                     arguments = listOf(
