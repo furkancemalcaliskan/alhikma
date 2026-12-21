@@ -270,6 +270,7 @@
     <string name="selectABook">اختر كتاباً أولاً.</string>
 
     <string name="chapter">الباب</string>
+    <string name="chapter_title_unavailable">عنوان الباب غير متوفر</string>
 
     <string name="workInProgress">قيد التطوير</string>
 

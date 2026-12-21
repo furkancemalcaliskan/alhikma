@@ -305,10 +305,6 @@ object ReaderItemsBuilder {
                 }
         }
 
-        if (titles.isEmpty() && intros.isEmpty()) {
-            return null
-        }
-
         return HadithChapterUi(
             chapter = chapter,
             titles = titles,

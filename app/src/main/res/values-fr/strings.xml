@@ -270,6 +270,7 @@
     <string name="selectABook">Sélectionnez d\'abord un livre.</string>
 
     <string name="chapter">Chapitre</string>
+    <string name="chapter_title_unavailable">Titre du chapitre indisponible</string>
 
     <string name="workInProgress">En cours de développement</string>
 

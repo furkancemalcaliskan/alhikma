@@ -278,6 +278,7 @@
     <string name="selectABook">پہلے ایک کتاب منتخب کریں۔</string>
 
     <string name="chapter">باب</string>
+    <string name="chapter_title_unavailable">باب کا عنوان دستیاب نہیں</string>
 
     <string name="workInProgress">کام جاری ہے</string>
 

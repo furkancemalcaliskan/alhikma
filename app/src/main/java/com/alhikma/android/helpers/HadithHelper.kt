@@ -16,7 +16,7 @@ data class HadithGradeText(
 )
 
 object HadithHelper {
-    const val PREBUILT_HADITHS_VERSION = 2
+    const val PREBUILT_HADITHS_VERSION = 3
     const val FORTY_COLLECTION_ID = "forty"
     const val NAWAWI_FORTY_BOOK_ID = "forty_bnawawi40"
 
